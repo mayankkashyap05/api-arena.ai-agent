@@ -113,11 +113,16 @@ Baseline Group A collected **119** tests; the contract module contributed
 functional but unregistered.
 
 **Collection difference.** Before correction: Group A = 119 collected,
-contracts = 0 (13 existing manually). After correction (this change set):
-Group A = **145** collected (119 + 26 contract tests: the original 13 plus 13
-new regressions added with the BUG-01/BUG-02 fixes). No test is counted
-twice: the module appears in exactly one group, and Group B/C/E/F listings
-were not touched.
+contracts = 0 (13 existing manually). After correction (measured at commit
+`e76a9ac`, not projected): Group A = **169** collected and passing. The delta is
+the registered `native_tool_contracts` classes (6 classes, 45 contract tests as
+finally implemented — the initial estimate of 26 was superseded when BUG-03
+added `McpSelectionContracts` and `PermissionLifecycleContracts`), the 2 new
+`lab_profile` sequential-chain HTTP tests, and the 3 `mcp_interop.AuditEvidence`
+tests. An interim run reported 166 because `AuditEvidence` was added to the
+module but not yet registered in the runner; the runner listing and a
+`TestLoader`-vs-runner audit caught it. No test is counted twice: each module
+appears in exactly one group, and the Group B/C/E/F listings were not touched.
 
 ---
 

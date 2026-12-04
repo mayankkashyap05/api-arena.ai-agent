@@ -17,8 +17,9 @@ import unittest
 from tests.groups import has_module
 
 HAVE_MCP_SDK = has_module("mcp")
-SERVER = os.path.join("src", "gateway", "mcp", "server.py")
-ENV = {**os.environ, "PYTHONPATH": os.path.abspath("src")}
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SERVER = os.path.join(_ROOT, "src", "gateway", "mcp", "server.py")
+ENV = {**os.environ, "PYTHONPATH": os.path.join(_ROOT, "src")}
 
 
 class FixtureJsonRpc(unittest.TestCase):
@@ -122,11 +123,11 @@ class AuditEvidence(unittest.TestCase):
         self._dir.cleanup()
 
     def _spawn(self, audit_path):
-        env = {**os.environ, "PYTHONPATH": os.path.abspath("src"),
+        env = {**os.environ, "PYTHONPATH": os.path.join(_ROOT, "src"),
                "ARENA_FIXTURE_AUDIT_FILE": audit_path}
         return subprocess.Popen([sys.executable, SERVER], stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                text=True, env=env, cwd=os.getcwd())
+                                text=True, env=env, cwd=_ROOT)
 
     def _session(self, proc, call_params):
         def rpc(obj):
@@ -209,11 +210,16 @@ class OfficialMcpSdk(unittest.TestCase):
 
     def test_sdk_lifecycle(self):
         # Bound event-loop initialization as well as the protocol exchange.
+        # The child needs the repo root (tests package) and src (gateway package)
+        # regardless of how the parent was launched, so set PYTHONPATH explicitly.
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+        env = {**os.environ,
+               "PYTHONPATH": os.pathsep.join([os.path.join(root, "src"), root])}
         result = subprocess.run(
             [sys.executable, "-c",
              "from tests.phase4a.mcp_interop import OfficialMcpSdk; "
              "OfficialMcpSdk().exercise_sdk_lifecycle()"],
-            capture_output=True, text=True, timeout=15,
+            capture_output=True, text=True, timeout=15, env=env, cwd=root,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 

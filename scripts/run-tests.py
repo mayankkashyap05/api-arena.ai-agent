@@ -27,6 +27,9 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+# the gateway package lives under src/; make the runner self-sufficient so CI and
+# ad-hoc invocations do not depend on an external PYTHONPATH (was: PYTHONPATH=src:.)
+sys.path.insert(0, os.path.join(ROOT, "src"))
 
 GROUP_MODULES = {
     # BUG-04 fix: tests.phase4a.native_tool_contracts is part of the mandatory
