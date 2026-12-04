@@ -35,6 +35,7 @@ GROUP_MODULES = {
     "A": ["tests.phase4a.base", "tests.phase4a.lab_profile", "tests.phase4a.cancellation",
           "tests.phase4a.http_hardening", "tests.phase4a.protocols", "tests.phase4a.sessions",
           "tests.phase4a.security", "tests.phase4a.portability", "tests.phase4a.mcp_interop.FixtureJsonRpc",
+          "tests.phase4a.mcp_interop.AuditEvidence",
           "tests.phase4a.mcp_interop.McpSeparation", "tests.phase4a.native_tool_contracts"],
     "B": ["tests.phase4a.sdk_conformance"],
     "C": ["tests.phase4a.api_anything"],

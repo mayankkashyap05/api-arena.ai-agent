@@ -628,5 +628,77 @@ class PermissionLifecycleContracts(unittest.TestCase):
         self.assertEqual(store.find_call(session, "call_deny")[1].state, CallState.DENIED)
 
 
+class McpSelectionContracts(unittest.TestCase):
+    """BUG-03: an ambiguous fixture registry must be resolvable by EXACT name.
+
+    Only the explicitly named, client-supplied fixture tool may be selected.
+    Loose substring matching, prefixes of longer names, and non-fixture tools
+    are never selections.
+    """
+
+    FIXTURE_B = {
+        "name": "mcp__other__fixture_value",
+        "description": "A different project fixture. Test only.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"key": {"type": "string", "enum": ["answer", "zero"]}},
+            "required": ["key"],
+            "additionalProperties": False,
+        },
+    }
+    PROMPT = "CC-09: call the project fixture tool with key answer and report the result."
+
+    def test_ambiguous_registry_without_a_name_refuses(self):
+        events = list(LabUpstream().produce(request(self.PROMPT, [FIXTURE_TOOL, self.FIXTURE_B])))
+        self.assertFalse(calls(events))
+        text = texts(events)
+        self.assertIn("CC-09", text)
+        self.assertIn(FIXTURE_TOOL["name"], text)
+        self.assertIn(self.FIXTURE_B["name"], text)
+
+    def test_ambiguous_registry_with_exact_name_selects_that_tool(self):
+        for named, registry in ((FIXTURE_TOOL, [self.FIXTURE_B, FIXTURE_TOOL]),
+                                (self.FIXTURE_B, [FIXTURE_TOOL, self.FIXTURE_B])):
+            with self.subTest(named=named["name"]):
+                prompt = f"CC-09: call {named['name']} with key answer and report the result."
+                emitted = calls(list(LabUpstream().produce(request(prompt, registry))))
+                self.assertEqual(len(emitted), 1)
+                self.assertEqual(emitted[0].name, named["name"])
+                self.assertEqual(emitted[0].arguments, {"key": "answer"})
+
+    def test_name_embedded_in_a_longer_identifier_is_not_a_selection(self):
+        prompt = f"CC-09: call {FIXTURE_TOOL['name']}_extra with key answer."
+        events = list(LabUpstream().produce(request(prompt, [FIXTURE_TOOL, self.FIXTURE_B])))
+        self.assertFalse(calls(events), "a prefix of a longer name must never match")
+        self.assertIn("CC-09", texts(events))
+
+    def test_naming_a_non_fixture_tool_is_not_a_fixture_selection(self):
+        prompt = "CC-09: use the Read tool instead of the fixtures."
+        events = list(LabUpstream().produce(request(prompt, [FIXTURE_TOOL, self.FIXTURE_B, READ_TOOL])))
+        self.assertFalse(calls(events), "Read is not an approved fixture tool")
+        self.assertIn("CC-09", texts(events))
+
+    def test_two_exact_fixture_names_remain_ambiguous(self):
+        prompt = f"CC-09: choose between {FIXTURE_TOOL['name']} and {self.FIXTURE_B['name']}."
+        events = list(LabUpstream().produce(request(prompt, [FIXTURE_TOOL, self.FIXTURE_B])))
+        self.assertFalse(calls(events))
+        self.assertIn("CC-09", texts(events))
+
+    def test_cc10_ambiguous_registry_requires_an_exact_name(self):
+        prompt = "CC-10: invoke the fixture mcp tool through the normal lifecycle."
+        events = list(LabUpstream().produce(request(prompt, [FIXTURE_TOOL, self.FIXTURE_B])))
+        self.assertFalse(calls(events), "the old loose echo-preference must be gone")
+        self.assertIn("CC-10", texts(events))
+        prompt = f"CC-10: invoke {self.FIXTURE_B['name']} through the normal lifecycle."
+        emitted = calls(list(LabUpstream().produce(request(prompt, [FIXTURE_TOOL, self.FIXTURE_B]))))
+        self.assertEqual(len(emitted), 1)
+        self.assertEqual(emitted[0].name, self.FIXTURE_B["name"])
+
+    def test_single_fixture_tool_needs_no_disambiguation(self):
+        emitted = calls(list(LabUpstream().produce(request(self.PROMPT, [FIXTURE_TOOL]))))
+        self.assertEqual(len(emitted), 1)
+        self.assertEqual(emitted[0].name, FIXTURE_TOOL["name"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -22,7 +22,7 @@ import json
 import re
 import threading
 import time
-from typing import Dict, Iterator, List
+from typing import Dict, Iterator, List, Optional
 
 from ..events import (
     MockMarker, ResponseCancelled, ResponseCompleted, ResponseFailed,
@@ -107,7 +107,7 @@ class LabUpstream(Upstream):
             yield from self._continue(req, ev, tools, kinds)
             return
 
-        text = _last_user_text(req.messages)
+        text = _origin_user_text(req.messages)
         scenario = _pick_scenario(text)
 
         if scenario == "CC-02":
@@ -198,25 +198,34 @@ class LabUpstream(Upstream):
                 yield TextDelta(f"[{BANNER}] CC-11: no project fixture MCP tool is present in the supplied registry "
                                 f"({', '.join(sorted(kinds)) or 'none'}).")
                 yield ResponseCompleted(stop_reason="end_turn"); return
-            if len(fixture_names) > 1:
+            # BUG-03 fix: an ambiguous registry is resolvable when the client
+            # names the intended fixture tool EXACTLY. Loose substring matching
+            # is never used to select an MCP tool.
+            name = _resolve_fixture_tool(text, fixture_names)
+            if name is None:
                 yield TextDelta(f"[{BANNER}] CC-09: several fixture tools are present "
                                 f"({', '.join(sorted(fixture_names))}); the lab will not guess which "
-                                "one you meant. Name the fixture tool explicitly.")
+                                "one you meant. Reply with the exact tool name of the single fixture "
+                                "tool you intend; it must match one of the names above character for "
+                                "character.")
                 yield ResponseCompleted(stop_reason="end_turn"); return
-            name = fixture_names[0]
             args = _build_fixture_args(tools, name, "answer")
             yield from self._emit_tool(req, ev, name, args, 0)
             yield UsageUpdate(*_usage(req))
             yield ResponseCompleted(stop_reason="tool_use"); return
 
         if scenario == "CC-10":
-            echo_names = [n for n in fixture_names if "echo" in n.lower()]
-            if echo_names:
-                fixture_names = echo_names     # invocation test wants the harmless echo
             if not fixture_names:
                 yield TextDelta(f"[{BANNER}] CC-11: no project fixture tool is present in the supplied registry.")
                 yield ResponseCompleted(stop_reason="end_turn"); return
-            name = fixture_names[0]
+            # BUG-03 fix: the former "echo" substring preference was loose
+            # matching; with several fixture tools the client must name the
+            # exact one, exactly as CC-09.
+            name = _resolve_fixture_tool(text, fixture_names)
+            if name is None:
+                yield TextDelta(f"[{BANNER}] CC-10: several fixture tools are present "
+                                f"({', '.join(sorted(fixture_names))}); name the exact fixture tool to invoke.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
             yield from self._emit_tool(req, ev, name, _build_fixture_args(tools, name, "answer"), 0)
             yield UsageUpdate(*_usage(req))
             yield ResponseCompleted(stop_reason="tool_use"); return
@@ -447,6 +456,27 @@ def _chain_tool_uses(messages: list) -> list:
                 args = {}
             calls.append((tc["id"], str(fn.get("name", "")), args if isinstance(args, dict) else {}))
     return calls
+
+
+def _resolve_fixture_tool(text: str, fixture_names: List[str]) -> Optional[str]:
+    """Resolve an explicitly named fixture MCP tool (BUG-03 fix).
+
+    Exact, case-sensitive, token-boundary matching only: a name embedded in a
+    longer identifier never counts, and naming a non-fixture tool is not a
+    fixture selection. A single fixture tool needs no disambiguation; several
+    require exactly one exact name in the instruction, otherwise the result is
+    None (refuse) — the lab never guesses and never substring-matches.
+    """
+    if len(fixture_names) == 1:
+        return fixture_names[0]
+    found = None
+    for name in sorted(fixture_names):
+        pattern = r"(?<![A-Za-z0-9_-])" + re.escape(name) + r"(?![A-Za-z0-9_-])"
+        if re.search(pattern, text or ""):
+            if found is not None:
+                return None            # two different fixture names: still ambiguous
+            found = name
+    return found
 
 
 def _kind_of_name(name: str, kinds: Dict[str, str]) -> str:
