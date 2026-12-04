@@ -1,0 +1,60 @@
+{
+  "python": "C:\\Python313\\python.exe",
+  "utc": "2026-12-04T19:36:52.176631+00:00",
+  "pid": 15288,
+  "preflight": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-windows-diagnostics.py",
+      "--context",
+      "ordinary",
+      "--localappdata",
+      "--output",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-validation\\same-python-preflight.json"
+    ],
+    "pid": 24804,
+    "elapsed_s": 6.057,
+    "stdout": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-validation\\same-python-preflight.json\n",
+    "stderr": ""
+  },
+  "ACL-01_to_04": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\prepare-tokens.py",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-u6pxsufh\\gateway state\\gateway-token.txt",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-u6pxsufh\\gateway state\\gateway-admin-token.txt",
+      "0"
+    ],
+    "pid": 15944,
+    "elapsed_s": 0.137,
+    "stdout": "",
+    "stderr": ""
+  },
+  "ACL-05_reused": true,
+  "ACL-07_separate": true,
+  "ACL-08_inherited_rejected": true,
+  "ACL-09_ownership": "Different owner was not assigned. Protected owner and explicit entries are in preflight.",
+  "wire_error": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\kashy\\\\AppData\\\\Local\\\\Temp\\\\arena-command-fefk9km3\\\\stderr'",
+  "stop": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\STOP-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-u6pxsufh\\gateway state"
+    ],
+    "pid": 3736,
+    "elapsed_s": 0.805,
+    "stdout": "Gateway stopped or recorded PID no longer exists.\n",
+    "stderr": ""
+  }
+}

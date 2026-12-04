@@ -1,0 +1,328 @@
+{
+  "phase": "4B",
+  "status": "PARTIAL",
+  "environment": "WINDOWS_ENVIRONMENT.json",
+  "baseline": "BASELINE_TEST_RESULTS.json",
+  "commands": {
+    "suite": "python scripts/run-tests.py --groups ABCEF --repeat 1 --out reports/phase4b/verification-final",
+    "focused": "python -m unittest -v tests.phase4a.lab_profile.LabProfileScenarios.test_cc08_sequential_dependency tests.phase4a.lab_profile.LabProfileScenarios.test_cc04_echoes_client_returned_nonce tests.phase4a.sessions.ScopedContinuation tests.phase4a.windows_lifecycle",
+    "release": "python scripts/package-release.py <disposable ZIP>"
+  },
+  "groups": {
+    "A": {
+      "tests": 119,
+      "passed": 63,
+      "failures": [],
+      "errors": [
+        "test_invalid_arguments_never_surface_a_tool_block (tests.phase4a.lab_profile.GatedStreaming.test_invalid_arguments_never_surface_a_tool_block)",
+        "test_invalid_tool_does_not_prevent_message_start (tests.phase4a.lab_profile.GatedStreaming.test_invalid_tool_does_not_prevent_message_start)",
+        "test_missing_tool_schema_blocks_without_inventing (tests.phase4a.lab_profile.GatedStreaming.test_missing_tool_schema_blocks_without_inventing)",
+        "test_stream_terminates_cleanly (tests.phase4a.lab_profile.GatedStreaming.test_stream_terminates_cleanly)",
+        "test_valid_arguments_are_delivered_after_validation (tests.phase4a.lab_profile.GatedStreaming.test_valid_arguments_are_delivered_after_validation)",
+        "test_admin_cancel_reaches_active_turn (tests.phase4a.cancellation.CancellationPaths.test_admin_cancel_reaches_active_turn)",
+        "test_cancel_is_idempotent (tests.phase4a.cancellation.CancellationPaths.test_cancel_is_idempotent)",
+        "test_cancellation_transitions_pending_calls (tests.phase4a.cancellation.CancellationPaths.test_cancellation_transitions_pending_calls)",
+        "test_cancelling_one_session_never_touches_another (tests.phase4a.cancellation.CancellationPaths.test_cancelling_one_session_never_touches_another)",
+        "test_clean_stream_end_keeps_pending_tool_call_alive (tests.phase4a.cancellation.CancellationPaths.test_clean_stream_end_keeps_pending_tool_call_alive)",
+        "test_disconnect_cancels_after_documented_poll_window (tests.phase4a.cancellation.CancellationPaths.test_disconnect_cancels_after_documented_poll_window)",
+        "test_shutdown_cancels_all_active_turns (tests.phase4a.cancellation.CancellationPaths.test_shutdown_cancels_all_active_turns)",
+        "test_writer_failure_unregisters_turn (tests.phase4a.cancellation.CancellationPaths.test_writer_failure_unregisters_turn)",
+        "test_admin_routes_404_when_no_admin_token_configured (tests.phase4a.http_hardening.HttpHardening.test_admin_routes_404_when_no_admin_token_configured)",
+        "test_admin_token_accepted_on_admin_route (tests.phase4a.http_hardening.HttpHardening.test_admin_token_accepted_on_admin_route)",
+        "test_conflicting_content_length_rejected (tests.phase4a.http_hardening.HttpHardening.test_conflicting_content_length_rejected)",
+        "test_deeply_nested_json_does_not_crash (tests.phase4a.http_hardening.HttpHardening.test_deeply_nested_json_does_not_crash)",
+        "test_duplicate_content_length_rejected (tests.phase4a.http_hardening.HttpHardening.test_duplicate_content_length_rejected)",
+        "test_invalid_utf8_rejected (tests.phase4a.http_hardening.HttpHardening.test_invalid_utf8_rejected)",
+        "test_malformed_json_rejected (tests.phase4a.http_hardening.HttpHardening.test_malformed_json_rejected)",
+        "test_missing_token_rejected (tests.phase4a.http_hardening.HttpHardening.test_missing_token_rejected)",
+        "test_non_numeric_content_length_rejected (tests.phase4a.http_hardening.HttpHardening.test_non_numeric_content_length_rejected)",
+        "test_oversized_body_rejected_with_413 (tests.phase4a.http_hardening.HttpHardening.test_oversized_body_rejected_with_413)",
+        "test_oversized_tool_arguments_withheld (tests.phase4a.http_hardening.HttpHardening.test_oversized_tool_arguments_withheld)",
+        "test_slow_body_terminated_by_timeout (tests.phase4a.http_hardening.HttpHardening.test_slow_body_terminated_by_timeout)",
+        "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)",
+        "test_token_never_echoed_in_error_bodies (tests.phase4a.http_hardening.HttpHardening.test_token_never_echoed_in_error_bodies)",
+        "test_transfer_encoding_rejected (tests.phase4a.http_hardening.HttpHardening.test_transfer_encoding_rejected)",
+        "test_user_token_cannot_reach_admin_routes (tests.phase4a.http_hardening.HttpHardening.test_user_token_cannot_reach_admin_routes)",
+        "test_beta_header_passthrough_does_not_break_requests (tests.phase4a.protocols.AnthropicSurface.test_beta_header_passthrough_does_not_break_requests)",
+        "test_count_tokens_endpoint (tests.phase4a.protocols.AnthropicSurface.test_count_tokens_endpoint)",
+        "test_error_shape_matches_anthropic (tests.phase4a.protocols.AnthropicSurface.test_error_shape_matches_anthropic)",
+        "test_head_api_hello (tests.phase4a.protocols.AnthropicSurface.test_head_api_hello)",
+        "test_health_labels_mock_identity (tests.phase4a.protocols.AnthropicSurface.test_health_labels_mock_identity)",
+        "test_message_grammar_is_complete (tests.phase4a.protocols.AnthropicSurface.test_message_grammar_is_complete)",
+        "test_message_start_carries_mock_model_identity (tests.phase4a.protocols.AnthropicSurface.test_message_start_carries_mock_model_identity)",
+        "test_models_endpoint (tests.phase4a.protocols.AnthropicSurface.test_models_endpoint)",
+        "test_named_ping_event_is_sent_during_quiet_stream (tests.phase4a.protocols.AnthropicSurface.test_named_ping_event_is_sent_during_quiet_stream)",
+        "test_tool_use_stop_reason_and_input_json_delta (tests.phase4a.protocols.AnthropicSurface.test_tool_use_stop_reason_and_input_json_delta)",
+        "test_unknown_beta_headers_are_not_allowlisted (tests.phase4a.protocols.AnthropicSurface.test_unknown_beta_headers_are_not_allowlisted)",
+        "test_unsupported_reasoning_and_caching_are_documented_not_silent (tests.phase4a.protocols.AnthropicSurface.test_unsupported_reasoning_and_caching_are_documented_not_silent)",
+        "test_chat_completions_nonstream (tests.phase4a.protocols.OpenAICompatibleSurface.test_chat_completions_nonstream)",
+        "test_chat_completions_stream_terminates_with_done (tests.phase4a.protocols.OpenAICompatibleSurface.test_chat_completions_stream_terminates_with_done)",
+        "test_chat_tool_calls_are_well_formed (tests.phase4a.protocols.OpenAICompatibleSurface.test_chat_tool_calls_are_well_formed)",
+        "test_responses_function_call_lifecycle (tests.phase4a.protocols.OpenAICompatibleSurface.test_responses_function_call_lifecycle)",
+        "test_responses_nonstream (tests.phase4a.protocols.OpenAICompatibleSurface.test_responses_nonstream)",
+        "test_responses_stream_typed_events (tests.phase4a.protocols.OpenAICompatibleSurface.test_responses_stream_typed_events)",
+        "test_responses_unsupported_parameters_are_explicit (tests.phase4a.protocols.OpenAICompatibleSurface.test_responses_unsupported_parameters_are_explicit)",
+        "test_documented_session_header_establishes_continuity (tests.phase4a.sessions.SessionContinuity.test_documented_session_header_establishes_continuity)",
+        "test_full_conversation_replay_after_restart_of_turn_processing (tests.phase4a.sessions.SessionContinuity.test_full_conversation_replay_after_restart_of_turn_processing)",
+        "test_no_session_header_still_works (tests.phase4a.sessions.SessionContinuity.test_no_session_header_still_works)",
+        "test_x_mock_scenario_header_has_no_effect (tests.phase4a.sessions.SessionContinuity.test_x_mock_scenario_header_has_no_effect)",
+        "test_upstream_none_is_explicit_not_a_fallback (tests.phase4a.security.BindingAndIsolation.test_upstream_none_is_explicit_not_a_fallback)",
+        "test_gateway_never_logs_request_bodies (tests.phase4a.security.SanitizedLogging.test_gateway_never_logs_request_bodies)",
+        "test_empty_token_file_refused (tests.phase4a.security.TokenHandling.test_empty_token_file_refused)",
+        "test_token_file_roundtrip_and_permissions (tests.phase4a.security.TokenHandling.test_token_file_roundtrip_and_permissions)"
+      ],
+      "skipped": [],
+      "duration_s": 18.675,
+      "runner_status": "FAIL",
+      "phase4b_status": "PARTIAL"
+    },
+    "B": {
+      "tests": 9,
+      "passed": 0,
+      "failures": [],
+      "errors": [
+        "test_chat_completion (tests.phase4a.sdk_conformance.OpenAISDK.test_chat_completion)",
+        "test_chat_stream (tests.phase4a.sdk_conformance.OpenAISDK.test_chat_stream)",
+        "test_responses_api (tests.phase4a.sdk_conformance.OpenAISDK.test_responses_api)",
+        "test_responses_stream (tests.phase4a.sdk_conformance.OpenAISDK.test_responses_stream)"
+      ],
+      "skipped": [
+        {
+          "test": "test_count_tokens (tests.phase4a.sdk_conformance.AnthropicSDK.test_count_tokens)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "test_error_raised_for_bad_request (tests.phase4a.sdk_conformance.AnthropicSDK.test_error_raised_for_bad_request)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "test_plain_message (tests.phase4a.sdk_conformance.AnthropicSDK.test_plain_message)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "test_streaming_messages (tests.phase4a.sdk_conformance.AnthropicSDK.test_streaming_messages)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "test_tool_use_roundtrip (tests.phase4a.sdk_conformance.AnthropicSDK.test_tool_use_roundtrip)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        }
+      ],
+      "duration_s": 7.061,
+      "runner_status": "FAIL",
+      "phase4b_status": "BLOCKED"
+    },
+    "C": {
+      "tests": 5,
+      "passed": 0,
+      "failures": [],
+      "errors": [],
+      "skipped": [
+        {
+          "test": "test_node_satisfies_engines (tests.phase4a.api_anything.ApiAnythingExecution.test_node_satisfies_engines)",
+          "reason": "SKIP: api-anything checkout not found"
+        },
+        {
+          "test": "test_startup_against_mock_gateway (tests.phase4a.api_anything.ApiAnythingExecution.test_startup_against_mock_gateway)",
+          "reason": "SKIP: api-anything checkout not found"
+        },
+        {
+          "test": "test_no_gateway_core_dependency_on_repo (tests.phase4a.api_anything.ApiAnythingPinned.test_no_gateway_core_dependency_on_repo)",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        },
+        {
+          "test": "test_package_metadata_engines_requirement (tests.phase4a.api_anything.ApiAnythingPinned.test_package_metadata_engines_requirement)",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        },
+        {
+          "test": "test_repo_head_is_pinned_commit_or_descendant (tests.phase4a.api_anything.ApiAnythingPinned.test_repo_head_is_pinned_commit_or_descendant)",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        }
+      ],
+      "duration_s": 0.002,
+      "runner_status": "NOT_TESTED",
+      "phase4b_status": "NOT_TESTED"
+    },
+    "E": {
+      "tests": 1,
+      "passed": 0,
+      "failures": [],
+      "errors": [
+        "test_sdk_lifecycle (tests.phase4a.mcp_interop.OfficialMcpSdk.test_sdk_lifecycle)"
+      ],
+      "skipped": [],
+      "duration_s": 15.027,
+      "runner_status": "FAIL",
+      "phase4b_status": "BLOCKED"
+    },
+    "F": {
+      "tests": 3,
+      "passed": 3,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "duration_s": 2.913,
+      "runner_status": "PASS",
+      "phase4b_status": "PASS"
+    }
+  },
+  "focused": {
+    "tests": 8,
+    "passed": 8,
+    "duration_s": 4.16,
+    "status": "PASS"
+  },
+  "core_errors": {
+    "loopback_WinError_10013": 54,
+    "protected_DACL": 2
+  },
+  "source_parse": {
+    "files": 54,
+    "status": "PASS"
+  },
+  "release_integrity": {
+    "payload_hashes_verified": 98,
+    "archive_digest_sidecar_verified": true,
+    "status": "PASS"
+  },
+  "raw_runner_evidence": "verification-final/test-groups.json",
+  "runtime_evidence": "WINDOWS_SMOKE_EVIDENCE.json",
+  "desktop_status": "NOT_TESTED",
+  "arena_status": "ARENA_UPSTREAM_BLOCKED",
+  "execution_context_recovery": {
+    "status": "PARTIAL",
+    "comparative_tcp": "PASS ordinary Windows, BLOCKED Codex AppContainer",
+    "approved_codex": "Automatically rejected before execution by granular approval policy",
+    "same_interpreter_preflight": "ordinary-validation/same-python-preflight.json",
+    "acl": {
+      "status": "PASS",
+      "rotation": true,
+      "restart_auth": true,
+      "unexpected_distinct_owner": "NOT_TESTED"
+    },
+    "gateway_health": 200,
+    "powershell_smoke": "PASS",
+    "first_SSE_ms": 15.99,
+    "first_delta_ms": 30.58,
+    "SSE_deltas": 17,
+    "cli_connectivity": "PASS",
+    "cli_nonce_read": true,
+    "cli_dependent_reads": true,
+    "cli_replay_same_session": true,
+    "cli_write": "NOT_TESTED; the client did not declare a Write tool in noninteractive mode",
+    "official_mcp_sdk": "PASS",
+    "first_ordinary_suite": {
+      "A": [
+        {
+          "tests": 119,
+          "passed": 118,
+          "failures": [],
+          "errors": [
+            "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)"
+          ],
+          "skipped": [],
+          "duration_s": 50.882
+        }
+      ],
+      "B": [
+        {
+          "tests": 9,
+          "passed": 4,
+          "failures": [],
+          "errors": [],
+          "skipped": [
+            {
+              "test": "test_count_tokens (tests.phase4a.sdk_conformance.AnthropicSDK.test_count_tokens)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            },
+            {
+              "test": "test_error_raised_for_bad_request (tests.phase4a.sdk_conformance.AnthropicSDK.test_error_raised_for_bad_request)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            },
+            {
+              "test": "test_plain_message (tests.phase4a.sdk_conformance.AnthropicSDK.test_plain_message)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            },
+            {
+              "test": "test_streaming_messages (tests.phase4a.sdk_conformance.AnthropicSDK.test_streaming_messages)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            },
+            {
+              "test": "test_tool_use_roundtrip (tests.phase4a.sdk_conformance.AnthropicSDK.test_tool_use_roundtrip)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            }
+          ],
+          "duration_s": 2.127
+        }
+      ],
+      "E": [
+        {
+          "tests": 1,
+          "passed": 1,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 1.37
+        }
+      ],
+      "F": [
+        {
+          "tests": 3,
+          "passed": 3,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 2.678
+        }
+      ]
+    },
+    "repeated_ordinary_core": {
+      "A": [
+        {
+          "tests": 119,
+          "passed": 118,
+          "failures": [],
+          "errors": [
+            "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)"
+          ],
+          "skipped": [],
+          "duration_s": 51.291
+        },
+        {
+          "tests": 119,
+          "passed": 119,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 49.998
+        }
+      ]
+    },
+    "cli_native_mcp": "PARTIAL: real interactive Messages request, no fixture invocation recorded",
+    "desktop": {
+      "test_connection": "PASS by user-supplied Desktop screenshot",
+      "url": "http://127.0.0.1:8787",
+      "discovered_models": 2,
+      "completion_tokens": 1,
+      "inference_model": "mock-claude-model",
+      "reported_ms": 3,
+      "code_tab": "NOT_TESTED",
+      "native_tools": "NOT_TESTED"
+    },
+    "arena": "ARENA_UPSTREAM_BLOCKED",
+    "targeted_overload_final": [
+      {
+        "status": "PASS",
+        "duration_s": 2.29
+      },
+      {
+        "status": "PASS",
+        "duration_s": 2.682
+      },
+      {
+        "status": "PASS",
+        "duration_s": 2.342
+      }
+    ]
+  }
+}

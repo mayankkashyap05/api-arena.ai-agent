@@ -1,0 +1,119 @@
+{
+  "fixture": {
+    "type": "stdio",
+    "command": "C:\\Python313\\python.exe",
+    "args": [
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\src\\gateway\\mcp\\server.py"
+    ],
+    "env": {
+      "ARENA_FIXTURE_AUDIT_FILE": "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayMcp-gha23ygd\\fixture-audit.jsonl"
+    }
+  },
+  "workspace": "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayMcp-gha23ygd\\project",
+  "overload_repeats": [
+    {
+      "status": "PASS",
+      "code": 0,
+      "command": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced"
+      ],
+      "pid": 20216,
+      "elapsed_s": 2.29,
+      "stdout": "",
+      "stderr": "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)\nOpen more connections than max_concurrent; excess get 503, the gateway ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.964s\n\nOK\n"
+    },
+    {
+      "status": "PASS",
+      "code": 0,
+      "command": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced"
+      ],
+      "pid": 24004,
+      "elapsed_s": 2.682,
+      "stdout": "",
+      "stderr": "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)\nOpen more connections than max_concurrent; excess get 503, the gateway ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.954s\n\nOK\n"
+    },
+    {
+      "status": "PASS",
+      "code": 0,
+      "command": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced"
+      ],
+      "pid": 11596,
+      "elapsed_s": 2.342,
+      "stdout": "",
+      "stderr": "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)\nOpen more connections than max_concurrent; excess get 503, the gateway ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 2.006s\n\nOK\n"
+    }
+  ],
+  "start": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\START-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayMcp-gha23ygd\\state"
+    ],
+    "pid": 23764,
+    "elapsed_s": 1.312,
+    "stdout": "Gateway ready. Base URL http://127.0.0.1:8787\nClient token file C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayMcp-gha23ygd\\state\\gateway-token.txt\nAdministrative token file C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayMcp-gha23ygd\\state\\gateway-admin-token.txt\nDiagnostics C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayMcp-gha23ygd\\state\\gateway.log\n",
+    "stderr": ""
+  },
+  "gateway_process": {
+    "port": 8787,
+    "instance": "d249b6188ee04ee88d66299e831c53ea",
+    "pid": 11004,
+    "executable": "C:\\Python313\\python.exe",
+    "started": "639320104186024694"
+  },
+  "cli_command": [
+    "C:\\Users\\kashy\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+    "--model",
+    "lab-mock-claude",
+    "--setting-sources",
+    "project",
+    "--permission-mode",
+    "manual",
+    "--tools",
+    "Read,Write,Edit"
+  ],
+  "cli_pid": 16120,
+  "cli_exit": 0,
+  "stop": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\STOP-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayMcp-gha23ygd\\state"
+    ],
+    "pid": 24132,
+    "elapsed_s": 0.742,
+    "stdout": "Gateway stopped or recorded PID no longer exists.\n",
+    "stderr": ""
+  },
+  "fixture_calls": [],
+  "fixture_transcript": [],
+  "gateway_log": "2026-12-05 01:16:59,051 INFO [gateway] listening on http://127.0.0.1:8787 upstream=lab\n2026-12-05 01:16:59,245 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:17:59,537 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:18:26,746 INFO [gateway] gateway stopped\n"
+}

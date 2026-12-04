@@ -1,0 +1,55 @@
+{
+  "packaged_start": {
+    "status": "BLOCKED",
+    "exit_code": 1,
+    "requested_port": 65258,
+    "stdout": "Port 65258 unavailable; using 65259.\n",
+    "stderr": "Token setup failed: token file <disposable>\\portable project\\state\\tmpqxjqk8ab requires a protected owner-only Windows DACL. Existing insecure files require -NewToken.\nCould not prepare private token files. Check the preceding error.",
+    "token_written": false,
+    "duration_s": 0.937,
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File windows/START-GATEWAY.ps1 -Port <occupied ephemeral port>"
+  },
+  "foreground": {
+    "status": "PASS",
+    "port": 51443,
+    "startup_s": 0.528,
+    "command": "python -X utf8 -m gateway --host 127.0.0.1 --port 0 --upstream lab (runpy entry point under a Python audit hook)",
+    "exit_code": 0,
+    "diagnostics": [
+      "2026-12-05 00:19:01,232 INFO [gateway] listening on http://127.0.0.1:51443 upstream=lab",
+      "2026-12-05 00:19:16,793 INFO [gateway] gateway stopped"
+    ]
+  },
+  "health": {
+    "status": "BLOCKED",
+    "error": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+    "duration_s": 0.011
+  },
+  "cli": {
+    "status": "BLOCKED",
+    "error": "No client completion within 15 seconds",
+    "command": "claude.exe --bare --strict-mcp-config --model lab-mock-claude --output-format json -p hello",
+    "duration_s": 15.053,
+    "stdout": "",
+    "stderr": "[claude-code:unrecognized_model] {\"model\":\"lab-mock-claude\",\"query_source\":\"sdk\"}\n"
+  },
+  "cli_custom_model": {
+    "command": "claude.exe --bare --strict-mcp-config --model lab-mock-claude --output-format json -p hello",
+    "duration_s": 12.06,
+    "status": "BLOCKED",
+    "reason": "No completion within 12 seconds",
+    "stdout": "",
+    "stderr": "[claude-code:unrecognized_model] {\"model\":\"lab-mock-claude\",\"query_source\":\"sdk\"}\n"
+  },
+  "cli_mcp_discovery": {
+    "command": "claude.exe mcp list",
+    "duration_s": 1.552,
+    "exit_code": 0,
+    "stdout": "Checking MCP server health\u2026\n\narena-phase4b-fixture: C:\\Python313\\python.exe C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\src\\gateway\\mcp\\server.py - \u23f8 Pending approval (run `claude` to approve)\n",
+    "stderr": ""
+  },
+  "custom_model_gateway_log": [
+    "2026-12-05 00:19:59,961 INFO [gateway] listening on http://127.0.0.1:60032 upstream=lab",
+    "2026-12-05 00:20:13,882 INFO [gateway] gateway stopped"
+  ]
+}

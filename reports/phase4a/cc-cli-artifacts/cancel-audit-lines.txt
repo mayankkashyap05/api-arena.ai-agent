@@ -1,0 +1,3 @@
+2026-12-04 17:42:36,927 [gateway] cancel_turn turn=turn_25aa77e392195f65d034238c session=aceba4ef-3350-485d-a8ea-864a240cee6f reason=client write failed
+2026-12-04 17:42:37,091 [gateway] cancel_turn turn=turn_20d86aade77d685733c3408c session=aceba4ef-3350-485d-a8ea-864a240cee6f reason=client disconnect
+2026-12-04 17:42:37,092 [gateway] cancel_turn turn=turn_20d86aade77d685733c3408c session=aceba4ef-3350-485d-a8ea-864a240cee6f reason=client write failed

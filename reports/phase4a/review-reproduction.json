@@ -1,0 +1,44 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "node": "v20.20.2",
+    "claude_cli": "not installed"
+  },
+  "issues": {
+    "A": {
+      "reproduced": true,
+      "evidence": "ordinary request with client tools, no _scenario -> 200 with text/end_turn, zero tool_use blocks",
+      "root_cause": "mock routes solely on body._scenario / x-mock-scenario; absent those it falls to default text"
+    },
+    "B": {
+      "reproduced": true,
+      "evidence": "tool_result without session header -> 404 unknown_call_id",
+      "root_cause": "_session_from returns '' -> fresh random session each request; state is per-session with no stateless correlation"
+    },
+    "C": {
+      "reproduced": true,
+      "evidence": "full-history resend incl. accepted tool_result -> 409 duplicate_result",
+      "root_cause": "submit_result treats any second submission of a call_id as a duplicate regardless of payload identity"
+    },
+    "D": {
+      "reproduced": true,
+      "evidence": "invalid_args stream: content_block_start(tool_use) + 9 input_json_delta frames transmitted before error",
+      "root_cause": "_tap_and_validate validates only at ToolCallCompleted; encoders already emitted block start and deltas"
+    },
+    "E": {
+      "reproduced": true,
+      "evidence": "code inspection: 6 cancel paths with divergent store updates; disconnect path duplicated; expiry never cancels upstream",
+      "root_cause": "no single cancell/finalize primitive; unregister relies on finally but upstream event only set in some paths"
+    },
+    "F": {
+      "reproduced": true,
+      "evidence": "test_api_anything_static.py hardcodes /home/user/review/api-anything; test_x5 asserts node<22; report_gen hardcodes Debian string",
+      "root_cause": "environment-specific constants baked into portable tests/reporting"
+    },
+    "G": {
+      "reproduced": true,
+      "evidence": "baseline run this turn: 6 SDK errors (anthropic/openai not installed) until pip install; AA repo present in dev workspace but absent from archive",
+      "root_cause": "suite conflates optional groups; counts not stratified"
+    }
+  }
+}

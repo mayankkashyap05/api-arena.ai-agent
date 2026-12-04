@@ -1,0 +1,445 @@
+"""claude-code-lab — a deterministic *test profile*, not a model.
+
+Responds to ordinary Anthropic Messages requests (no custom fields, no custom
+headers required). Scenarios are selected from what the *client* sent:
+
+  1. Tool-result continuation: the scenario is derived from the results at
+     the current turn boundary (CC-04/06/08/10 flows).
+  2. Otherwise the scenario is selected by matching keywords in the latest
+     user message (CC-01..CC-12). Only the client-declared tool registry is
+     used; a tool the client did not supply is never invented (CC-11).
+
+Safety: the profile never reads files, never executes commands, never invents
+arg names. It embeds a per-turn nonce so continuation tests must use the real
+client-returned value.
+"""
+from __future__ import annotations
+
+import json
+import re
+import threading
+import time
+from typing import Dict, Iterator, List
+
+from ..events import (
+    MockMarker, ResponseCancelled, ResponseCompleted, ResponseFailed,
+    ResponseStarted, TextDelta, ToolArgumentDelta, ToolCallCompleted,
+    ToolCallStarted, UsageUpdate,
+)
+from .base import ToolResultEnvelope, Upstream, UpstreamRequest
+
+FILE_NONCE_ARG = "nonce"          # conventional arg name the lab asks clients to echo
+BANNER = "claude-code-lab deterministic mock (not Claude, not Arena)"
+
+
+def _chunks(text: str, size: int = 8):
+    for i in range(0, len(text), size):
+        yield text[i:i + size]
+
+
+def _classify_tool(tool: dict) -> str:
+    """Classify a client-declared tool by name/schema, not by hard-coded names."""
+    name = (tool.get("name") or "").lower()
+    schema = tool.get("input_schema") or {}
+    props = schema.get("properties") or {}
+    if "read" in name and ("file" in name or "path" in props or "file_path" in props):
+        return "read"
+    if any(k in name for k in ("write", "create", "edit")) and ("file_path" in props or "path" in props):
+        return "write"
+    if name in ("read", "read_file") or ("file_path" in props and schema.get("required") == ["file_path"]):
+        return "read"
+    if "fixture" in name:
+        return "fixture"
+    return "other"
+
+
+class LabUpstream(Upstream):
+    name = "claude-code-lab"
+
+    def describe(self) -> dict:
+        return {
+            "adapter": "claude-code-lab",
+            "is_mock": True,
+            "is_real_model": False,
+            "is_arena": False,
+            "deterministic": True,
+            "scenarios": ["CC-01", "CC-02", "CC-03", "CC-04", "CC-05", "CC-06",
+                          "CC-07", "CC-08", "CC-09", "CC-10", "CC-11", "CC-12",
+                          "CC-13", "CC-14"],
+            "supports_reasoning": False,
+            "supports_prompt_caching": False,
+            "supports_thinking": False,
+            "supports_server_tools": False,
+        }
+
+    # main ---------------------------------------------------------------
+    def produce(self, req: UpstreamRequest) -> Iterator:
+        ev = req.cancel_event
+        yield MockMarker()
+        yield ResponseStarted(model=req.model, message_id=f"msg_lab_{req.turn_id[-8:]}", turn_id=req.turn_id)
+
+        tools = req.tools or []
+        kinds = {t["name"]: _classify_tool(t) for t in tools}
+        read_names = [n for n, k in kinds.items() if k == "read"]
+        write_names = [n for n, k in kinds.items() if k == "write"]
+        edit_names = [n for n in write_names if "edit" in n.lower()]
+        fixture_names = [n for n, k in kinds.items() if k == "fixture"]
+
+        # ---- continuation: derive scenario from ACTUAL client results -------
+        if req.tool_results:
+            yield from self._continue(req, ev, tools, kinds)
+            return
+
+        text = _last_user_text(req.messages)
+        scenario = _pick_scenario(text)
+
+        if scenario == "CC-02":
+            for piece in _chunks(f"[{BANNER}] streaming test: one two three four five six seven eight.", 7):
+                if ev.wait(0.01):
+                    yield ResponseCancelled(); return
+                yield TextDelta(piece)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="end_turn"); return
+
+        if scenario == "CC-12":
+            yield TextDelta(f"[{BANNER}] starting long mock stream; send cancellation to test CC-12.")
+            for i in range(1, 41):
+                if ev.wait(0.25):
+                    yield ResponseCancelled(); return
+                yield TextDelta(f" tick {i}")
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="end_turn"); return
+
+        if scenario == "CC-03":
+            if not read_names:
+                yield TextDelta(f"[{BANNER}] CC-11: no compatible file-reading tool was supplied by the client; "
+                                "the lab does not invent one.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            name = read_names[0]
+            args = _build_read_args(tools, kinds, name, req.nonce)
+            yield from self._emit_tool(req, ev, name, args, 0)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="tool_use"); return
+
+        if scenario == "CC-05":
+            if not write_names:
+                yield TextDelta(f"[{BANNER}] CC-11: no file-writing tool was supplied; nothing requested.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            name = write_names[0]
+            args = _build_write_args(tools, name, req.nonce)
+            yield from self._emit_tool(req, ev, name, args, 0)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="tool_use"); return
+
+        if scenario == "CC-13":
+            if not edit_names:
+                yield TextDelta(f"[{BANNER}] CC-11: no compatible native Edit tool was supplied by the client.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            name = edit_names[0]
+            yield from self._emit_tool(req, ev, name, _build_edit_args(tools, name), 0)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="tool_use"); return
+
+        if scenario == "CC-14":
+            if not read_names:
+                yield TextDelta(f"[{BANNER}] CC-11: a client-declared Read tool is required for CC-14.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            for i in range(2):
+                name = read_names[0]
+                path = "lab-multi-read-a.txt" if i == 0 else "lab-multi-read-b.txt"
+                yield from self._emit_tool(req, ev, name,
+                                           _build_read_args(tools, kinds, name, req.nonce, path=path), i)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="tool_use"); return
+
+        if scenario == "CC-07":
+            picks = read_names[:1] + fixture_names[:1]
+            if len(picks) < 2:
+                yield TextDelta(f"[{BANNER}] CC-11: a read tool and a fixture tool are required for this scenario.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            for i, name in enumerate(picks):
+                if kinds.get(name) == "fixture":
+                    args = _build_fixture_args(tools, name, "answer")
+                else:
+                    args = _build_read_args(tools, kinds, name, req.nonce)
+                yield from self._emit_tool(req, ev, name, args, i)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="tool_use"); return
+
+        if scenario == "CC-08":
+            if not read_names:
+                yield TextDelta(f"[{BANNER}] CC-11: no file-reading tool supplied; a sequential chain "
+                                "needs a first read to depend on.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            name = read_names[0]
+            yield from self._emit_tool(req, ev, name, _build_read_args(tools, kinds, name, req.nonce), 0)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="tool_use"); return
+
+        if scenario == "CC-09":
+            if not fixture_names:
+                yield TextDelta(f"[{BANNER}] CC-11: no project fixture MCP tool is present in the supplied registry "
+                                f"({', '.join(sorted(kinds)) or 'none'}).")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            if len(fixture_names) > 1:
+                yield TextDelta(f"[{BANNER}] CC-09: several fixture tools are present "
+                                f"({', '.join(sorted(fixture_names))}); the lab will not guess which "
+                                "one you meant. Name the fixture tool explicitly.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            name = fixture_names[0]
+            args = _build_fixture_args(tools, name, "answer")
+            yield from self._emit_tool(req, ev, name, args, 0)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="tool_use"); return
+
+        if scenario == "CC-10":
+            echo_names = [n for n in fixture_names if "echo" in n.lower()]
+            if echo_names:
+                fixture_names = echo_names     # invocation test wants the harmless echo
+            if not fixture_names:
+                yield TextDelta(f"[{BANNER}] CC-11: no project fixture tool is present in the supplied registry.")
+                yield ResponseCompleted(stop_reason="end_turn"); return
+            name = fixture_names[0]
+            yield from self._emit_tool(req, ev, name, _build_fixture_args(tools, name, "answer"), 0)
+            yield UsageUpdate(*_usage(req))
+            yield ResponseCompleted(stop_reason="tool_use"); return
+
+        # CC-01 default: plain identified text
+        yield TextDelta(f"[{BANNER}] CC-01 plain text response. Tools supplied: "
+                        f"{', '.join(sorted(kinds)) or 'none'}.")
+        yield UsageUpdate(*_usage(req))
+        yield ResponseCompleted(stop_reason="end_turn")
+
+    # continuation --------------------------------------------------------
+    def _continue(self, req: UpstreamRequest, ev: threading.Event, tools: List[dict], kinds: Dict[str, str]) -> Iterator:
+        results = req.tool_results
+        last = results[-1]
+        payload = last.result if isinstance(last.result, dict) else {"raw": str(last.result)}
+        if len(results) > 1 and _pick_scenario(_last_user_text(req.messages)) == "CC-14":
+            shown = [{"call_id": r.call_id, "result": r.result, "is_error": r.is_error} for r in results]
+            yield TextDelta(f"[{BANNER}] CC-14 independent Read continuation: client returned "
+                            f"{json.dumps(shown, ensure_ascii=False)[:800]}.")
+            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+        if len(results) > 1:
+            received = [{"tool": r.name, "result": r.result, "is_error": r.is_error} for r in results]
+            text = json.dumps(received, ensure_ascii=False)[:800]
+            yield TextDelta(f"[{BANNER}] CC-07: the client returned {text}.")
+            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+        if last.is_error:
+            yield TextDelta(f"[{BANNER}] CC-06: the client reported a failed/denied tool result for "
+                            f"{last.call_id}; the lab does not retry automatically.")
+            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+
+        # A sequential Read chain is complete only when results for both tool
+        # calls from the current CC-08 user turn have been accepted. The prior
+        # implementation echoed only `last`, which made a successful two-Read
+        # lifecycle look incomplete even though both client results were in
+        # the transcript.
+        chain_results = _completed_read_chain(req.messages, req.history_tool_results)
+        if len(chain_results) >= 2:
+            shown = [{"call_id": r.call_id, "result": r.result} for r in chain_results]
+            yield TextDelta(f"[{BANNER}] CC-08 sequential continuation: client returned "
+                            f"{json.dumps(shown, ensure_ascii=False)[:800]}.")
+            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+
+        last_kind = kinds.get(last.name or "", "")
+        if last_kind == "read" and len(results) == 1 and _beginning_of_read_chain(req.messages):
+            value = payload.get("value")
+            if not isinstance(value, str) or value not in ("answer", "zero"):
+                match = re.search(r"\bNEXT_FIXTURE=(answer|zero)\b", str(payload.get("content", "")))
+                value = match[1] if match else None
+            if value:
+                args = _build_read_args(tools, kinds, last.name, req.nonce,
+                                        path=f"lab-fixture-{value}.txt")
+                yield from self._emit_tool(req, ev, last.name, args, 0)
+                yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="tool_use"); return
+
+        if last_kind == "fixture":
+            yield TextDelta(f"[{BANNER}] CC-10: fixture tool {last.name} completed through the ordinary "
+                            f"tool lifecycle; client returned {json.dumps(payload, ensure_ascii=False)[:300]}.")
+            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+
+        # echo whatever the CLIENT actually returned (CC-04)
+        shown = {k: payload.get(k) for k in ("value", "nonce", "content", "error", "path", "file_path") if k in payload}
+        if not shown:
+            shown = payload
+        yield TextDelta(f"[{BANNER}] CC-04 continuation: client returned {json.dumps(shown, ensure_ascii=False)[:400]} "
+                        f"for call {last.call_id}.")
+        yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn")
+
+    # tool emission -------------------------------------------------------
+    def _emit_tool(self, req: UpstreamRequest, ev: threading.Event, name: str, args: dict, index: int,
+                   invalid: bool = False) -> Iterator:
+        call_id = f"call_lab_{req.nonce}_{index}"
+        yield ToolCallStarted(index=index, call_id=call_id, name=name)
+        payload = json.dumps(args, ensure_ascii=False)
+        for piece in _chunks(payload, 9):
+            if ev.is_set():
+                yield ResponseCancelled(); return
+            time.sleep(0.002)
+            yield ToolArgumentDelta(call_id=call_id, partial_json=piece)
+        yield ToolCallCompleted(call_id=call_id, name=name, arguments=args, invalid=invalid)
+
+
+def _last_user_text(messages: list) -> str:
+    for m in reversed(messages or []):
+        if m.get("role") != "user":
+            continue
+        c = m.get("content")
+        if isinstance(c, str):
+            return c
+        if isinstance(c, list):
+            return " ".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text")
+    return ""
+
+
+def _pick_scenario(text: str) -> str:
+    """Deterministic keyword dispatch; explicit `cc-NN` always wins.
+
+    Only the latest user message is inspected, and only keywords — never
+    gateway-specific headers or body fields (review item 4A-A).
+    """
+    t = (text or "").lower()
+    for n in range(1, 15):
+        if f"cc-{n:02d}" in t:
+            return f"CC-{n:02d}"
+    if "cancel" in t:
+        return "CC-12"
+    if "sequential" in t or "then read" in t or "chain" in t:
+        return "CC-08"
+    if "stream" in t:
+        return "CC-02"
+    if ("write" in t or "create" in t) and "file" in t:
+        return "CC-05"
+    if "two tools" in t or "two independent" in t or "both fixtures" in t:
+        return "CC-07"
+    # file verbs win over the generic "fixture" keyword: a prompt like
+    # "read lab-fixture.txt" is a native-Read test, not an MCP test.
+    if "read" in t and ("file" in t or ".txt" in t):
+        return "CC-03"
+    if "mcp" in t or "fixture" in t:
+        return "CC-09"
+    return "CC-01"
+
+
+def _beginning_of_read_chain(messages: list) -> bool:
+    calls = 0
+    for message in reversed(messages):
+        content = message.get("content")
+        blocks = [block for block in content if isinstance(block, dict)] if isinstance(content, list) else []
+        if message.get("role") == "assistant":
+            calls += sum(block.get("type") == "tool_use" for block in blocks)
+        elif message.get("role") == "user" and not any(block.get("type") == "tool_result" for block in blocks):
+            return calls == 1 and _pick_scenario(_last_user_text([message])) == "CC-08"
+    return False
+
+
+def _completed_read_chain(messages: list, history_results: list) -> list:
+    """Return accepted Read results belonging to the latest CC-08 user turn.
+
+    The client may send the complete conversation history on every Messages
+    request. Restrict aggregation to call ids emitted after the latest user
+    text turn so results from older chains cannot leak into the final answer.
+    """
+    start = None
+    for i in range(len(messages) - 1, -1, -1):
+        message = messages[i]
+        if message.get("role") != "user":
+            continue
+        blocks = message.get("content") if isinstance(message.get("content"), list) else []
+        if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in blocks):
+            continue
+        text = _last_user_text([message])
+        if text:
+            start = i
+            if _pick_scenario(text) != "CC-08":
+                return []
+            break
+    if start is None:
+        return []
+
+    read_call_ids = []
+    for message in messages[start + 1:]:
+        if message.get("role") != "assistant" or not isinstance(message.get("content"), list):
+            continue
+        for block in message["content"]:
+            if not isinstance(block, dict) or block.get("type") != "tool_use":
+                continue
+            name = str(block.get("name", "")).lower()
+            if "read" in name and isinstance(block.get("id"), str):
+                read_call_ids.append(block["id"])
+
+    by_id = {r.call_id: r for r in history_results if not r.is_error}
+    ordered = [by_id[cid] for cid in read_call_ids if cid in by_id]
+    return ordered
+
+
+def _build_read_args(tools: List[dict], kinds: Dict[str, str], name: str, nonce: str,
+                     path: str = "lab-fixture.txt") -> dict:
+    schema = next(t for t in tools if t["name"] == name)["input_schema"]
+    props = schema.get("properties") or {}
+    required = schema.get("required") or []
+    args = {}
+    if "file_path" in props:
+        args["file_path"] = path
+    if "path" in props:
+        args["path"] = path
+    if "nonce" in props:
+        args["nonce"] = nonce
+    return {k: v for k, v in args.items() if k in required or k in props}
+
+
+def _build_write_args(tools: List[dict], name: str, nonce: str) -> dict:
+    schema = next(t for t in tools if t["name"] == name)["input_schema"]
+    props = schema.get("properties") or {}
+    args = {}
+    if "file_path" in props:
+        args["file_path"] = "lab-disposable-write.txt"
+    if "path" in props:
+        args["path"] = "lab-disposable-write.txt"
+    content = f"created by claude-code-lab mock; nonce={nonce}\n"
+    if "content" in props:
+        args["content"] = content
+    edit = {"old_string": "", "new_string": content}
+    if edit.keys() <= props.keys():
+        args.update(edit)
+    edits = props.get("edits")
+    items = edits.get("items") if isinstance(edits, dict) else None
+    if isinstance(items, dict) and edit.keys() <= (items.get("properties") or {}).keys():
+        args["edits"] = [edit]
+    if "nonce" in props:
+        args["nonce"] = nonce
+    return args
+
+
+def _build_edit_args(tools: List[dict], name: str) -> dict:
+    """Build only the known harmless replacement using the client's schema."""
+    schema = next(t for t in tools if t["name"] == name)["input_schema"]
+    props = schema.get("properties") or {}
+    candidates = {
+        "file_path": "lab-edit-fixture.txt", "path": "lab-edit-fixture.txt",
+        "old_string": "EDIT_BEFORE", "old_text": "EDIT_BEFORE", "oldText": "EDIT_BEFORE",
+        "new_string": "EDIT_AFTER", "new_text": "EDIT_AFTER", "newText": "EDIT_AFTER",
+        "replace_all": False,
+    }
+    args = {key: value for key, value in candidates.items() if key in props}
+    nested = props.get("edits", {}).get("items", {}).get("properties", {})
+    if {"old_string", "new_string"} <= nested.keys():
+        args["edits"] = [{"old_string": "EDIT_BEFORE", "new_string": "EDIT_AFTER"}]
+    return args
+
+
+def _build_fixture_args(tools: List[dict], name: str, key: str) -> dict:
+    schema = next(t for t in tools if t["name"] == name)["input_schema"]
+    props = schema.get("properties") or {}
+    args = {}
+    if "key" in props:
+        args["key"] = key
+    if "value" in props:
+        args["value"] = "lab-echo"
+    return args
+
+
+def _usage(req: UpstreamRequest) -> tuple:
+    chars = len(json.dumps(req.messages)) + len(req.system or "")
+    return (max(1, chars // 4), 16)

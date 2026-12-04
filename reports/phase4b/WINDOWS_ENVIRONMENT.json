@@ -1,0 +1,42 @@
+{
+  "date_local": "2026-12-05",
+  "timezone": "Asia/Kolkata",
+  "status": "VERIFIED_RUNTIME",
+  "platform": "Windows 11 Pro 26H2",
+  "build": "26300",
+  "architecture": "AMD64",
+  "project_root": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+  "git_repository": false,
+  "powershell": {
+    "windows": "5.1.26100.9818",
+    "core": "7.6.9",
+    "profile_note": "Interactive profile initialization emitted a conda stdout error. Validation used no-profile processes."
+  },
+  "python": {
+    "version": "3.13.3",
+    "executable": "C:\\Python313\\python.exe",
+    "launcher_available": true
+  },
+  "node": "26.13.1",
+  "npm": "11.17.0",
+  "git": "2.49.0.windows.1",
+  "claude_code": "2.1.335",
+  "claude_desktop": {
+    "present": true,
+    "start_app_id": "Claude_pzs8sxrjxfjjc!Claude",
+    "version_status": "UNKNOWN",
+    "reason": "AppX enumeration access denied"
+  },
+  "sdk": {
+    "anthropic": null,
+    "openai": "2.30.0",
+    "mcp": "1.27.0"
+  },
+  "disk_free_bytes_initial": 78469668864,
+  "port_8787_at_baseline": "Foreground gateway bound successfully",
+  "app_sandbox_controls": {
+    "loopback_connect": "WinError 10013",
+    "acl_protection": "Observed DACL remained inherited",
+    "cim": "Access denied"
+  }
+}

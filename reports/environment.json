@@ -1,0 +1,23 @@
+{
+  "captured_at_utc": "2026-12-04T17:02:58Z",
+  "os": "Linux-6.1.189+-x86_64-with-glibc2.41",
+  "kernel": "6.1.189+",
+  "python": "3.13.18",
+  "node": "v20.20.2",
+  "npm": "10.8.2",
+  "git": "git version 2.47.3",
+  "claude_cli": null,
+  "sdk": {
+    "anthropic": "2.17.0",
+    "openai": "3.63.0",
+    "httpx": "0.28.1",
+    "pydantic": "2.14.4"
+  },
+  "gateway_runtime_deps": [],
+  "api_anything": {
+    "baseline_commit": "0a2f1c362efb27bc5cc35dc770aff4bf464fbad7",
+    "version": "0.6.1",
+    "engines_node": ">=22.13.0",
+    "execution": "BLOCKED (node too old; not installed)"
+  }
+}

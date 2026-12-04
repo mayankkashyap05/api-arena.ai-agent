@@ -1,0 +1,62 @@
+[
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 1,
+  "body_kb": 2.1
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 2,
+  "body_kb": 83.3
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 1,
+  "body_kb": 2.1
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 2,
+  "body_kb": 83.3
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 1,
+  "body_kb": 2.1
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 2,
+  "body_kb": 83.3
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 1,
+  "body_kb": 2.1
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 2,
+  "body_kb": 83.3
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 2,
+  "body_kb": 83.3
+ },
+ {
+  "stream": true,
+  "model": "claude-opus-4-8",
+  "msgcount": 1,
+  "body_kb": 2.1
+ }
+]

@@ -1,0 +1,372 @@
+{
+  "python": "C:\\Python313\\python.exe",
+  "utc": "2026-12-04T19:38:21.069766+00:00",
+  "pid": 24272,
+  "preflight": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-windows-diagnostics.py",
+      "--context",
+      "ordinary",
+      "--localappdata",
+      "--output",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-validation-retry\\same-python-preflight.json"
+    ],
+    "pid": 3852,
+    "elapsed_s": 5.672,
+    "stdout": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-validation-retry\\same-python-preflight.json\n",
+    "stderr": ""
+  },
+  "ACL-01_to_04": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\prepare-tokens.py",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state\\gateway-token.txt",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state\\gateway-admin-token.txt",
+      "0"
+    ],
+    "pid": 9192,
+    "elapsed_s": 0.13,
+    "stdout": "",
+    "stderr": ""
+  },
+  "ACL-05_reused": true,
+  "ACL-07_separate": true,
+  "ACL-08_inherited_rejected": true,
+  "ACL-09_ownership": "Different owner was not assigned. Protected owner and explicit entries are in preflight.",
+  "start": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\START-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state"
+    ],
+    "pid": 21212,
+    "elapsed_s": 1.099,
+    "stdout": "Gateway ready. Base URL http://127.0.0.1:8787\nClient token file C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state\\gateway-token.txt\nAdministrative token file C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state\\gateway-admin-token.txt\nDiagnostics C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state\\gateway.log\n",
+    "stderr": ""
+  },
+  "health": {
+    "http_status": 200,
+    "body": {
+      "ok": true,
+      "gateway": "0.1.0",
+      "is_mock": true,
+      "upstream": {
+        "adapter": "claude-code-lab",
+        "is_mock": true,
+        "is_real_model": false,
+        "is_arena": false,
+        "deterministic": true,
+        "scenarios": [
+          "CC-01",
+          "CC-02",
+          "CC-03",
+          "CC-04",
+          "CC-05",
+          "CC-06",
+          "CC-07",
+          "CC-08",
+          "CC-09",
+          "CC-10",
+          "CC-11",
+          "CC-12"
+        ],
+        "supports_reasoning": false,
+        "supports_prompt_caching": false,
+        "supports_thinking": false,
+        "supports_server_tools": false
+      },
+      "active_turns": 0,
+      "sessions": 0,
+      "turns": 0,
+      "calls": 0,
+      "max_sessions": 512,
+      "limits": {
+        "max_body_bytes": 1048576,
+        "max_tool_arg_bytes": 65536,
+        "queue_max": 64,
+        "heartbeat_ms": 1500
+      }
+    },
+    "port": 8787,
+    "process": {
+      "port": 8787,
+      "instance": "74b8837465b8498897e5b3eccffeff7d",
+      "pid": 15916,
+      "executable": "C:\\Python313\\python.exe",
+      "started": "639320099077017638"
+    },
+    "log_present": true
+  },
+  "authenticated_messages": {
+    "status": 200,
+    "body": {
+      "id": "msg_d430651c80ec",
+      "type": "message",
+      "role": "assistant",
+      "model": "lab-mock-claude",
+      "content": [
+        {
+          "type": "text",
+          "text": "[claude-code-lab deterministic mock (not Claude, not Arena)] CC-01 plain text response. Tools supplied: none."
+        }
+      ],
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 16
+      }
+    }
+  },
+  "powershell_smoke": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\TEST-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state"
+    ],
+    "pid": 9612,
+    "elapsed_s": 0.95,
+    "stdout": "Testing http://127.0.0.1:8787\n  PASS  health endpoint answers 200\n  PASS  mock identity is explicit\n  PASS  requests without a token are rejected (401)\n  PASS  ordinary Messages request returns identified mock text\n  PASS  streaming endpoint emits SSE then message_stop\n  PASS  admin route requires the admin token (401 for user token)\n\n  6 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "sse": {
+    "status": "PASS",
+    "http_status": 200,
+    "frames": [
+      {
+        "event": "message_start",
+        "elapsed_ms": 15.99
+      },
+      {
+        "event": "content_block_start",
+        "elapsed_ms": 30.56
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 30.58
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 45.96
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 62.19
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 78.11
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 94.12
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 109.56
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 125.69
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 142.01
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 157.77
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 173.05
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 188.76
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 204.06
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 220.31
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 236.41
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 252.27
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 267.73
+      },
+      {
+        "event": "content_block_delta",
+        "elapsed_ms": 284.46
+      },
+      {
+        "event": "content_block_stop",
+        "elapsed_ms": 284.48
+      },
+      {
+        "event": "message_delta",
+        "elapsed_ms": 284.51
+      },
+      {
+        "event": "message_stop",
+        "elapsed_ms": 284.51
+      }
+    ],
+    "deltas_ms": [
+      30.58,
+      45.96,
+      62.19,
+      78.11,
+      94.12,
+      109.56,
+      125.69,
+      142.01,
+      157.77,
+      173.05,
+      188.76,
+      204.06,
+      220.31,
+      236.41,
+      252.27,
+      267.73,
+      284.46
+    ]
+  },
+  "cli": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Users\\kashy\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+      "--bare",
+      "--strict-mcp-config",
+      "--model",
+      "lab-mock-claude",
+      "--output-format",
+      "json",
+      "-p",
+      "hello"
+    ],
+    "pid": 16996,
+    "elapsed_s": 0.837,
+    "stdout": "{\"duration_api_ms\":68,\"stop_reason\":\"end_turn\",\"session_id\":\"511fd8b6-8fdd-4285-a751-f8125d6cf6e6\",\"total_cost_usd\":0.00031999999999999997,\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":16,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"lab-mock-claude\":{\"inputTokens\":0,\"outputTokens\":16,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.00031999999999999997,\"contextWindow\":1000000,\"maxOutputTokens\":32000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"lab-mock-claude\",\"provider\":\"firstParty\",\"costBasis\":\"unknown\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"[claude-code-lab deterministic mock (not Claude, not Arena)] CC-01 plain text response. Tools supplied: Bash, Edit, Read.\",\"ttft_ms\":232,\"type\":\"result\",\"duration_ms\":252,\"uuid\":\"bcc35851-5117-4470-9b3f-0470a1101312\",\"ttft_stream_ms\":231,\"time_to_request_ms\":195,\"first_content_frame_ms\":231,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "[claude-code:unrecognized_model] {\"model\":\"lab-mock-claude\",\"query_source\":\"sdk\"}\n"
+  },
+  "gateway_log": "2026-12-05 01:08:28,095 INFO [gateway] listening on http://127.0.0.1:8787 upstream=lab\n2026-12-05 01:08:28,195 INFO [gateway] 127.0.0.1 \"GET /health HTTP/1.1\" 200 -\n2026-12-05 01:08:28,212 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:08:28,650 INFO [gateway] 127.0.0.1 \"GET /health HTTP/1.1\" 200 -\n2026-12-05 01:08:28,722 INFO [gateway] 127.0.0.1 \"GET /health HTTP/1.1\" 200 -\n2026-12-05 01:08:28,751 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 401 -\n2026-12-05 01:08:28,790 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:08:28,855 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:08:29,142 INFO [gateway] 127.0.0.1 \"POST /v1/gateway/sessions/x/cancel HTTP/1.1\" 401 -\n2026-12-05 01:08:29,186 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:08:30,215 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n",
+  "stop": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\STOP-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state"
+    ],
+    "pid": 5248,
+    "elapsed_s": 0.713,
+    "stdout": "Gateway stopped or recorded PID no longer exists.\n",
+    "stderr": ""
+  },
+  "restart": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\START-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state"
+    ],
+    "pid": 21280,
+    "elapsed_s": 1.14,
+    "stdout": "Gateway ready. Base URL http://127.0.0.1:8787\nClient token file C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state\\gateway-token.txt\nAdministrative token file C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state\\gateway-admin-token.txt\nDiagnostics C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state\\gateway.log\n",
+    "stderr": ""
+  },
+  "ACL-10_restart_auth": true,
+  "restart_stop": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\STOP-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayLab-4ayky0st\\gateway state"
+    ],
+    "pid": 11736,
+    "elapsed_s": 0.656,
+    "stdout": "Gateway stopped or recorded PID no longer exists.\n",
+    "stderr": ""
+  },
+  "ACL-06_both_rotated": true,
+  "mcp_probe": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--output",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-validation-retry\\MCP_SDK.json"
+    ],
+    "pid": 21288,
+    "elapsed_s": 2.302,
+    "stdout": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-validation-retry\\MCP_SDK.json\n",
+    "stderr": ""
+  },
+  "suite": {
+    "status": "FAIL",
+    "code": 1,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\run-tests.py",
+      "--groups",
+      "ABEF",
+      "--repeat",
+      "1",
+      "--out",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-validation-retry\\suite"
+    ],
+    "pid": 3584,
+    "elapsed_s": 59.754,
+    "stdout": "== group A ==\n   FAIL: 119 tests, 0 failures, 1 errors, 0 skipped, 0 flaky\n== group B ==\n   PASS: 9 tests, 0 failures, 0 errors, 5 skipped, 0 flaky\n== group E ==\n   PASS: 1 tests, 0 failures, 0 errors, 0 skipped, 0 flaky\n== group F ==\n   PASS: 3 tests, 0 failures, 0 errors, 0 skipped, 0 flaky\nreport -> C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-validation-retry\\suite\\test-groups.json\n",
+    "stderr": ""
+  }
+}

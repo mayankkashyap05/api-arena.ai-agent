@@ -1,0 +1,113 @@
+{
+  "phase": "4C",
+  "status": "IN_PROGRESS_C01_C02_PASS_C06_UI_PASS_MCP_BLOCKED",
+  "desktop_connection": {
+    "source": "user_observation",
+    "gateway_url": "http://127.0.0.1:8787",
+    "provider": "Gateway",
+    "credential_kind": "Static API key (not read)",
+    "model": "mock-claude-model",
+    "models_discovered": 2,
+    "inference_probe": "1-token completion in 3 ms",
+    "ordinary_conversation": "CC-01 deterministic mock response",
+    "tool_visibility": "reported; execution unverified"
+  },
+  "gateway_current": {
+    "listening_on_8787": "unconfirmed_in_restricted_context",
+    "probe_stop_status": "PASS",
+    "old_state_directory_exists": false,
+    "old_token_file_exists": false,
+    "phase4c_state_directory": "C:\\Users\\kashy\\AppData\\Local\\ArenaGateway-Phase4C",
+    "latest_lifecycle": "Successful Messages requests through about 02:29 on 2026-12-05; no shutdown marker; PID/listener not visible in restricted context"
+  },
+  "native_read": {
+    "status": "PASS_USER_REPORTED",
+    "workspace": "reports/phase4c/desktop-workspace",
+    "fixture": "lab-fixture.txt",
+    "nonce_sha256": "2a87d851573b915f043857b101c921496de5135f47160fecf445a1243acf528f",
+    "prompt": "CC-03: Read lab-fixture.txt using your native Read tool, then reply with the exact contents you read.",
+    "call_id": "call_lab_f0c7f7b8ab8b48e7_0",
+    "continuation": "CC-04; screenshot and matching nonce SHA-256 reported by user",
+    "gateway_trace": "Request-path logs omit bodies and call IDs"
+  },
+  "ordinary_windows_core": {
+    "runs": [
+      {
+        "collected": 119,
+        "passed": 119,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "collected": 119,
+        "passed": 119,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "restricted_context_prior_core": {
+    "collected": 119,
+    "passed": 63,
+    "socket_errors": 54,
+    "acl_errors": 2
+  },
+  "tool_execution_evidence": "C02 Desktop native Write performed by client; gateway returned continuation; filesystem independently verified",
+  "native_write": {
+    "status": "PASS",
+    "path": "reports/phase4c/desktop-workspace/lab-disposable-write.txt",
+    "content": "created by claude-code-lab mock; nonce=f0c2b71dc61ed9ea",
+    "sha256": "f087933d85a07e4727613d84137315a8930c1073569392b804fc999bb0108e41",
+    "call_id": "call_lab_f0c2b71dc61ed9ea_0",
+    "continuation": "CC-04 success reported by user"
+  },
+  "gateway_lifecycle": {
+    "state_directory": "C:\\Users\\kashy\\AppData\\Local\\ArenaGateway-Phase4C",
+    "recorded_pid": 12628,
+    "port": 8787,
+    "recent_request_lines": 37,
+    "latest_logged_success": "2026-12-05 02:02:03 POST /v1/messages?beta=true 200",
+    "shutdown_marker_count": 0,
+    "live_process_visible_in_restricted_context": false,
+    "action_taken": "none"
+  },
+  "permission_denial": {
+    "status": "PARTIAL_TARGET_ABSENT",
+    "workspace": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4c\\permission-denial-workspace",
+    "target": "lab-disposable-write.txt",
+    "target_initially_absent": true,
+    "mode": "Manual / older label Ask permissions",
+    "prompt": "CC-05: Create lab-disposable-write.txt in this workspace using your native Write tool.",
+    "target_exists": false,
+    "observed_ui": "Stopped with proposed content; no CC-06 observed",
+    "outcome": "Modification prevented; explicit denial versus cancellation and result submission unproven"
+  },
+  "sequential_read": {
+    "status": "UI_EXECUTION_PASS_AUDIT_PARTIAL",
+    "workspace": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4c\\sequential-read-workspace",
+    "first_fixture": "NEXT_FIXTURE=zero",
+    "second_path": "lab-fixture-zero.txt",
+    "second_content": "SEQUENTIAL_SECOND=read-ok",
+    "first_sha256": "2de3d1056da6e5898d82b18d74d9a7496c78a17b9872ddee6600a4904eb29d4a",
+    "second_sha256": "0e53f68090152d6040ab0faed800f893e8a393d403bbd56ffd49178da76a7822",
+    "second_call_id": "call_lab_3fe02d98ace2a2e0_0",
+    "first_call_id": "not available in evidence",
+    "final_response": "Historical response included only second result; mock aggregation corrected and regression-tested"
+  },
+  "mcp_fixture": {
+    "status": "DISCOVERY_PASS_REQUEST_BLOCKED_EXECUTION_NOT_TESTED",
+    "workspace": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4c\\mcp-fixture-workspace",
+    "server": "src/gateway/mcp/server.py",
+    "tool": "mcp__phase4c-fixture__fixture_value",
+    "args": [
+      "key=answer"
+    ],
+    "expected_value": 42,
+    "audit_file": "fixture-audit.jsonl",
+    "audit_record_exists": false,
+    "block_reason": "Unknown from available UI/log evidence",
+    "continuation": "No CC-10 observed"
+  }
+}

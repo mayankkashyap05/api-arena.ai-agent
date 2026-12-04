@@ -1,0 +1,50 @@
+{
+  "start": {
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{0d08f1bd-2c2c-4032-8457-04c0a007667f}\\Temp\\arena state option i9tbkq6w\\project\\windows\\START-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{0d08f1bd-2c2c-4032-8457-04c0a007667f}\\Temp\\arena state option i9tbkq6w\\external state [fixture]"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "A live PID is recorded. Run STOP-GATEWAY.ps1 or resolve the stale record before starting.\nAt C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{0d08f1bd-2c2c-4032-8457-04c0a007667f}\n\\Temp\\arena state option i9tbkq6w\\project\\windows\\START-GATEWAY.ps1:15 char:5\n+     throw 'A live PID is recorded. Run STOP-GATEWAY.ps1 or resolve th ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (A live PID is r...efore starting.:String) [], RuntimeException\n    + FullyQualifiedErrorId : A live PID is recorded. Run STOP-GATEWAY.ps1 or resolve the stale record before starting \n   .\n \n",
+    "duration_s": 0.703
+  },
+  "test": {
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{0d08f1bd-2c2c-4032-8457-04c0a007667f}\\Temp\\arena state option i9tbkq6w\\project\\windows\\TEST-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{0d08f1bd-2c2c-4032-8457-04c0a007667f}\\Temp\\arena state option i9tbkq6w\\external state [fixture]"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Invalid TCP port in gateway.port.\nAt C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{0d08f1bd-2c2c-4032-8457-04c0a007667f}\n\\Temp\\arena state option i9tbkq6w\\project\\windows\\TEST-GATEWAY.ps1:26 char:3\n+   throw 'Invalid TCP port in gateway.port.'\n+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Invalid TCP port in gateway.port.:String) [], RuntimeException\n    + FullyQualifiedErrorId : Invalid TCP port in gateway.port.\n \n",
+    "duration_s": 0.553
+  },
+  "stop": {
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{0d08f1bd-2c2c-4032-8457-04c0a007667f}\\Temp\\arena state option i9tbkq6w\\project\\windows\\STOP-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{0d08f1bd-2c2c-4032-8457-04c0a007667f}\\Temp\\arena state option i9tbkq6w\\external state [fixture]"
+    ],
+    "exit_code": 0,
+    "stdout": "Gateway stopped or recorded PID no longer exists.\n",
+    "stderr": "",
+    "duration_s": 0.658
+  }
+}

@@ -1,0 +1,182 @@
+..................../home/user/phase3-gateway-lab/tests/test_api_anything_static.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/review/api-anything/package.json' mode='r' encoding='utf-8'>
+  pkg = json.load(open(os.path.join(REPO, "package.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/phase3-gateway-lab/tests/test_api_anything_static.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/review/api-anything/src/stream.ts' mode='r' encoding='utf-8'>
+  src = open(os.path.join(REPO, "src", "stream.ts")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_api_anything_static.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/review/api-anything/src/http.ts' mode='r' encoding='utf-8'>
+  http_src = open(os.path.join(REPO, "src", "http.ts")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/phase3-gateway-lab/tests/test_api_anything_static.py:46: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/review/api-anything/src/serve.ts' mode='r' encoding='utf-8'>
+  serve = open(os.path.join(REPO, "src", "serve.ts")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........................EEEEEE......................................./home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/registry.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/auth.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/state.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/server.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/__main__.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/__init__.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/sse.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/events.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/config.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/errors.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/upstream/mock.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/upstream/base.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/upstream/__init__.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/protocols/openai_responses.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/protocols/openai_chat.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/protocols/__init__.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/protocols/anthropic.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/mcp/server.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/mcp/__init__.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(base, f)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/registry.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/auth.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/state.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/server.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/__main__.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/__init__.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/sse.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/events.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/config.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/errors.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/upstream/mock.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/upstream/base.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/upstream/__init__.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/protocols/openai_responses.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/protocols/openai_chat.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/protocols/__init__.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/protocols/anthropic.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/mcp/server.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/phase3-gateway-lab/tests/test_security_network.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/src/gateway/mcp/__init__.py' mode='r' encoding='utf-8'>
+  for i, line in enumerate(open(p), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/phase3-gateway-lab/tests/test_security_network.py:130: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/phase3-gateway-lab/requirements.txt' mode='r' encoding='utf-8'>
+  text = open(os.path.join(ROOT, "requirements.txt")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....
+======================================================================
+ERROR: test_p_anthropic_sdk_streaming (test_mcp_sdk.TestSDKConformance.test_p_anthropic_sdk_streaming)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/phase3-gateway-lab/tests/test_mcp_sdk.py", line 93, in test_p_anthropic_sdk_streaming
+    import anthropic
+ModuleNotFoundError: No module named 'anthropic'
+
+======================================================================
+ERROR: test_p_anthropic_sdk_text (test_mcp_sdk.TestSDKConformance.test_p_anthropic_sdk_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/phase3-gateway-lab/tests/test_mcp_sdk.py", line 85, in test_p_anthropic_sdk_text
+    import anthropic
+ModuleNotFoundError: No module named 'anthropic'
+
+======================================================================
+ERROR: test_p_anthropic_sdk_tool_use (test_mcp_sdk.TestSDKConformance.test_p_anthropic_sdk_tool_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/phase3-gateway-lab/tests/test_mcp_sdk.py", line 102, in test_p_anthropic_sdk_tool_use
+    import anthropic
+ModuleNotFoundError: No module named 'anthropic'
+
+======================================================================
+ERROR: test_p_openai_sdk_chat (test_mcp_sdk.TestSDKConformance.test_p_openai_sdk_chat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/phase3-gateway-lab/tests/test_mcp_sdk.py", line 114, in test_p_openai_sdk_chat
+    import openai
+ModuleNotFoundError: No module named 'openai'
+
+======================================================================
+ERROR: test_p_openai_sdk_responses (test_mcp_sdk.TestSDKConformance.test_p_openai_sdk_responses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/phase3-gateway-lab/tests/test_mcp_sdk.py", line 121, in test_p_openai_sdk_responses
+    import openai
+ModuleNotFoundError: No module named 'openai'
+
+======================================================================
+ERROR: test_p_openai_sdk_streaming (test_mcp_sdk.TestSDKConformance.test_p_openai_sdk_streaming)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/phase3-gateway-lab/tests/test_mcp_sdk.py", line 128, in test_p_openai_sdk_streaming
+    import openai
+ModuleNotFoundError: No module named 'openai'
+
+----------------------------------------------------------------------
+Ran 98 tests in 34.132s
+
+FAILED (errors=6)

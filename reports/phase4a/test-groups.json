@@ -1,0 +1,112 @@
+{
+  "generated": "2026-12-04T18:03:03Z",
+  "environment": {
+    "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+    "system": "Linux",
+    "python": "3.13.18",
+    "node": "20.20.2",
+    "node_ok_api_anything": false,
+    "has_anthropic_sdk": true,
+    "has_openai_sdk": true,
+    "has_mcp_sdk": true,
+    "has_claude_cli": false,
+    "cwd": "/home/user/phase3-gateway-lab",
+    "python_executable": "/usr/local/bin/python3",
+    "anthropic_version": "2.17.0",
+    "openai_version": "3.63.0",
+    "mcp_version": "2.3.0"
+  },
+  "groups": {
+    "A": {
+      "group": "A",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 117,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 2225.331
+        },
+        {
+          "run": 2,
+          "tests": 117,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 2262.868
+        }
+      ],
+      "tests": 117,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "B": {
+      "group": "B",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 9,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 2264.39
+        },
+        {
+          "run": 2,
+          "tests": 9,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 2265.783
+        }
+      ],
+      "tests": 9,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "E": {
+      "group": "E",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 1,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 2265.818
+        },
+        {
+          "run": 2,
+          "tests": 1,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "duration_s": 2265.863
+        }
+      ],
+      "tests": 1,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "D": {
+      "group": "D",
+      "status": "EXTERNAL",
+      "note": "Claude Code CLI harness executed separately; see reports/phase4a/cc-cli-results.json"
+    },
+    "F": {
+      "group": "F",
+      "status": "COVERED_BY_A",
+      "note": "Windows portability assertions run inside group A (tests/phase4a/portability.py); PowerShell scripts were NOT executed on Windows."
+    }
+  }
+}

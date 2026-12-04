@@ -1,0 +1,462 @@
+{
+  "context": "codex",
+  "pid": 24840,
+  "python": "C:\\Python313\\python.exe",
+  "version": "3.13.3",
+  "token": {
+    "is_restricted_token": false,
+    "is_appcontainer": true,
+    "is_elevated": false
+  },
+  "command": [
+    "C:\\Python313\\python.exe",
+    "scripts/phase4b-windows-diagnostics.py",
+    "--context",
+    "codex",
+    "--output",
+    "reports/phase4b/EXECUTION_CONTEXT_CODEX_RECHECK.json"
+  ],
+  "utc": "2026-12-04T19:30:36.572295+00:00",
+  "network": {
+    "NET-01": {
+      "status": "PASS",
+      "command": "socket.socket(AF_INET, SOCK_STREAM)",
+      "duration_s": 0.001,
+      "pid": 24840,
+      "listener": [
+        "127.0.0.1",
+        58312
+      ],
+      "winerror": null
+    },
+    "NET-02": {
+      "status": "PASS",
+      "command": "socket.bind((\"127.0.0.1\", 0))",
+      "duration_s": 0.0,
+      "pid": 24840,
+      "listener": [
+        "127.0.0.1",
+        58312
+      ],
+      "winerror": null
+    },
+    "NET-03": {
+      "status": "PASS",
+      "command": "socket.listen(8)",
+      "duration_s": 0.0,
+      "pid": 24840,
+      "listener": [
+        "127.0.0.1",
+        58312
+      ],
+      "winerror": null
+    },
+    "NET-04": {
+      "status": "FAIL",
+      "winerror": 10013,
+      "errno": 13,
+      "error": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+      "command": "thread: http.client.HTTPConnection loopback GET /",
+      "duration_s": 0.013,
+      "pid": 24840,
+      "listener": [
+        "127.0.0.1",
+        58312
+      ]
+    },
+    "NET-05": {
+      "exit_code": 0,
+      "stdout": "{\"status\": \"FAIL\", \"winerror\": 10013, \"errno\": 13, \"error\": \"[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions\", \"token\": {\"is_restricted_token\": false, \"is_appcontainer\": true, \"is_elevated\": false}}",
+      "stderr": "",
+      "pid": 23848,
+      "command": [
+        "C:\\Python313\\python.exe",
+        "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-windows-diagnostics.py",
+        "--python-client",
+        "58312"
+      ],
+      "duration_s": 0.421,
+      "status": "FAIL",
+      "winerror": 10013,
+      "errno": 13,
+      "error": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+      "token": {
+        "is_restricted_token": false,
+        "is_appcontainer": true,
+        "is_elevated": false
+      },
+      "listener": [
+        "127.0.0.1",
+        58312
+      ]
+    },
+    "NET-06": {
+      "exit_code": 0,
+      "stdout": "{\"status\":\"FAIL\",\"error\":\"An attempt was made to access a socket in a way forbidden by its access permissions 127.0.0.1:58312\",\"winerror\":10013}",
+      "stderr": "",
+      "pid": 18524,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$ErrorActionPreference='Stop'; $c=[Net.Sockets.TcpClient]::new(); try { $task=$c.ConnectAsync('127.0.0.1',58312); if (!$task.Wait(2000)) { throw 'Connect deadline exceeded' }; $s=$c.GetStream(); $s.ReadTimeout=2000; $bytes=[Text.Encoding]::ASCII.GetBytes(\"GET / HTTP/1.0`r`n`r`n\"); $s.Write($bytes,0,$bytes.Length); $reader=[IO.StreamReader]::new($s); $body=($reader.ReadToEnd() -split \"`r`n`r`n\",2)[1]; @{status=$(if ($body -eq 'arena-loopback-ok') {'PASS'} else {'FAIL'});response=$body}|ConvertTo-Json -Compress } catch { $e=$_.Exception; while($e.InnerException){$e=$e.InnerException}; @{status='FAIL';error=$e.Message;winerror=$e.NativeErrorCode}|ConvertTo-Json -Compress } finally {$c.Dispose()}"
+      ],
+      "duration_s": 0.569,
+      "status": "FAIL",
+      "error": "An attempt was made to access a socket in a way forbidden by its access permissions 127.0.0.1:58312",
+      "winerror": 10013,
+      "listener": [
+        "127.0.0.1",
+        58312
+      ]
+    },
+    "NET-07": {
+      "exit_code": 7,
+      "stdout": "",
+      "stderr": "curl: (7) Failed to connect to 127.0.0.1:58312 after 0 ms: Could not connect to server",
+      "pid": 10912,
+      "command": [
+        "C:\\WINDOWS\\system32\\curl.exe",
+        "-q",
+        "--noproxy",
+        "*",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "2",
+        "--max-time",
+        "3",
+        "http://127.0.0.1:58312/"
+      ],
+      "duration_s": 0.048,
+      "status": "FAIL",
+      "listener": [
+        "127.0.0.1",
+        58312
+      ],
+      "winerror": null
+    },
+    "NET-08": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Invoke-RestMethod : Unable to connect to the remote server\nAt line:1 char:42\n+ ... roxy=$null; Invoke-RestMethod -Uri 'http://127.0.0.1:58312/' -Timeout ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebExc \n   eption\n    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand",
+      "pid": 20336,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "[Net.WebRequest]::DefaultWebProxy=$null; Invoke-RestMethod -Uri 'http://127.0.0.1:58312/' -TimeoutSec 2 -ErrorAction Stop"
+      ],
+      "duration_s": 0.685,
+      "status": "FAIL",
+      "listener": [
+        "127.0.0.1",
+        58312
+      ],
+      "winerror": null
+    },
+    "listener_os_query": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"Access to a CIM resource was not available to the client.\"\nAt line:193 char:5\n+     $__cmdletization_objectModelWrapper.ProcessRecord($__cmdletizatio ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : CimException",
+      "pid": 23384,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "Get-NetTCPConnection -State Listen -LocalAddress 127.0.0.1 -LocalPort 58312 -ErrorAction Stop | Select-Object LocalAddress,LocalPort,OwningProcess | ConvertTo-Json -Compress"
+      ],
+      "duration_s": 2.686,
+      "listener": [
+        "127.0.0.1",
+        58312
+      ],
+      "winerror": null
+    },
+    "NET-10": {
+      "status": "PASS",
+      "closed_listener_fd": -1,
+      "owning_pid": 24840,
+      "accepted_count": 0,
+      "command": "close owned listener and bind a fresh socket to the same address",
+      "duration_s": 0.0,
+      "pid": 24840,
+      "listener": [
+        "127.0.0.1",
+        58312
+      ],
+      "winerror": null
+    }
+  },
+  "acl": {
+    "project_runtime": {
+      "parent": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+      "status": "FAIL",
+      "inherited_acl_accepted": false,
+      "before": {
+        "exit_code": 0,
+        "stdout": "{\"entries\":[{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-18\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-32-544\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-3-4\",\"type\":\"Allow\",\"inherited\":true}],\"directory_owner_matches_user\":true,\"current_user_sid\":\"S-1-5-21-433286923-3141894197-3578190802-1001\",\"protected\":false,\"file_owner_matches_user\":true,\"directory_protected\":true}",
+        "stderr": "",
+        "pid": 20264,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=[IO.File]::GetAccessControl($env:ARENA_ACL_PROBE); $d=[IO.Directory]::GetAccessControl((Split-Path -Parent $env:ARENA_ACL_PROBE)); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.555,
+        "entries": [
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-18",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-32-544",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-3-4",
+            "type": "Allow",
+            "inherited": true
+          }
+        ],
+        "directory_owner_matches_user": true,
+        "current_user_sid": "S-1-5-21-433286923-3141894197-3578190802-1001",
+        "protected": false,
+        "file_owner_matches_user": true,
+        "directory_protected": true
+      },
+      "protect_call_returned_success": true,
+      "after": {
+        "exit_code": 0,
+        "stdout": "{\"entries\":[{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-18\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-32-544\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-3-4\",\"type\":\"Allow\",\"inherited\":true}],\"directory_owner_matches_user\":true,\"current_user_sid\":\"S-1-5-21-433286923-3141894197-3578190802-1001\",\"protected\":false,\"file_owner_matches_user\":true,\"directory_protected\":true}",
+        "stderr": "",
+        "pid": 11976,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=[IO.File]::GetAccessControl($env:ARENA_ACL_PROBE); $d=[IO.Directory]::GetAccessControl((Split-Path -Parent $env:ARENA_ACL_PROBE)); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.596,
+        "entries": [
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-18",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-32-544",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-3-4",
+            "type": "Allow",
+            "inherited": true
+          }
+        ],
+        "directory_owner_matches_user": true,
+        "current_user_sid": "S-1-5-21-433286923-3141894197-3578190802-1001",
+        "protected": false,
+        "file_owner_matches_user": true,
+        "directory_protected": true
+      },
+      "verified_owner_only": false,
+      "read_marker": true,
+      "write_succeeded": true,
+      "dotnet_comparison": {
+        "exit_code": 0,
+        "stdout": "{\"entries\":[{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-18\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-32-544\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-3-4\",\"type\":\"Allow\",\"inherited\":true}],\"directory_owner_matches_user\":true,\"current_user_sid\":\"S-1-5-21-433286923-3141894197-3578190802-1001\",\"protected\":false,\"file_owner_matches_user\":true,\"directory_protected\":true}",
+        "stderr": "",
+        "pid": 5396,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $path=$env:ARENA_ACL_PROBE; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User; $d=[Security.AccessControl.FileSecurity]::new(); $d.SetAccessRuleProtection($true,$false); $d.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','Allow')); [IO.File]::SetAccessControl($path,$d); $ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=[IO.File]::GetAccessControl($env:ARENA_ACL_PROBE); $d=[IO.Directory]::GetAccessControl((Split-Path -Parent $env:ARENA_ACL_PROBE)); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.591,
+        "entries": [
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-18",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-32-544",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-3-4",
+            "type": "Allow",
+            "inherited": true
+          }
+        ],
+        "directory_owner_matches_user": true,
+        "current_user_sid": "S-1-5-21-433286923-3141894197-3578190802-1001",
+        "protected": false,
+        "file_owner_matches_user": true,
+        "directory_protected": true
+      },
+      "dotnet_verified_owner_only": false,
+      "delete_succeeded": true,
+      "error": "ACL update returned success without a verifiable owner-only DACL",
+      "directory_cleaned": true,
+      "duration_s": 1.754
+    },
+    "temp": {
+      "parent": "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b9fba4f1-f049-4c58-a60a-306f4ec4cb41}\\Temp",
+      "status": "FAIL",
+      "inherited_acl_accepted": false,
+      "before": {
+        "exit_code": 0,
+        "stdout": "{\"entries\":[{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-18\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-32-544\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-3-4\",\"type\":\"Allow\",\"inherited\":true}],\"directory_owner_matches_user\":true,\"current_user_sid\":\"S-1-5-21-433286923-3141894197-3578190802-1001\",\"protected\":false,\"file_owner_matches_user\":true,\"directory_protected\":true}",
+        "stderr": "",
+        "pid": 8416,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=[IO.File]::GetAccessControl($env:ARENA_ACL_PROBE); $d=[IO.Directory]::GetAccessControl((Split-Path -Parent $env:ARENA_ACL_PROBE)); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.544,
+        "entries": [
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-18",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-32-544",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-3-4",
+            "type": "Allow",
+            "inherited": true
+          }
+        ],
+        "directory_owner_matches_user": true,
+        "current_user_sid": "S-1-5-21-433286923-3141894197-3578190802-1001",
+        "protected": false,
+        "file_owner_matches_user": true,
+        "directory_protected": true
+      },
+      "protect_call_returned_success": true,
+      "after": {
+        "exit_code": 0,
+        "stdout": "{\"entries\":[{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-18\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-32-544\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-3-4\",\"type\":\"Allow\",\"inherited\":true}],\"directory_owner_matches_user\":true,\"current_user_sid\":\"S-1-5-21-433286923-3141894197-3578190802-1001\",\"protected\":false,\"file_owner_matches_user\":true,\"directory_protected\":true}",
+        "stderr": "",
+        "pid": 7152,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=[IO.File]::GetAccessControl($env:ARENA_ACL_PROBE); $d=[IO.Directory]::GetAccessControl((Split-Path -Parent $env:ARENA_ACL_PROBE)); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.527,
+        "entries": [
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-18",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-32-544",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-3-4",
+            "type": "Allow",
+            "inherited": true
+          }
+        ],
+        "directory_owner_matches_user": true,
+        "current_user_sid": "S-1-5-21-433286923-3141894197-3578190802-1001",
+        "protected": false,
+        "file_owner_matches_user": true,
+        "directory_protected": true
+      },
+      "verified_owner_only": false,
+      "read_marker": true,
+      "write_succeeded": true,
+      "dotnet_comparison": {
+        "exit_code": 0,
+        "stdout": "{\"entries\":[{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-18\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-5-32-544\",\"type\":\"Allow\",\"inherited\":true},{\"rights\":\"FullControl\",\"trustee\":\"S-1-3-4\",\"type\":\"Allow\",\"inherited\":true}],\"directory_owner_matches_user\":true,\"current_user_sid\":\"S-1-5-21-433286923-3141894197-3578190802-1001\",\"protected\":false,\"file_owner_matches_user\":true,\"directory_protected\":true}",
+        "stderr": "",
+        "pid": 2524,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $path=$env:ARENA_ACL_PROBE; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User; $d=[Security.AccessControl.FileSecurity]::new(); $d.SetAccessRuleProtection($true,$false); $d.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','Allow')); [IO.File]::SetAccessControl($path,$d); $ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=[IO.File]::GetAccessControl($env:ARENA_ACL_PROBE); $d=[IO.Directory]::GetAccessControl((Split-Path -Parent $env:ARENA_ACL_PROBE)); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.58,
+        "entries": [
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-18",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-5-32-544",
+            "type": "Allow",
+            "inherited": true
+          },
+          {
+            "rights": "FullControl",
+            "trustee": "S-1-3-4",
+            "type": "Allow",
+            "inherited": true
+          }
+        ],
+        "directory_owner_matches_user": true,
+        "current_user_sid": "S-1-5-21-433286923-3141894197-3578190802-1001",
+        "protected": false,
+        "file_owner_matches_user": true,
+        "directory_protected": true
+      },
+      "dotnet_verified_owner_only": false,
+      "delete_succeeded": true,
+      "error": "ACL update returned success without a verifiable owner-only DACL",
+      "directory_cleaned": true,
+      "duration_s": 1.661
+    },
+    "localappdata": {
+      "status": "BLOCKED",
+      "error": "requires a context allowed to write under LOCALAPPDATA"
+    }
+  }
+}

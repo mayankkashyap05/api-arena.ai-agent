@@ -1,0 +1,63 @@
+{
+  "workspace": "C:\\Users\\kashy\\AppData\\Local\\ArenaDesktopLab-qaibb0js\\desktop fixture",
+  "nonce_sha256": "d40775351807bc4825a926fbb139ca68dca44aec30e4a85ac8eb8e3ac4e18a22",
+  "start": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\START-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaDesktopLab-qaibb0js\\state"
+    ],
+    "pid": 24732,
+    "elapsed_s": 1.183,
+    "stdout": "Gateway ready. Base URL http://127.0.0.1:8787\nClient token file C:\\Users\\kashy\\AppData\\Local\\ArenaDesktopLab-qaibb0js\\state\\gateway-token.txt\nAdministrative token file C:\\Users\\kashy\\AppData\\Local\\ArenaDesktopLab-qaibb0js\\state\\gateway-admin-token.txt\nDiagnostics C:\\Users\\kashy\\AppData\\Local\\ArenaDesktopLab-qaibb0js\\state\\gateway.log\n",
+    "stderr": ""
+  },
+  "url": "http://127.0.0.1:8787",
+  "preflight_http_status": 200,
+  "preflight_utc": "2026-12-04T19:50:28.719579+00:00",
+  "stop": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\STOP-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaDesktopLab-qaibb0js\\state"
+    ],
+    "pid": 11624,
+    "elapsed_s": 0.771,
+    "stdout": "Gateway stopped or recorded PID no longer exists.\n",
+    "stderr": ""
+  },
+  "gateway_log": "2026-12-05 01:20:28,586 INFO [gateway] listening on http://127.0.0.1:8787 upstream=lab\n2026-12-05 01:20:28,719 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:24:16,373 INFO [gateway] 127.0.0.1 \"GET /v1/models?limit=1000 HTTP/1.1\" 200 -\n2026-12-05 01:24:16,379 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:24:31,382 INFO [gateway] 127.0.0.1 Request timed out: TimeoutError('timed out')\n2026-12-05 01:24:44,791 INFO [gateway] 127.0.0.1 \"GET /v1/models?limit=1000 HTTP/1.1\" 200 -\n2026-12-05 01:24:44,794 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:24:59,796 INFO [gateway] 127.0.0.1 Request timed out: TimeoutError('timed out')\n2026-12-05 01:25:36,098 INFO [gateway] 127.0.0.1 \"GET /v1/models?limit=1000 HTTP/1.1\" 200 -\n2026-12-05 01:25:36,102 INFO [gateway] 127.0.0.1 \"GET /v1/models?limit=1000 HTTP/1.1\" 200 -\n2026-12-05 01:25:36,130 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:25:36,141 INFO [gateway] 127.0.0.1 \"GET /v1/models?limit=1000 HTTP/1.1\" 200 -\n2026-12-05 01:25:36,147 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:25:46,256 INFO [gateway] 127.0.0.1 \"HEAD /api/hello HTTP/1.1\" 200 -\n2026-12-05 01:25:51,148 INFO [gateway] 127.0.0.1 Request timed out: TimeoutError('timed out')\n2026-12-05 01:26:06,109 INFO [gateway] 127.0.0.1 Request timed out: TimeoutError('timed out')\n2026-12-05 01:26:40,907 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:26:42,460 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:26:48,365 INFO [gateway] 127.0.0.1 \"HEAD /api/hello HTTP/1.1\" 200 -\n2026-12-05 01:26:49,542 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:26:55,913 INFO [gateway] 127.0.0.1 Request timed out: TimeoutError('timed out')\n2026-12-05 01:27:23,149 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:27:24,228 INFO [gateway] 127.0.0.1 \"HEAD /api/hello HTTP/1.1\" 200 -\n2026-12-05 01:27:25,372 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:28:45,136 INFO [gateway] gateway stopped\n",
+  "core": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\run-tests.py",
+      "--groups",
+      "A",
+      "--repeat",
+      "2",
+      "--out",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\DESKTOP_PROBE-suite"
+    ],
+    "pid": 23296,
+    "elapsed_s": 104.215,
+    "stdout": "== group A ==\n   PASS: 119 tests, 0 failures, 0 errors, 0 skipped, 0 flaky\nreport -> C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\DESKTOP_PROBE-suite\\test-groups.json\n",
+    "stderr": ""
+  },
+  "core_report": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\DESKTOP_PROBE-suite\\test-groups.json"
+}

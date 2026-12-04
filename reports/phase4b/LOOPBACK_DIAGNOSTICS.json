@@ -1,0 +1,404 @@
+{
+  "codex": {
+    "command": [
+      "C:\\Python313\\python.exe",
+      "scripts/phase4b-windows-diagnostics.py",
+      "--context",
+      "codex",
+      "--output",
+      "reports/phase4b/EXECUTION_CONTEXT_CODEX_RECHECK.json"
+    ],
+    "context": "codex",
+    "pid": 24840,
+    "python": "C:\\Python313\\python.exe",
+    "version": "3.13.3",
+    "token": {
+      "is_restricted_token": false,
+      "is_appcontainer": true,
+      "is_elevated": false
+    },
+    "utc": "2026-12-04T19:30:36.572295+00:00",
+    "network": {
+      "NET-01": {
+        "status": "PASS",
+        "command": "socket.socket(AF_INET, SOCK_STREAM)",
+        "duration_s": 0.001,
+        "pid": 24840,
+        "listener": [
+          "127.0.0.1",
+          58312
+        ],
+        "winerror": null
+      },
+      "NET-02": {
+        "status": "PASS",
+        "command": "socket.bind((\"127.0.0.1\", 0))",
+        "duration_s": 0.0,
+        "pid": 24840,
+        "listener": [
+          "127.0.0.1",
+          58312
+        ],
+        "winerror": null
+      },
+      "NET-03": {
+        "status": "PASS",
+        "command": "socket.listen(8)",
+        "duration_s": 0.0,
+        "pid": 24840,
+        "listener": [
+          "127.0.0.1",
+          58312
+        ],
+        "winerror": null
+      },
+      "NET-04": {
+        "status": "FAIL",
+        "winerror": 10013,
+        "errno": 13,
+        "error": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+        "command": "thread: http.client.HTTPConnection loopback GET /",
+        "duration_s": 0.013,
+        "pid": 24840,
+        "listener": [
+          "127.0.0.1",
+          58312
+        ]
+      },
+      "NET-05": {
+        "exit_code": 0,
+        "stdout": "{\"status\": \"FAIL\", \"winerror\": 10013, \"errno\": 13, \"error\": \"[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions\", \"token\": {\"is_restricted_token\": false, \"is_appcontainer\": true, \"is_elevated\": false}}",
+        "stderr": "",
+        "pid": 23848,
+        "command": [
+          "C:\\Python313\\python.exe",
+          "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-windows-diagnostics.py",
+          "--python-client",
+          "58312"
+        ],
+        "duration_s": 0.421,
+        "status": "FAIL",
+        "winerror": 10013,
+        "errno": 13,
+        "error": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+        "token": {
+          "is_restricted_token": false,
+          "is_appcontainer": true,
+          "is_elevated": false
+        },
+        "listener": [
+          "127.0.0.1",
+          58312
+        ]
+      },
+      "NET-06": {
+        "exit_code": 0,
+        "stdout": "{\"status\":\"FAIL\",\"error\":\"An attempt was made to access a socket in a way forbidden by its access permissions 127.0.0.1:58312\",\"winerror\":10013}",
+        "stderr": "",
+        "pid": 18524,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $c=[Net.Sockets.TcpClient]::new(); try { $task=$c.ConnectAsync('127.0.0.1',58312); if (!$task.Wait(2000)) { throw 'Connect deadline exceeded' }; $s=$c.GetStream(); $s.ReadTimeout=2000; $bytes=[Text.Encoding]::ASCII.GetBytes(\"GET / HTTP/1.0`r`n`r`n\"); $s.Write($bytes,0,$bytes.Length); $reader=[IO.StreamReader]::new($s); $body=($reader.ReadToEnd() -split \"`r`n`r`n\",2)[1]; @{status=$(if ($body -eq 'arena-loopback-ok') {'PASS'} else {'FAIL'});response=$body}|ConvertTo-Json -Compress } catch { $e=$_.Exception; while($e.InnerException){$e=$e.InnerException}; @{status='FAIL';error=$e.Message;winerror=$e.NativeErrorCode}|ConvertTo-Json -Compress } finally {$c.Dispose()}"
+        ],
+        "duration_s": 0.569,
+        "status": "FAIL",
+        "error": "An attempt was made to access a socket in a way forbidden by its access permissions 127.0.0.1:58312",
+        "winerror": 10013,
+        "listener": [
+          "127.0.0.1",
+          58312
+        ]
+      },
+      "NET-07": {
+        "exit_code": 7,
+        "stdout": "",
+        "stderr": "curl: (7) Failed to connect to 127.0.0.1:58312 after 0 ms: Could not connect to server",
+        "pid": 10912,
+        "command": [
+          "C:\\WINDOWS\\system32\\curl.exe",
+          "-q",
+          "--noproxy",
+          "*",
+          "--silent",
+          "--show-error",
+          "--connect-timeout",
+          "2",
+          "--max-time",
+          "3",
+          "http://127.0.0.1:58312/"
+        ],
+        "duration_s": 0.048,
+        "status": "FAIL",
+        "listener": [
+          "127.0.0.1",
+          58312
+        ],
+        "winerror": null
+      },
+      "NET-08": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Invoke-RestMethod : Unable to connect to the remote server\nAt line:1 char:42\n+ ... roxy=$null; Invoke-RestMethod -Uri 'http://127.0.0.1:58312/' -Timeout ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebExc \n   eption\n    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand",
+        "pid": 20336,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "[Net.WebRequest]::DefaultWebProxy=$null; Invoke-RestMethod -Uri 'http://127.0.0.1:58312/' -TimeoutSec 2 -ErrorAction Stop"
+        ],
+        "duration_s": 0.685,
+        "status": "FAIL",
+        "listener": [
+          "127.0.0.1",
+          58312
+        ],
+        "winerror": null
+      },
+      "listener_os_query": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"Access to a CIM resource was not available to the client.\"\nAt line:193 char:5\n+     $__cmdletization_objectModelWrapper.ProcessRecord($__cmdletizatio ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : CimException",
+        "pid": 23384,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-NetTCPConnection -State Listen -LocalAddress 127.0.0.1 -LocalPort 58312 -ErrorAction Stop | Select-Object LocalAddress,LocalPort,OwningProcess | ConvertTo-Json -Compress"
+        ],
+        "duration_s": 2.686,
+        "listener": [
+          "127.0.0.1",
+          58312
+        ],
+        "winerror": null
+      },
+      "NET-10": {
+        "status": "PASS",
+        "closed_listener_fd": -1,
+        "owning_pid": 24840,
+        "accepted_count": 0,
+        "command": "close owned listener and bind a fresh socket to the same address",
+        "duration_s": 0.0,
+        "pid": 24840,
+        "listener": [
+          "127.0.0.1",
+          58312
+        ],
+        "winerror": null
+      }
+    }
+  },
+  "approved_codex": {
+    "NET-09": {
+      "status": "BLOCKED",
+      "command": "python scripts/phase4b-windows-diagnostics.py --context approved-codex --network-only --output reports/phase4b/EXECUTION_CONTEXT_APPROVED.json",
+      "reason": "Granular approval policy sets sandbox_approval=false and request_permissions=false. Escalated command was rejected before execution."
+    }
+  },
+  "ordinary": {
+    "command": [
+      "C:\\ProgramData\\anaconda3\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-windows-diagnostics.py",
+      "--context",
+      "ordinary",
+      "--localappdata",
+      "--output",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\EXECUTION_CONTEXT_ORDINARY.json"
+    ],
+    "context": "ordinary",
+    "pid": 14420,
+    "python": "C:\\ProgramData\\anaconda3\\python.exe",
+    "version": "3.13.5",
+    "token": {
+      "is_restricted_token": false,
+      "is_appcontainer": false,
+      "is_elevated": false
+    },
+    "utc": "2026-12-04T19:33:09.508064+00:00",
+    "network": {
+      "NET-01": {
+        "status": "PASS",
+        "command": "socket.socket(AF_INET, SOCK_STREAM)",
+        "duration_s": 0.001,
+        "pid": 14420,
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "NET-02": {
+        "status": "PASS",
+        "command": "socket.bind((\"127.0.0.1\", 0))",
+        "duration_s": 0.0,
+        "pid": 14420,
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "NET-03": {
+        "status": "PASS",
+        "command": "socket.listen(8)",
+        "duration_s": 0.0,
+        "pid": 14420,
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "NET-04": {
+        "status": "PASS",
+        "response": "arena-loopback-ok",
+        "command": "thread: http.client.HTTPConnection loopback GET /",
+        "duration_s": 0.027,
+        "pid": 14420,
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "NET-05": {
+        "exit_code": 0,
+        "stdout": "{\"status\": \"PASS\", \"response\": \"arena-loopback-ok\", \"token\": {\"is_restricted_token\": false, \"is_appcontainer\": false, \"is_elevated\": false}}",
+        "stderr": "",
+        "pid": 19104,
+        "command": [
+          "C:\\ProgramData\\anaconda3\\python.exe",
+          "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-windows-diagnostics.py",
+          "--python-client",
+          "54578"
+        ],
+        "duration_s": 0.257,
+        "status": "PASS",
+        "response": "arena-loopback-ok",
+        "token": {
+          "is_restricted_token": false,
+          "is_appcontainer": false,
+          "is_elevated": false
+        },
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "NET-06": {
+        "exit_code": 0,
+        "stdout": "{\"response\":\"arena-loopback-ok\",\"status\":\"PASS\"}",
+        "stderr": "",
+        "pid": 9944,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $c=[Net.Sockets.TcpClient]::new(); try { $task=$c.ConnectAsync('127.0.0.1',54578); if (!$task.Wait(2000)) { throw 'Connect deadline exceeded' }; $s=$c.GetStream(); $s.ReadTimeout=2000; $bytes=[Text.Encoding]::ASCII.GetBytes(\"GET / HTTP/1.0`r`n`r`n\"); $s.Write($bytes,0,$bytes.Length); $reader=[IO.StreamReader]::new($s); $body=($reader.ReadToEnd() -split \"`r`n`r`n\",2)[1]; @{status=$(if ($body -eq 'arena-loopback-ok') {'PASS'} else {'FAIL'});response=$body}|ConvertTo-Json -Compress } catch { $e=$_.Exception; while($e.InnerException){$e=$e.InnerException}; @{status='FAIL';error=$e.Message;winerror=$e.NativeErrorCode}|ConvertTo-Json -Compress } finally {$c.Dispose()}"
+        ],
+        "duration_s": 0.489,
+        "response": "arena-loopback-ok",
+        "status": "PASS",
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "NET-07": {
+        "exit_code": 0,
+        "stdout": "arena-loopback-ok",
+        "stderr": "",
+        "pid": 23872,
+        "command": [
+          "C:\\ProgramData\\anaconda3\\Library\\bin\\curl.exe",
+          "-q",
+          "--noproxy",
+          "*",
+          "--silent",
+          "--show-error",
+          "--connect-timeout",
+          "2",
+          "--max-time",
+          "3",
+          "http://127.0.0.1:54578/"
+        ],
+        "duration_s": 0.244,
+        "status": "PASS",
+        "response": "arena-loopback-ok",
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "NET-08": {
+        "exit_code": 0,
+        "stdout": "arena-loopback-ok",
+        "stderr": "",
+        "pid": 23952,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "[Net.WebRequest]::DefaultWebProxy=$null; Invoke-RestMethod -Uri 'http://127.0.0.1:54578/' -TimeoutSec 2 -ErrorAction Stop"
+        ],
+        "duration_s": 0.53,
+        "status": "PASS",
+        "response": "arena-loopback-ok",
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "listener_os_query": {
+        "exit_code": 0,
+        "stdout": "{\"LocalAddress\":\"127.0.0.1\",\"LocalPort\":54578,\"OwningProcess\":14420}",
+        "stderr": "",
+        "pid": 25264,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-NetTCPConnection -State Listen -LocalAddress 127.0.0.1 -LocalPort 54578 -ErrorAction Stop | Select-Object LocalAddress,LocalPort,OwningProcess | ConvertTo-Json -Compress"
+        ],
+        "duration_s": 1.123,
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 54578,
+        "OwningProcess": 14420,
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      },
+      "NET-10": {
+        "status": "PASS",
+        "closed_listener_fd": -1,
+        "owning_pid": 14420,
+        "accepted_count": 5,
+        "command": "close owned listener and bind a fresh socket to the same address",
+        "duration_s": 0.0,
+        "pid": 14420,
+        "listener": [
+          "127.0.0.1",
+          54578
+        ],
+        "winerror": null
+      }
+    }
+  },
+  "finding": "Five independent loopback clients fail in the non-elevated Codex AppContainer and pass outside it.",
+  "ordinary_first_run_python_differs": true,
+  "same_user_sid": true
+}

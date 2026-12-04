@@ -1,0 +1,62 @@
+{
+  "generated": "2026-12-04T19:58:47Z",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.13.3",
+    "node": "26.13.1",
+    "node_ok_api_anything": true,
+    "has_anthropic_sdk": false,
+    "has_openai_sdk": true,
+    "has_mcp_sdk": true,
+    "has_claude_cli": true,
+    "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+    "python_executable": "C:\\Python313\\python.exe",
+    "openai_version": "2.30.0",
+    "mcp_version": "1.27.0"
+  },
+  "groups": {
+    "A": {
+      "group": "A",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 119,
+          "passed": 119,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [],
+          "duration_s": 51.412
+        },
+        {
+          "run": 2,
+          "tests": 119,
+          "passed": 119,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [],
+          "duration_s": 50.696
+        }
+      ],
+      "tests": 119,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "D": {
+      "group": "D",
+      "status": "EXTERNAL",
+      "note": "Claude Code CLI harness executed separately; see reports/phase4a/cc-cli-results.json"
+    },
+    "F": {
+      "group": "F",
+      "status": "NOT_TESTED"
+    }
+  }
+}

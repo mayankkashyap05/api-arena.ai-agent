@@ -1,0 +1,193 @@
+{
+  "python": "C:\\Python313\\python.exe",
+  "mcp_version": "1.27.0",
+  "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+  "socketpair": {
+    "status": "PASS",
+    "pid": 7312,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "socketpair"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.165,
+    "stages": [
+      {
+        "stage": "before_socketpair",
+        "pid": 7312,
+        "time": 19856.7710275
+      },
+      {
+        "stage": "socket.bind",
+        "pid": 7312,
+        "time": 19856.7718834,
+        "address": "('127.0.0.1', 0)"
+      },
+      {
+        "stage": "socket.connect",
+        "pid": 7312,
+        "time": 19856.7723163,
+        "address": "('127.0.0.1', 61233)"
+      },
+      {
+        "stage": "socketpair_received",
+        "pid": 7312,
+        "time": 19856.7731499,
+        "marker_matches": true
+      }
+    ],
+    "stderr": ""
+  },
+  "asyncio": {
+    "status": "PASS",
+    "pid": 23176,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "asyncio"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.246,
+    "stages": [
+      {
+        "stage": "before_event_loop",
+        "pid": 23176,
+        "time": 19857.0194843
+      },
+      {
+        "stage": "socket.bind",
+        "pid": 23176,
+        "time": 19857.0197285,
+        "address": "('127.0.0.1', 0)"
+      },
+      {
+        "stage": "socket.connect",
+        "pid": 23176,
+        "time": 19857.0200654,
+        "address": "('127.0.0.1', 61235)"
+      },
+      {
+        "stage": "event_loop_ready",
+        "pid": 23176,
+        "time": 19857.0213072,
+        "loop": "ProactorEventLoop"
+      },
+      {
+        "stage": "event_loop_closed",
+        "pid": 23176,
+        "time": 19857.0230125
+      }
+    ],
+    "stderr": ""
+  },
+  "sdk": {
+    "status": "PASS",
+    "pid": 10972,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "sdk"
+    ],
+    "exit_code": 0,
+    "duration_s": 1.661,
+    "stages": [
+      {
+        "stage": "before_event_loop",
+        "pid": 10972,
+        "time": 19857.2588383
+      },
+      {
+        "stage": "socket.bind",
+        "pid": 10972,
+        "time": 19857.2591053,
+        "address": "('127.0.0.1', 0)"
+      },
+      {
+        "stage": "socket.connect",
+        "pid": 10972,
+        "time": 19857.2594644,
+        "address": "('127.0.0.1', 61237)"
+      },
+      {
+        "stage": "event_loop_ready",
+        "pid": 10972,
+        "time": 19857.2600325,
+        "loop": "ProactorEventLoop"
+      },
+      {
+        "stage": "before_transport",
+        "pid": 10972,
+        "time": 19858.4687285,
+        "child_command": [
+          "C:\\Python313\\python.exe",
+          "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\src\\gateway\\mcp\\server.py"
+        ],
+        "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+        "child_env": {
+          "PYTHONPATH": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\src",
+          "PYTHONUTF8": "1",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        }
+      },
+      {
+        "stage": "transport_started",
+        "pid": 10972,
+        "time": 19858.5104529
+      },
+      {
+        "stage": "before_initialize",
+        "pid": 10972,
+        "time": 19858.5106078
+      },
+      {
+        "stage": "initialized",
+        "pid": 10972,
+        "time": 19858.5964485,
+        "protocol": "2025-06-18"
+      },
+      {
+        "stage": "tools_listed",
+        "pid": 10972,
+        "time": 19858.5982341,
+        "tools": [
+          "fixture_value"
+        ]
+      },
+      {
+        "stage": "tool_returned",
+        "pid": 10972,
+        "time": 19858.5988541,
+        "result": {
+          "key": "answer",
+          "value": 42
+        }
+      },
+      {
+        "stage": "session_closed",
+        "pid": 10972,
+        "time": 19858.5990654
+      },
+      {
+        "stage": "transport_closed",
+        "pid": 10972,
+        "time": 19858.6105613
+      },
+      {
+        "stage": "event_loop_closed",
+        "pid": 10972,
+        "time": 19858.6111829
+      }
+    ],
+    "stderr": ""
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "python": "C:\\Python313\\python.exe",
+  "mcp_version": "1.27.0",
+  "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+  "socketpair": {
+    "status": "BLOCKED",
+    "pid": 25592,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "socketpair"
+    ],
+    "exit_code": 1,
+    "duration_s": 6.023,
+    "stages": [
+      {
+        "stage": "before_socketpair",
+        "pid": 25592,
+        "time": 19502.5185424
+      },
+      {
+        "stage": "socket.bind",
+        "pid": 25592,
+        "time": 19502.520401,
+        "address": "('127.0.0.1', 0)"
+      },
+      {
+        "stage": "socket.connect",
+        "pid": 25592,
+        "time": 19502.5210249,
+        "address": "('127.0.0.1', 56357)"
+      }
+    ],
+    "stderr": "Timeout (0:00:03)!\nThread 0x00004820 (most recent call first):\n  File \"C:\\Python313\\Lib\\socket.py\", line 295 in accept\n  File \"C:\\Python313\\Lib\\socket.py\", line 627 in _fallback_socketpair\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 34 in exercise\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 108 in main\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 127 in <module>\n"
+  },
+  "asyncio": {
+    "status": "BLOCKED",
+    "pid": 11052,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "asyncio"
+    ],
+    "exit_code": 1,
+    "duration_s": 6.014,
+    "stages": [
+      {
+        "stage": "before_event_loop",
+        "pid": 11052,
+        "time": 19508.5217042
+      },
+      {
+        "stage": "socket.bind",
+        "pid": 11052,
+        "time": 19508.5222179,
+        "address": "('127.0.0.1', 0)"
+      },
+      {
+        "stage": "socket.connect",
+        "pid": 11052,
+        "time": 19508.5225888,
+        "address": "('127.0.0.1', 52635)"
+      }
+    ],
+    "stderr": "Timeout (0:00:03)!\nThread 0x00005e74 (most recent call first):\n  File \"C:\\Python313\\Lib\\socket.py\", line 295 in accept\n  File \"C:\\Python313\\Lib\\socket.py\", line 627 in _fallback_socketpair\n  File \"C:\\Python313\\Lib\\asyncio\\proactor_events.py\", line 784 in _make_self_pipe\n  File \"C:\\Python313\\Lib\\asyncio\\proactor_events.py\", line 637 in __init__\n  File \"C:\\Python313\\Lib\\asyncio\\windows_events.py\", line 316 in __init__\n  File \"C:\\Python313\\Lib\\asyncio\\events.py\", line 734 in new_event_loop\n  File \"C:\\Python313\\Lib\\asyncio\\events.py\", line 837 in new_event_loop\n  File \"C:\\Python313\\Lib\\asyncio\\runners.py\", line 137 in _lazy_init\n  File \"C:\\Python313\\Lib\\asyncio\\runners.py\", line 58 in __enter__\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 70 in exercise\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 108 in main\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 127 in <module>\n"
+  },
+  "sdk": {
+    "status": "BLOCKED",
+    "pid": 18188,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "sdk"
+    ],
+    "exit_code": 1,
+    "duration_s": 6.025,
+    "stages": [
+      {
+        "stage": "before_event_loop",
+        "pid": 18188,
+        "time": 19514.5649709
+      },
+      {
+        "stage": "socket.bind",
+        "pid": 18188,
+        "time": 19514.5652527,
+        "address": "('127.0.0.1', 0)"
+      },
+      {
+        "stage": "socket.connect",
+        "pid": 18188,
+        "time": 19514.565576,
+        "address": "('127.0.0.1', 64199)"
+      }
+    ],
+    "stderr": "Timeout (0:00:03)!\nThread 0x00004348 (most recent call first):\n  File \"C:\\Python313\\Lib\\socket.py\", line 295 in accept\n  File \"C:\\Python313\\Lib\\socket.py\", line 627 in _fallback_socketpair\n  File \"C:\\Python313\\Lib\\asyncio\\proactor_events.py\", line 784 in _make_self_pipe\n  File \"C:\\Python313\\Lib\\asyncio\\proactor_events.py\", line 637 in __init__\n  File \"C:\\Python313\\Lib\\asyncio\\windows_events.py\", line 316 in __init__\n  File \"C:\\Python313\\Lib\\asyncio\\events.py\", line 734 in new_event_loop\n  File \"C:\\Python313\\Lib\\asyncio\\events.py\", line 837 in new_event_loop\n  File \"C:\\Python313\\Lib\\asyncio\\runners.py\", line 137 in _lazy_init\n  File \"C:\\Python313\\Lib\\asyncio\\runners.py\", line 58 in __enter__\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 70 in exercise\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 108 in main\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 127 in <module>\n"
+  }
+}

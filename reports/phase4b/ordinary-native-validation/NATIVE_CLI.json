@@ -1,0 +1,287 @@
+{
+  "python": "C:\\Python313\\python.exe",
+  "cli": "C:\\Users\\kashy\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+  "preflight": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-windows-diagnostics.py",
+      "--context",
+      "ordinary",
+      "--localappdata",
+      "--output",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-native-validation\\preflight.json"
+    ],
+    "pid": 24880,
+    "elapsed_s": 5.699,
+    "stdout": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-native-validation\\preflight.json\n",
+    "stderr": ""
+  },
+  "start": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\START-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\state"
+    ],
+    "pid": 25420,
+    "elapsed_s": 1.04,
+    "stdout": "Gateway ready. Base URL http://127.0.0.1:8787\nClient token file C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\state\\gateway-token.txt\nAdministrative token file C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\state\\gateway-admin-token.txt\nDiagnostics C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\state\\gateway.log\n",
+    "stderr": ""
+  },
+  "read": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Users\\kashy\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+      "--bare",
+      "--strict-mcp-config",
+      "--model",
+      "lab-mock-claude",
+      "--tools",
+      "Read",
+      "--permission-mode",
+      "dontAsk",
+      "--settings",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\native-read\\lab-permissions.json",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-partial-messages",
+      "-p",
+      "read the file lab-fixture.txt"
+    ],
+    "pid": 2212,
+    "elapsed_s": 0.995,
+    "stderr": "[claude-code:unrecognized_model] {\"model\":\"lab-mock-claude\",\"query_source\":\"sdk\"}\n",
+    "calls": [
+      {
+        "type": "tool_use",
+        "id": "call_lab_8d8bcb9fcfb6fd74_0",
+        "name": "Read",
+        "input": {
+          "file_path": "lab-fixture.txt"
+        }
+      }
+    ],
+    "tool_results": [
+      {
+        "tool_use_id": "call_lab_8d8bcb9fcfb6fd74_0",
+        "type": "tool_result",
+        "content": "1\t151c0c547971c06e32172b130f015d0f\n2\t"
+      }
+    ],
+    "reply": "[claude-code-lab deterministic mock (not Claude, not Arena)] CC-04 continuation: client returned {\"content\": \"1\\t151c0c547971c06e32172b130f015d0f\\n2\\t\"} for call call_lab_8d8bcb9fcfb6fd74_0.",
+    "session_id": "07d23ed1-3b05-49ad-9899-8a1628ef72df",
+    "permission_denials": [],
+    "streamed_events": 15,
+    "nonce_sha256": "87b090c42fe2f92e0658fea123c0afb6ffbe4c4b4b5242e71d1f3c06d21a579a",
+    "nonce_in_native_result": true,
+    "nonce_in_mock_continuation": true
+  },
+  "replay": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Users\\kashy\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+      "--bare",
+      "--strict-mcp-config",
+      "--model",
+      "lab-mock-claude",
+      "--tools",
+      "Read",
+      "--permission-mode",
+      "dontAsk",
+      "--settings",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\native-read\\lab-permissions.json",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-partial-messages",
+      "--resume",
+      "07d23ed1-3b05-49ad-9899-8a1628ef72df",
+      "-p",
+      "hello"
+    ],
+    "pid": 1872,
+    "elapsed_s": 0.656,
+    "stderr": "[claude-code:unrecognized_model] {\"model\":\"lab-mock-claude\",\"query_source\":\"sdk\"}\n",
+    "calls": [],
+    "tool_results": [],
+    "reply": "[claude-code-lab deterministic mock (not Claude, not Arena)] CC-01 plain text response. Tools supplied: Read.",
+    "session_id": "07d23ed1-3b05-49ad-9899-8a1628ef72df",
+    "permission_denials": [],
+    "streamed_events": 6
+  },
+  "write_allow": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Users\\kashy\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+      "--bare",
+      "--strict-mcp-config",
+      "--model",
+      "lab-mock-claude",
+      "--tools",
+      "Write",
+      "--permission-mode",
+      "dontAsk",
+      "--settings",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\write-allow\\lab-permissions.json",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-partial-messages",
+      "-p",
+      "cc-05 create a file"
+    ],
+    "pid": 16552,
+    "elapsed_s": 0.545,
+    "stderr": "[claude-code:unrecognized_model] {\"model\":\"lab-mock-claude\",\"query_source\":\"sdk\"}\n",
+    "calls": [],
+    "tool_results": [],
+    "reply": "[claude-code-lab deterministic mock (not Claude, not Arena)] CC-11: no file-writing tool was supplied; nothing requested.",
+    "session_id": "6f096a92-d5da-40a1-9e8b-543ff9f5c6b2",
+    "permission_denials": [],
+    "streamed_events": 6,
+    "file_created": false
+  },
+  "write_deny": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Users\\kashy\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+      "--bare",
+      "--strict-mcp-config",
+      "--model",
+      "lab-mock-claude",
+      "--tools",
+      "Write",
+      "--permission-mode",
+      "dontAsk",
+      "--settings",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\write-deny\\lab-permissions.json",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-partial-messages",
+      "-p",
+      "cc-05 create a file"
+    ],
+    "pid": 14744,
+    "elapsed_s": 0.555,
+    "stderr": "[claude-code:unrecognized_model] {\"model\":\"lab-mock-claude\",\"query_source\":\"sdk\"}\n",
+    "calls": [],
+    "tool_results": [],
+    "reply": "[claude-code-lab deterministic mock (not Claude, not Arena)] CC-11: no file-writing tool was supplied; nothing requested.",
+    "session_id": "9f63220f-b4b7-4b4c-be02-e2d027bdfcaf",
+    "permission_denials": [],
+    "streamed_events": 6,
+    "file_created": false
+  },
+  "sequential": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "C:\\Users\\kashy\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+      "--bare",
+      "--strict-mcp-config",
+      "--model",
+      "lab-mock-claude",
+      "--tools",
+      "Read",
+      "--permission-mode",
+      "dontAsk",
+      "--settings",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\sequential-read\\lab-permissions.json",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-partial-messages",
+      "-p",
+      "sequential chain: read lab-fixture.txt"
+    ],
+    "pid": 10900,
+    "elapsed_s": 0.819,
+    "stderr": "[claude-code:unrecognized_model] {\"model\":\"lab-mock-claude\",\"query_source\":\"sdk\"}\n",
+    "calls": [
+      {
+        "type": "tool_use",
+        "id": "call_lab_18738115c83a4a82_0",
+        "name": "Read",
+        "input": {
+          "file_path": "lab-fixture.txt"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "call_lab_81e20f6ae907d48b_0",
+        "name": "Read",
+        "input": {
+          "file_path": "lab-fixture-zero.txt"
+        }
+      }
+    ],
+    "tool_results": [
+      {
+        "tool_use_id": "call_lab_18738115c83a4a82_0",
+        "type": "tool_result",
+        "content": "1\tNEXT_FIXTURE=zero\n2\t"
+      },
+      {
+        "tool_use_id": "call_lab_81e20f6ae907d48b_0",
+        "type": "tool_result",
+        "content": "1\t87612f35a36461e5102164b95ba66924\n2\t"
+      }
+    ],
+    "reply": "[claude-code-lab deterministic mock (not Claude, not Arena)] CC-04 continuation: client returned {\"content\": \"1\\t87612f35a36461e5102164b95ba66924\\n2\\t\"} for call call_lab_81e20f6ae907d48b_0.",
+    "session_id": "b2ffc466-ff38-448a-9d4c-032f54c1f61b",
+    "permission_denials": [],
+    "streamed_events": 25,
+    "second_nonce_in_reply": true
+  },
+  "gateway_log": "2026-12-05 01:12:47,103 INFO [gateway] listening on http://127.0.0.1:8787 upstream=lab\n2026-12-05 01:12:47,258 INFO [gateway] 127.0.0.1 \"POST /v1/messages HTTP/1.1\" 200 -\n2026-12-05 01:12:47,888 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:12:48,159 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:12:48,848 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:12:49,406 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:12:49,970 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:12:50,541 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:12:50,714 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n2026-12-05 01:12:50,819 INFO [gateway] 127.0.0.1 \"POST /v1/messages?beta=true HTTP/1.1\" 200 -\n",
+  "stop": {
+    "status": "PASS",
+    "code": 0,
+    "command": [
+      "powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\windows\\STOP-GATEWAY.ps1",
+      "-StateDirectory",
+      "C:\\Users\\kashy\\AppData\\Local\\ArenaGatewayNative-56ucno85\\state"
+    ],
+    "pid": 8560,
+    "elapsed_s": 0.588,
+    "stdout": "Gateway stopped or recorded PID no longer exists.\n",
+    "stderr": ""
+  },
+  "regression": {
+    "status": "FAIL",
+    "code": 1,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\run-tests.py",
+      "--groups",
+      "A",
+      "--repeat",
+      "2",
+      "--out",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-native-validation\\suite"
+    ],
+    "pid": 12448,
+    "elapsed_s": 103.37,
+    "stdout": "== group A ==\n   FAIL: 119 tests, 0 failures, 1 errors, 0 skipped, 1 flaky\nreport -> C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4b\\ordinary-native-validation\\suite\\test-groups.json\n",
+    "stderr": ""
+  }
+}

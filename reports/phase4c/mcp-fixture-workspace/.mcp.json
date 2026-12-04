@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "phase4c-fixture": {
+      "type": "stdio",
+      "command": "C:\\Python313\\python.exe",
+      "args": [
+        "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\src\\gateway\\mcp\\server.py"
+      ],
+      "env": {
+        "ARENA_FIXTURE_AUDIT_FILE": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4c\\mcp-fixture-workspace\\fixture-audit.jsonl"
+      }
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "context": "codex",
+  "pid": 20552,
+  "python": "C:\\Python313\\python.exe",
+  "version": "3.13.3",
+  "token": {
+    "is_restricted_token": false,
+    "is_appcontainer": true,
+    "is_elevated": false
+  },
+  "command": [
+    "C:\\Python313\\python.exe",
+    "scripts/phase4b-windows-diagnostics.py",
+    "--context",
+    "codex",
+    "--output",
+    "reports/phase4b/EXECUTION_CONTEXT_CODEX.json"
+  ],
+  "utc": "2026-12-04T19:28:53.354886+00:00",
+  "network": {
+    "NET-01": {
+      "status": "PASS",
+      "command": "socket.socket(AF_INET, SOCK_STREAM)",
+      "duration_s": 0.001,
+      "pid": 20552,
+      "listener": [
+        "127.0.0.1",
+        61669
+      ],
+      "winerror": null
+    },
+    "NET-02": {
+      "status": "PASS",
+      "command": "socket.bind((\"127.0.0.1\", 0))",
+      "duration_s": 0.0,
+      "pid": 20552,
+      "listener": [
+        "127.0.0.1",
+        61669
+      ],
+      "winerror": null
+    },
+    "NET-03": {
+      "status": "PASS",
+      "command": "socket.listen(8)",
+      "duration_s": 0.0,
+      "pid": 20552,
+      "listener": [
+        "127.0.0.1",
+        61669
+      ],
+      "winerror": null
+    },
+    "NET-04": {
+      "status": "FAIL",
+      "winerror": 10013,
+      "errno": 13,
+      "error": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+      "command": "thread: http.client.HTTPConnection loopback GET /",
+      "duration_s": 0.015,
+      "pid": 20552,
+      "listener": [
+        "127.0.0.1",
+        61669
+      ]
+    },
+    "NET-05": {
+      "exit_code": 0,
+      "stdout": "{\"status\": \"FAIL\", \"winerror\": 10013, \"errno\": 13, \"error\": \"[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions\", \"token\": {\"is_restricted_token\": false, \"is_appcontainer\": true, \"is_elevated\": false}}",
+      "stderr": "",
+      "pid": 344,
+      "command": [
+        "C:\\Python313\\python.exe",
+        "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-windows-diagnostics.py",
+        "--python-client",
+        "61669"
+      ],
+      "duration_s": 0.261,
+      "status": "FAIL",
+      "winerror": 10013,
+      "errno": 13,
+      "error": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+      "token": {
+        "is_restricted_token": false,
+        "is_appcontainer": true,
+        "is_elevated": false
+      },
+      "listener": [
+        "127.0.0.1",
+        61669
+      ]
+    },
+    "NET-06": {
+      "exit_code": 0,
+      "stdout": "{\"status\":\"FAIL\",\"error\":\"An attempt was made to access a socket in a way forbidden by its access permissions 127.0.0.1:61669\",\"winerror\":10013}",
+      "stderr": "",
+      "pid": 23872,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$ErrorActionPreference='Stop'; $c=[Net.Sockets.TcpClient]::new(); try { $task=$c.ConnectAsync('127.0.0.1',61669); if (!$task.Wait(2000)) { throw 'Connect deadline exceeded' }; $s=$c.GetStream(); $s.ReadTimeout=2000; $bytes=[Text.Encoding]::ASCII.GetBytes(\"GET / HTTP/1.0`r`n`r`n\"); $s.Write($bytes,0,$bytes.Length); $reader=[IO.StreamReader]::new($s); $body=($reader.ReadToEnd() -split \"`r`n`r`n\",2)[1]; @{status=$(if ($body -eq 'arena-loopback-ok') {'PASS'} else {'FAIL'});response=$body}|ConvertTo-Json -Compress } catch { $e=$_.Exception; while($e.InnerException){$e=$e.InnerException}; @{status='FAIL';error=$e.Message;winerror=$e.NativeErrorCode}|ConvertTo-Json -Compress } finally {$c.Dispose()}"
+      ],
+      "duration_s": 0.794,
+      "status": "FAIL",
+      "error": "An attempt was made to access a socket in a way forbidden by its access permissions 127.0.0.1:61669",
+      "winerror": 10013,
+      "listener": [
+        "127.0.0.1",
+        61669
+      ]
+    },
+    "NET-07": {
+      "exit_code": 7,
+      "stdout": "",
+      "stderr": "curl: (7) Failed to connect to 127.0.0.1:61669 after 0 ms: Could not connect to server",
+      "pid": 22520,
+      "command": [
+        "C:\\WINDOWS\\system32\\curl.exe",
+        "-q",
+        "--noproxy",
+        "*",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "2",
+        "--max-time",
+        "3",
+        "http://127.0.0.1:61669/"
+      ],
+      "duration_s": 0.062,
+      "status": "FAIL",
+      "listener": [
+        "127.0.0.1",
+        61669
+      ],
+      "winerror": null
+    },
+    "NET-08": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Invoke-RestMethod : Unable to connect to the remote server\nAt line:1 char:42\n+ ... roxy=$null; Invoke-RestMethod -Uri 'http://127.0.0.1:61669/' -Timeout ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebExc \n   eption\n    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand",
+      "pid": 6560,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "[Net.WebRequest]::DefaultWebProxy=$null; Invoke-RestMethod -Uri 'http://127.0.0.1:61669/' -TimeoutSec 2 -ErrorAction Stop"
+      ],
+      "duration_s": 0.699,
+      "status": "FAIL",
+      "listener": [
+        "127.0.0.1",
+        61669
+      ],
+      "winerror": null
+    },
+    "listener_os_query": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"Access to a CIM resource was not available to the client.\"\nAt line:193 char:5\n+     $__cmdletization_objectModelWrapper.ProcessRecord($__cmdletizatio ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : CimException",
+      "pid": 23496,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "Get-NetTCPConnection -State Listen -LocalAddress 127.0.0.1 -LocalPort 61669 -ErrorAction Stop | Select-Object LocalAddress,LocalPort,OwningProcess | ConvertTo-Json -Compress"
+      ],
+      "duration_s": 3.974,
+      "listener": [
+        "127.0.0.1",
+        61669
+      ],
+      "winerror": null
+    },
+    "NET-10": {
+      "status": "PASS",
+      "closed_listener_fd": -1,
+      "owning_pid": 20552,
+      "accepted_count": 0,
+      "command": "close owned listener and bind a fresh socket to the same address",
+      "duration_s": 0.0,
+      "pid": 20552,
+      "listener": [
+        "127.0.0.1",
+        61669
+      ],
+      "winerror": null
+    }
+  },
+  "acl": {
+    "project_runtime": {
+      "parent": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+      "status": "FAIL",
+      "inherited_acl_accepted": false,
+      "before": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Get-Acl : The 'Get-Acl' command was found in the module 'Microsoft.PowerShell.Security', but the module could not be \nloaded. For more information, run 'Import-Module Microsoft.PowerShell.Security'.\nAt line:1 char:103\n+ ... incipal.WindowsIdentity]::GetCurrent().User.Value; $a=Get-Acl -Litera ...\n+                                                           ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Get-Acl:String) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule",
+        "pid": 19952,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=Get-Acl -LiteralPath $env:ARENA_ACL_PROBE; $d=Get-Acl -LiteralPath (Split-Path -Parent $env:ARENA_ACL_PROBE); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.489
+      },
+      "protect_call_returned_success": true,
+      "after": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Get-Acl : The 'Get-Acl' command was found in the module 'Microsoft.PowerShell.Security', but the module could not be \nloaded. For more information, run 'Import-Module Microsoft.PowerShell.Security'.\nAt line:1 char:103\n+ ... incipal.WindowsIdentity]::GetCurrent().User.Value; $a=Get-Acl -Litera ...\n+                                                           ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Get-Acl:String) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule",
+        "pid": 3256,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=Get-Acl -LiteralPath $env:ARENA_ACL_PROBE; $d=Get-Acl -LiteralPath (Split-Path -Parent $env:ARENA_ACL_PROBE); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.53
+      },
+      "verified_owner_only": false,
+      "read_marker": true,
+      "write_succeeded": true,
+      "delete_succeeded": true,
+      "error": "ACL update returned success without a verifiable owner-only DACL",
+      "directory_cleaned": true,
+      "duration_s": 1.036
+    },
+    "temp": {
+      "parent": "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a43ba9f9-bae9-441a-9910-03304684944b}\\Temp",
+      "status": "FAIL",
+      "inherited_acl_accepted": false,
+      "before": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Get-Acl : The 'Get-Acl' command was found in the module 'Microsoft.PowerShell.Security', but the module could not be \nloaded. For more information, run 'Import-Module Microsoft.PowerShell.Security'.\nAt line:1 char:103\n+ ... incipal.WindowsIdentity]::GetCurrent().User.Value; $a=Get-Acl -Litera ...\n+                                                           ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Get-Acl:String) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule",
+        "pid": 14748,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=Get-Acl -LiteralPath $env:ARENA_ACL_PROBE; $d=Get-Acl -LiteralPath (Split-Path -Parent $env:ARENA_ACL_PROBE); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.674
+      },
+      "protect_call_returned_success": true,
+      "after": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Get-Acl : The 'Get-Acl' command was found in the module 'Microsoft.PowerShell.Security', but the module could not be \nloaded. For more information, run 'Import-Module Microsoft.PowerShell.Security'.\nAt line:1 char:103\n+ ... incipal.WindowsIdentity]::GetCurrent().User.Value; $a=Get-Acl -Litera ...\n+                                                           ~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (Get-Acl:String) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule",
+        "pid": 23512,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $a=Get-Acl -LiteralPath $env:ARENA_ACL_PROBE; $d=Get-Acl -LiteralPath (Split-Path -Parent $env:ARENA_ACL_PROBE); $owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; $dirOwner=$d.GetOwner([Security.Principal.SecurityIdentifier]).Value; $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | ForEach-Object { @{ trustee=$(if ($_.IdentityReference.Value -eq $sid) {'current-user'} elseif ($_.IdentityReference.Value -match '^S-1-(5-18|5-32-544|3-4)$') {$_.IdentityReference.Value} elseif ($_.IdentityReference.Value -match '^S-1-15-') {'appcontainer-principal'} else {'other-principal'}); type=$_.AccessControlType.ToString(); rights=$_.FileSystemRights.ToString(); inherited=$_.IsInherited } }); @{current_user_sid=$sid; file_owner_matches_user=($owner -eq $sid); directory_owner_matches_user=($dirOwner -eq $sid); protected=$a.AreAccessRulesProtected; directory_protected=$d.AreAccessRulesProtected; entries=$rules}|ConvertTo-Json -Depth 5 -Compress"
+        ],
+        "duration_s": 0.505
+      },
+      "verified_owner_only": false,
+      "read_marker": true,
+      "write_succeeded": true,
+      "delete_succeeded": true,
+      "error": "ACL update returned success without a verifiable owner-only DACL",
+      "directory_cleaned": true,
+      "duration_s": 1.186
+    },
+    "localappdata": {
+      "status": "BLOCKED",
+      "error": "requires a context allowed to write under LOCALAPPDATA"
+    }
+  }
+}

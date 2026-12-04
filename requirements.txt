@@ -1,0 +1,6 @@
+# RUNTIME: none. The gateway is Python 3.11+ standard library only.
+# There is no install step for the gateway itself.
+#
+# DEV/TEST ONLY (official SDK conformance tests, tests/test_sdk.py):
+anthropic==2.17.0
+openai==3.63.0

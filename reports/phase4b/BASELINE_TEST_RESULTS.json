@@ -1,0 +1,171 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.13.3",
+    "node": "26.13.1",
+    "node_ok_api_anything": true,
+    "has_anthropic_sdk": false,
+    "has_openai_sdk": true,
+    "has_mcp_sdk": true,
+    "has_claude_cli": true,
+    "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+    "python_executable": "C:\\Python313\\python.exe",
+    "openai_version": "2.30.0",
+    "mcp_version": "1.27.0"
+  },
+  "baseline_command": "python scripts/run-tests.py --groups ABCE --repeat 1 --out reports/phase4b/baseline",
+  "baseline_attempt": "Stopped after hanging in group A. Diagnostic rerun uses the same unmodified tests, with a 12-second process deadline for official MCP.",
+  "generated": "2026-12-04T18:38:39.480058+00:00",
+  "groups": {
+    "A": {
+      "collected": 117,
+      "executed": 116,
+      "passed": 61,
+      "failures": [],
+      "errors": [
+        "tests.phase4a.lab_profile.GatedStreaming.test_invalid_arguments_never_surface_a_tool_block",
+        "tests.phase4a.lab_profile.GatedStreaming.test_invalid_tool_does_not_prevent_message_start",
+        "tests.phase4a.lab_profile.GatedStreaming.test_missing_tool_schema_blocks_without_inventing",
+        "tests.phase4a.lab_profile.GatedStreaming.test_stream_terminates_cleanly",
+        "tests.phase4a.lab_profile.GatedStreaming.test_valid_arguments_are_delivered_after_validation",
+        "tests.phase4a.cancellation.CancellationPaths.test_admin_cancel_reaches_active_turn",
+        "tests.phase4a.cancellation.CancellationPaths.test_cancel_is_idempotent",
+        "tests.phase4a.cancellation.CancellationPaths.test_cancellation_transitions_pending_calls",
+        "tests.phase4a.cancellation.CancellationPaths.test_cancelling_one_session_never_touches_another",
+        "tests.phase4a.cancellation.CancellationPaths.test_clean_stream_end_keeps_pending_tool_call_alive",
+        "tests.phase4a.cancellation.CancellationPaths.test_disconnect_cancels_after_documented_poll_window",
+        "tests.phase4a.cancellation.CancellationPaths.test_shutdown_cancels_all_active_turns",
+        "tests.phase4a.cancellation.CancellationPaths.test_writer_failure_unregisters_turn",
+        "tests.phase4a.http_hardening.HttpHardening.test_admin_routes_404_when_no_admin_token_configured",
+        "tests.phase4a.http_hardening.HttpHardening.test_admin_token_accepted_on_admin_route",
+        "tests.phase4a.http_hardening.HttpHardening.test_conflicting_content_length_rejected",
+        "tests.phase4a.http_hardening.HttpHardening.test_deeply_nested_json_does_not_crash",
+        "tests.phase4a.http_hardening.HttpHardening.test_duplicate_content_length_rejected",
+        "tests.phase4a.http_hardening.HttpHardening.test_invalid_utf8_rejected",
+        "tests.phase4a.http_hardening.HttpHardening.test_malformed_json_rejected",
+        "tests.phase4a.http_hardening.HttpHardening.test_missing_token_rejected",
+        "tests.phase4a.http_hardening.HttpHardening.test_non_numeric_content_length_rejected",
+        "tests.phase4a.http_hardening.HttpHardening.test_oversized_body_rejected_with_413",
+        "tests.phase4a.http_hardening.HttpHardening.test_oversized_tool_arguments_withheld",
+        "tests.phase4a.http_hardening.HttpHardening.test_slow_body_terminated_by_timeout",
+        "tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced",
+        "tests.phase4a.http_hardening.HttpHardening.test_token_never_echoed_in_error_bodies",
+        "tests.phase4a.http_hardening.HttpHardening.test_transfer_encoding_rejected",
+        "tests.phase4a.http_hardening.HttpHardening.test_user_token_cannot_reach_admin_routes",
+        "tests.phase4a.protocols.AnthropicSurface.test_beta_header_passthrough_does_not_break_requests",
+        "tests.phase4a.protocols.AnthropicSurface.test_count_tokens_endpoint",
+        "tests.phase4a.protocols.AnthropicSurface.test_error_shape_matches_anthropic",
+        "tests.phase4a.protocols.AnthropicSurface.test_head_api_hello",
+        "tests.phase4a.protocols.AnthropicSurface.test_health_labels_mock_identity",
+        "tests.phase4a.protocols.AnthropicSurface.test_message_grammar_is_complete",
+        "tests.phase4a.protocols.AnthropicSurface.test_message_start_carries_mock_model_identity",
+        "tests.phase4a.protocols.AnthropicSurface.test_models_endpoint",
+        "tests.phase4a.protocols.AnthropicSurface.test_named_ping_event_is_sent_during_quiet_stream",
+        "tests.phase4a.protocols.AnthropicSurface.test_tool_use_stop_reason_and_input_json_delta",
+        "tests.phase4a.protocols.AnthropicSurface.test_unknown_beta_headers_are_not_allowlisted",
+        "tests.phase4a.protocols.AnthropicSurface.test_unsupported_reasoning_and_caching_are_documented_not_silent",
+        "tests.phase4a.protocols.OpenAICompatibleSurface.test_chat_completions_nonstream",
+        "tests.phase4a.protocols.OpenAICompatibleSurface.test_chat_completions_stream_terminates_with_done",
+        "tests.phase4a.protocols.OpenAICompatibleSurface.test_chat_tool_calls_are_well_formed",
+        "tests.phase4a.protocols.OpenAICompatibleSurface.test_responses_function_call_lifecycle",
+        "tests.phase4a.protocols.OpenAICompatibleSurface.test_responses_nonstream",
+        "tests.phase4a.protocols.OpenAICompatibleSurface.test_responses_stream_typed_events",
+        "tests.phase4a.protocols.OpenAICompatibleSurface.test_responses_unsupported_parameters_are_explicit",
+        "tests.phase4a.sessions.SessionContinuity.test_documented_session_header_establishes_continuity",
+        "tests.phase4a.sessions.SessionContinuity.test_full_conversation_replay_after_restart_of_turn_processing",
+        "tests.phase4a.sessions.SessionContinuity.test_no_session_header_still_works",
+        "tests.phase4a.sessions.SessionContinuity.test_x_mock_scenario_header_has_no_effect",
+        "tests.phase4a.security.BindingAndIsolation.test_upstream_none_is_explicit_not_a_fallback",
+        "tests.phase4a.security.SanitizedLogging.test_gateway_never_logs_request_bodies",
+        "tests.phase4a.security.TokenHandling.test_token_file_roundtrip_and_permissions"
+      ],
+      "skips": [],
+      "duration_s": 22.515,
+      "official_mcp_attempt": {
+        "test": "tests.phase4a.mcp_interop.OfficialMcpSdk.test_sdk_lifecycle",
+        "status": "BLOCKED",
+        "reason": "No completion within 12 seconds"
+      }
+    },
+    "B": {
+      "collected": 9,
+      "executed": 9,
+      "passed": 0,
+      "failures": [],
+      "errors": [
+        "tests.phase4a.sdk_conformance.OpenAISDK.test_chat_completion",
+        "tests.phase4a.sdk_conformance.OpenAISDK.test_chat_stream",
+        "tests.phase4a.sdk_conformance.OpenAISDK.test_responses_api",
+        "tests.phase4a.sdk_conformance.OpenAISDK.test_responses_stream"
+      ],
+      "skips": [
+        {
+          "test": "tests.phase4a.sdk_conformance.AnthropicSDK.test_count_tokens",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "tests.phase4a.sdk_conformance.AnthropicSDK.test_error_raised_for_bad_request",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "tests.phase4a.sdk_conformance.AnthropicSDK.test_plain_message",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "tests.phase4a.sdk_conformance.AnthropicSDK.test_streaming_messages",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "tests.phase4a.sdk_conformance.AnthropicSDK.test_tool_use_roundtrip",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        }
+      ],
+      "duration_s": 8.657
+    },
+    "C": {
+      "collected": 5,
+      "executed": 5,
+      "passed": 0,
+      "failures": [],
+      "errors": [],
+      "skips": [
+        {
+          "test": "tests.phase4a.api_anything.ApiAnythingExecution.test_node_satisfies_engines",
+          "reason": "SKIP: api-anything checkout not found"
+        },
+        {
+          "test": "tests.phase4a.api_anything.ApiAnythingExecution.test_startup_against_mock_gateway",
+          "reason": "SKIP: api-anything checkout not found"
+        },
+        {
+          "test": "tests.phase4a.api_anything.ApiAnythingPinned.test_no_gateway_core_dependency_on_repo",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        },
+        {
+          "test": "tests.phase4a.api_anything.ApiAnythingPinned.test_package_metadata_engines_requirement",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        },
+        {
+          "test": "tests.phase4a.api_anything.ApiAnythingPinned.test_repo_head_is_pinned_commit_or_descendant",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        }
+      ],
+      "duration_s": 0.001
+    },
+    "E": {
+      "collected": 1,
+      "executed": 0,
+      "passed": 0,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "duration_s": 0.001,
+      "official_mcp_attempt": {
+        "test": "tests.phase4a.mcp_interop.OfficialMcpSdk.test_sdk_lifecycle",
+        "status": "BLOCKED",
+        "reason": "No completion within 12 seconds"
+      }
+    }
+  }
+}

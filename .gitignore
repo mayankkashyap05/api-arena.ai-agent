@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+reports/tmp/
+state/
+*.zip
+
+versions/
+CODE.md
+codebase.py
+codebase.yaml
+

@@ -1,0 +1,71 @@
+{
+  "python": "C:\\Python313\\python.exe",
+  "mcp_version": "1.27.0",
+  "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+  "socketpair": {
+    "status": "BLOCKED",
+    "pid": 3176,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "socketpair"
+    ],
+    "exit_code": 1,
+    "duration_s": 6.034,
+    "stages": [
+      {
+        "stage": "before_socketpair",
+        "pid": 3176,
+        "time": 19380.3731076
+      }
+    ],
+    "stderr": "Timeout (0:00:03)!\nThread 0x00004aac (most recent call first):\n  File \"C:\\Python313\\Lib\\socket.py\", line 295 in accept\n  File \"C:\\Python313\\Lib\\socket.py\", line 627 in _fallback_socketpair\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 29 in exercise\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 103 in main\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 122 in <module>\n"
+  },
+  "asyncio": {
+    "status": "BLOCKED",
+    "pid": 24280,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "asyncio"
+    ],
+    "exit_code": 1,
+    "duration_s": 6.106,
+    "stages": [
+      {
+        "stage": "before_event_loop",
+        "pid": 24280,
+        "time": 19386.4595312
+      }
+    ],
+    "stderr": "Timeout (0:00:03)!\nThread 0x00001748 (most recent call first):\n  File \"C:\\Python313\\Lib\\socket.py\", line 295 in accept\n  File \"C:\\Python313\\Lib\\socket.py\", line 627 in _fallback_socketpair\n  File \"C:\\Python313\\Lib\\asyncio\\proactor_events.py\", line 784 in _make_self_pipe\n  File \"C:\\Python313\\Lib\\asyncio\\proactor_events.py\", line 637 in __init__\n  File \"C:\\Python313\\Lib\\asyncio\\windows_events.py\", line 316 in __init__\n  File \"C:\\Python313\\Lib\\asyncio\\events.py\", line 734 in new_event_loop\n  File \"C:\\Python313\\Lib\\asyncio\\events.py\", line 837 in new_event_loop\n  File \"C:\\Python313\\Lib\\asyncio\\runners.py\", line 137 in _lazy_init\n  File \"C:\\Python313\\Lib\\asyncio\\runners.py\", line 58 in __enter__\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 65 in exercise\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 103 in main\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 122 in <module>\n"
+  },
+  "sdk": {
+    "status": "BLOCKED",
+    "pid": 25248,
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py",
+      "--worker",
+      "sdk"
+    ],
+    "exit_code": 1,
+    "duration_s": 6.027,
+    "stages": [
+      {
+        "stage": "before_event_loop",
+        "pid": 25248,
+        "time": 19392.605
+      }
+    ],
+    "stderr": "Timeout (0:00:03)!\nThread 0x0000493c (most recent call first):\n  File \"C:\\Python313\\Lib\\socket.py\", line 295 in accept\n  File \"C:\\Python313\\Lib\\socket.py\", line 627 in _fallback_socketpair\n  File \"C:\\Python313\\Lib\\asyncio\\proactor_events.py\", line 784 in _make_self_pipe\n  File \"C:\\Python313\\Lib\\asyncio\\proactor_events.py\", line 637 in __init__\n  File \"C:\\Python313\\Lib\\asyncio\\windows_events.py\", line 316 in __init__\n  File \"C:\\Python313\\Lib\\asyncio\\events.py\", line 734 in new_event_loop\n  File \"C:\\Python313\\Lib\\asyncio\\events.py\", line 837 in new_event_loop\n  File \"C:\\Python313\\Lib\\asyncio\\runners.py\", line 137 in _lazy_init\n  File \"C:\\Python313\\Lib\\asyncio\\runners.py\", line 58 in __enter__\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 65 in exercise\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 103 in main\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\scripts\\phase4b-mcp-diagnostics.py\", line 122 in <module>\n"
+  }
+}

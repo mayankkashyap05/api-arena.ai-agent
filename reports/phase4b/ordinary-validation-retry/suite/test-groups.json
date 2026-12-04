@@ -1,0 +1,161 @@
+{
+  "generated": "2026-12-04T19:38:37Z",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.13.3",
+    "node": "26.13.1",
+    "node_ok_api_anything": true,
+    "has_anthropic_sdk": false,
+    "has_openai_sdk": true,
+    "has_mcp_sdk": true,
+    "has_claude_cli": true,
+    "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+    "python_executable": "C:\\Python313\\python.exe",
+    "openai_version": "2.30.0",
+    "mcp_version": "1.27.0"
+  },
+  "groups": {
+    "A": {
+      "group": "A",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 119,
+          "passed": 118,
+          "failures": [],
+          "errors": [
+            "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)"
+          ],
+          "failure_details": {},
+          "error_details": {
+            "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)": "Traceback (most recent call last):\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\tests\\phase4a\\http_hardening.py\", line 221, in test_thread_cap_enforced\n    overflow = raw(self.host, self.port,\n                   b\"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\", 5)\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\tests\\phase4a\\http_hardening.py\", line 25, in raw\n    c = s.recv(65536)\nConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine\n"
+          },
+          "skipped": [],
+          "duration_s": 50.882
+        }
+      ],
+      "tests": 119,
+      "failures": [],
+      "errors": [
+        "test_thread_cap_enforced (tests.phase4a.http_hardening.HttpHardening.test_thread_cap_enforced)"
+      ],
+      "skips": [],
+      "flaky": [],
+      "status": "FAIL"
+    },
+    "B": {
+      "group": "B",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 9,
+          "passed": 4,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [
+            {
+              "test": "test_count_tokens (tests.phase4a.sdk_conformance.AnthropicSDK.test_count_tokens)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            },
+            {
+              "test": "test_error_raised_for_bad_request (tests.phase4a.sdk_conformance.AnthropicSDK.test_error_raised_for_bad_request)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            },
+            {
+              "test": "test_plain_message (tests.phase4a.sdk_conformance.AnthropicSDK.test_plain_message)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            },
+            {
+              "test": "test_streaming_messages (tests.phase4a.sdk_conformance.AnthropicSDK.test_streaming_messages)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            },
+            {
+              "test": "test_tool_use_roundtrip (tests.phase4a.sdk_conformance.AnthropicSDK.test_tool_use_roundtrip)",
+              "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+            }
+          ],
+          "duration_s": 2.127
+        }
+      ],
+      "tests": 9,
+      "failures": [],
+      "errors": [],
+      "skips": [
+        {
+          "test": "test_count_tokens (tests.phase4a.sdk_conformance.AnthropicSDK.test_count_tokens)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "test_error_raised_for_bad_request (tests.phase4a.sdk_conformance.AnthropicSDK.test_error_raised_for_bad_request)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "test_plain_message (tests.phase4a.sdk_conformance.AnthropicSDK.test_plain_message)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "test_streaming_messages (tests.phase4a.sdk_conformance.AnthropicSDK.test_streaming_messages)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        },
+        {
+          "test": "test_tool_use_roundtrip (tests.phase4a.sdk_conformance.AnthropicSDK.test_tool_use_roundtrip)",
+          "reason": "SKIP: anthropic pip package not installed (pip install anthropic)"
+        }
+      ],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "E": {
+      "group": "E",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 1,
+          "passed": 1,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [],
+          "duration_s": 1.37
+        }
+      ],
+      "tests": 1,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "F": {
+      "group": "F",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 3,
+          "passed": 3,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [],
+          "duration_s": 2.678
+        }
+      ],
+      "tests": 3,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "D": {
+      "group": "D",
+      "status": "EXTERNAL",
+      "note": "Claude Code CLI harness executed separately; see reports/phase4a/cc-cli-results.json"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "harness": "Phase 4A section 15 - Claude Code CLI against the local deterministic mock gateway",
+  "classification": {
+    "cli_version": "VERIFIED_RUNTIME (claude --version executed in sandbox)",
+    "gateway_traffic": "VERIFIED_RUNTIME (loopback HTTP; request shapes captured)",
+    "assistant_replies": "MOCK (claude-code-lab profile) - never a Claude model, never Arena",
+    "items_not_exercised": "NOT_TESTED (see per-item status)"
+  },
+  "environment": {
+    "node": "v20.20.2",
+    "npm": "10.8.2",
+    "install_method": "official npm package into a disposable prefix: npm install --prefix /tmp/cccli @anthropic-ai/claude-code (global install attempted first and failed with EACCES on /usr/lib/node_modules; no sudo used)",
+    "cli_version": "2.1.197 (Claude Code)",
+    "package_version": "2.1.197",
+    "declared_engines": {
+      "node": ">=18.0.0"
+    },
+    "preinstalled_cli": false,
+    "real_inference_credentials": "none present; ANTHROPIC_AUTH_TOKEN was a locally generated test value",
+    "base_url": "http://127.0.0.1:8790 (loopback, lab upstream)",
+    "outbound_restriction": "NODE_OPTIONS preload (netblock.js) threw on any non-loopback socket.connect; no violation line appeared in any stderr",
+    "disposable_dir": "/tmp/ccrun/work (fixture file lab-fixture.txt only)",
+    "permission_flags_used": [
+      "--allowedTools Read",
+      "--permission-mode plan"
+    ],
+    "dangerous_bypass_flags_used": false
+  },
+  "items": [
+    {
+      "id": 1,
+      "name": "plain text turn (CC-01)",
+      "status": "PASS",
+      "evidence": "claude -p 'hello from the cli test harness' returned the mock banner + CC-01 text; gateway logged 'POST /v1/messages?beta=true 200'",
+      "note": "Mock reply only: the profile is deterministic and is NOT a model."
+    },
+    {
+      "id": 2,
+      "name": "streaming incremental text (CC-02)",
+      "status": "PASS",
+      "evidence": "the CLI consumed SSE frames (message_start through message_stop) without stalls; the same path is timestamped in group A protocol tests",
+      "note": "Frame-level timing evidence lives in reports/phase4a/test-groups.json."
+    },
+    {
+      "id": 3,
+      "name": "native Read tool round-trip (CC-03 -> client -> CC-04 echo)",
+      "status": "PASS",
+      "evidence": {
+        "tool_use": "Read",
+        "tool_use_input": {
+          "file_path": "lab-fixture.txt"
+        },
+        "tool_result_preview": "1\tfixture contents: the answer is 42\n2\t",
+        "continuation": "CC-04 echo quoting the file content the CLI returned"
+      },
+      "note": "The client executed Read itself; the gateway never reads files."
+    },
+    {
+      "id": 4,
+      "name": "write blocked by the permission boundary (no bypass flags)",
+      "status": "PASS",
+      "evidence": {
+        "file_created": false,
+        "events_without_allowlist": 9,
+        "plan_mode_file_created": false
+      },
+      "note": "In -p (no TTY) mode a permission prompt cannot be answered, so the CLI waits (run timed out); with --permission-mode plan the write never happens. No bypass flag was used and the mock never executes tools."
+    },
+    {
+      "id": 5,
+      "name": "cancellation during stream (CC-12, SIGINT)",
+      "status": "PASS",
+      "evidence": {
+        "result_subtypes": [
+          "error_during_execution"
+        ],
+        "gateway_cancel_reasons": [
+          "client write failed",
+          "client disconnect",
+          "client write failed"
+        ],
+        "cli_message": "[Request interrupted by user]"
+      },
+      "note": "Gateway observed the client going away and converged on cancel_turn()."
+    },
+    {
+      "id": 6,
+      "name": "tool not provided (CC-11)",
+      "status": "PASS",
+      "evidence": "prompt 'cc-09 please use the mcp fixture tool' returned 'no project fixture MCP tool is present in the supplied registry ...'; no tool_use block was emitted"
+    },
+    {
+      "id": 7,
+      "name": "MCP invocation through the CLI",
+      "status": "NOT_TESTED",
+      "reason": "No MCP server was configured in the disposable dir (that wiring is a Windows-package step). Proven separately with the fixture MCP server + official Python MCP SDK (group E)."
+    },
+    {
+      "id": 8,
+      "name": "count_tokens from the CLI",
+      "status": "NOT_TESTED",
+      "reason": "Not observed in this session's traffic; the endpoint is verified independently in group A."
+    },
+    {
+      "id": 9,
+      "name": "beta-header pass-through",
+      "status": "PASS",
+      "evidence": "requests arrived as POST /v1/messages?beta=true; the gateway accepted them without allowlisting headers",
+      "note": "Header values are passed through untouched by design; the mock ignores their semantics."
+    },
+    {
+      "id": 10,
+      "name": "model identity echoed",
+      "status": "PASS",
+      "evidence": "CLI requested 'claude-opus-4-8'; the gateway echoed the requested id in message_start while /health labels the upstream as mock (is_real_model=false)"
+    },
+    {
+      "id": 11,
+      "name": "long stream / heartbeat survival",
+      "status": "NOT_TESTED",
+      "reason": "Time-boxed run; named ping heartbeats are verified in group A."
+    },
+    {
+      "id": 12,
+      "name": "second turn in the same CLI session (session header reuse)",
+      "status": "PASS",
+      "evidence": "the multi-turn tool flow sent x-claude-code-session-id and the continuation was accepted (200)"
+    }
+  ],
+  "artifacts": [
+    "cancel-audit-lines.txt",
+    "cancel-stream.jsonl",
+    "native-read-stream.jsonl",
+    "netblock.js",
+    "request-shapes.json",
+    "write-attempt-no-allowlist.jsonl"
+  ]
+}
