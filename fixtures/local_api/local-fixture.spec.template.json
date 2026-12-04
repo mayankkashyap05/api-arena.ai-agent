@@ -1,0 +1,129 @@
+{
+  "name": "local-fixture",
+  "displayName": "Arena Gateway Local Fixture",
+  "baseUrl": "http://127.0.0.1:__PORT__",
+  "description": "Project-owned harmless HTTP fixture (fixtures/local_api/fixture_server.py) used only for API Anything integration tests. Never targets external services and holds no credentials.",
+  "operations": [
+    {
+      "name": "health",
+      "description": "Liveness probe of the local fixture. Returns the process nonce.",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:__PORT__/health",
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "trigger": {
+        "url": "http://127.0.0.1:__PORT__/health"
+      },
+      "slots": [],
+      "params": [],
+      "response": {
+        "format": "json",
+        "contentType": "application/json"
+      },
+      "readOnly": true,
+      "minTier": 1
+    },
+    {
+      "name": "value",
+      "description": "Deterministic fixture value for a key (answer=42, zero=0).",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:__PORT__/fixture/value",
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "trigger": {
+        "url": "http://127.0.0.1:__PORT__/fixture/value?key={key}"
+      },
+      "slots": [
+        {
+          "param": "key",
+          "at": [
+            "query:key"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "example": "answer",
+          "description": "Fixture key: answer or zero."
+        }
+      ],
+      "response": {
+        "format": "json",
+        "contentType": "application/json"
+      },
+      "readOnly": true,
+      "minTier": 1
+    },
+    {
+      "name": "echo",
+      "description": "Echo a JSON message back. Harmless round-trip test.",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:__PORT__/fixture/echo",
+        "headers": {
+          "content-type": "application/json",
+          "accept": "application/json"
+        },
+        "body": "{\"message\": \"\"}"
+      },
+      "trigger": {
+        "url": "http://127.0.0.1:__PORT__/fixture/echo"
+      },
+      "slots": [
+        {
+          "param": "message",
+          "at": [
+            "body",
+            "json:/message"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "example": "hello-fixture",
+          "description": "Message to echo back."
+        }
+      ],
+      "response": {
+        "format": "json",
+        "contentType": "application/json"
+      },
+      "readOnly": true,
+      "minTier": 1
+    },
+    {
+      "name": "failure",
+      "description": "Deliberate 500 endpoint for error-propagation tests.",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:__PORT__/fixture/error",
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "trigger": {
+        "url": "http://127.0.0.1:__PORT__/fixture/error"
+      },
+      "slots": [],
+      "params": [],
+      "response": {
+        "format": "json",
+        "contentType": "application/json"
+      },
+      "readOnly": true,
+      "minTier": 1
+    }
+  ]
+}

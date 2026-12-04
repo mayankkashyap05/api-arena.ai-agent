@@ -38,6 +38,8 @@ GROUP_MODULES = {
           "tests.phase4a.mcp_interop.AuditEvidence",
           "tests.phase4a.mcp_interop.McpSeparation", "tests.phase4a.native_tool_contracts"],
     "B": ["tests.phase4a.sdk_conformance"],
+    # Phase 4F: real api-anything (pinned commit) against project-owned fixtures;
+    # skips with a reason when the checkout/build/Node are unavailable.
     "C": ["tests.phase4a.api_anything"],
     # E runs only the real-SDK half; the stdlib JSON-RPC half already ran in A
     "E": ["tests.phase4a.mcp_interop.OfficialMcpSdk"],
