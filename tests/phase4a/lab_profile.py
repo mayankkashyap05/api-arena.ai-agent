@@ -333,5 +333,78 @@ class GatedStreaming(unittest.TestCase):
         self.assertNotIn("tool_use", [f[2]["content_block"]["type"] for f in st.frames if f[1] == "content_block_start"])
 
 
+class SequentialChainHttp(unittest.TestCase):
+    """HTTP-level evidence for the CC-08/CC-14 lifecycles over a real loopback
+    Messages exchange with full transcript resubmission. This is deliberately
+    separate from the unit-level contracts: it proves the wire path (intake,
+    replay-aware correlation, `current`-turn slicing) as well as the lab logic.
+    It is still mock inference — not CLI or Desktop execution."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gw, cls.base = run_gateway("lab")
+
+    @classmethod
+    def tearDownClass(cls):
+        stop_gateway(cls.gw)
+
+    def _post(self, messages, tools=(READ_TOOL,)):
+        from tests.harness import http
+        code, msg = http("POST", self.base + "/v1/messages",
+                         {"model": "lab-mock-claude", "max_tokens": 128,
+                          "tools": list(tools), "messages": messages})
+        self.assertEqual(code, 200, msg)
+        return msg
+
+    def test_http_sequential_chain_dependency_and_aggregation(self):
+        prompt = "CC-08 sequential chain: read lab-fixture.txt, then read the selected fixture."
+        m1 = self._post([{"role": "user", "content": prompt}])
+        first = [b for b in m1["content"] if b["type"] == "tool_use"][0]
+        self.assertEqual(first["input"]["file_path"], "lab-fixture.txt")
+        history = [{"role": "user", "content": prompt},
+                   {"role": "assistant", "content": [first]}]
+        m2 = self._post(history + [{"role": "user", "content": [
+            tool_result_block(first, {"content": "NEXT_FIXTURE=zero"})]}])
+        second = [b for b in m2["content"] if b["type"] == "tool_use"][0]
+        self.assertEqual(second["input"]["file_path"], "lab-fixture-zero.txt",
+                         "the second fixture must be selected from the accepted first result")
+        self.assertNotEqual(first["id"], second["id"])
+        # Real clients resubmit the FULL history; the first result is therefore
+        # replayed (idempotent) and the second result's transcript prefix must
+        # match the turn that issued it.
+        full_history = history + [{"role": "user", "content": [
+            tool_result_block(first, {"content": "NEXT_FIXTURE=zero"})]}]
+        m3 = self._post(full_history + [{"role": "assistant", "content": [second]},
+                                        {"role": "user", "content": [
+                                            tool_result_block(second, {"content": "SEQUENTIAL_SECOND=read-ok"})]}])
+        text = json.dumps(m3["content"])
+        self.assertIn("CC-08", text)
+        self.assertIn(first["id"], text, "the final response must identify the first call")
+        self.assertIn(second["id"], text, "the final response must identify the second call")
+        self.assertIn("NEXT_FIXTURE=zero", text)
+        self.assertIn("SEQUENTIAL_SECOND=read-ok", text)
+        self.assertFalse([b for b in m3["content"] if b["type"] == "tool_use"],
+                         "a completed chain must not re-issue tool calls")
+
+    def test_http_cc14_continuation_reports_both_results_over_the_wire(self):
+        prompt = "CC-14: perform two independent native Reads and report both values."
+        m1 = self._post([{"role": "user", "content": prompt}])
+        issued = [b for b in m1["content"] if b["type"] == "tool_use"]
+        self.assertEqual(len(issued), 2)
+        self.assertNotEqual(issued[0]["id"], issued[1]["id"])
+        m2 = self._post([{"role": "user", "content": prompt},
+                         {"role": "assistant", "content": issued},
+                         {"role": "user", "content": [
+                             tool_result_block(issued[0], {"content": "VALUE_A=alpha-7f3"}),
+                             tool_result_block(issued[1], {"content": "VALUE_B=beta-9c1"})]}])
+        text = json.dumps(m2["content"])
+        self.assertIn("CC-14", text, "BUG-02 wire regression: full-history continuation")
+        self.assertNotIn("CC-07", text)
+        self.assertIn(issued[0]["id"], text)
+        self.assertIn(issued[1]["id"], text)
+        self.assertIn("VALUE_A=alpha-7f3", text)
+        self.assertIn("VALUE_B=beta-9c1", text)
+
+
 if __name__ == "__main__":
     unittest.main()

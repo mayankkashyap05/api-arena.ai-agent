@@ -3,11 +3,14 @@
 Responds to ordinary Anthropic Messages requests (no custom fields, no custom
 headers required). Scenarios are selected from what the *client* sent:
 
-  1. Tool-result continuation: the scenario is derived from the results at
-     the current turn boundary (CC-04/06/08/10 flows).
+  1. Tool-result continuation: correlated with the ACTUAL tool calls in the
+     transcript chain and the instruction that started it (CC-04/06/07/08/10/14
+     flows); errored, partial and replayed results are represented accurately.
   2. Otherwise the scenario is selected by matching keywords in the latest
-     user message (CC-01..CC-12). Only the client-declared tool registry is
-     used; a tool the client did not supply is never invented (CC-11).
+     user message (CC-01..CC-14). Only the client-declared tool registry is
+     used; a tool the client did not supply is never invented (CC-11). Write
+     and Edit are distinct classes, so registry ordering never changes what
+     CC-05/CC-13 request.
 
 Safety: the profile never reads files, never executes commands, never invents
 arg names. It embeds a per-turn nonce so continuation tests must use the real
@@ -31,6 +34,11 @@ from .base import ToolResultEnvelope, Upstream, UpstreamRequest
 FILE_NONCE_ARG = "nonce"          # conventional arg name the lab asks clients to echo
 BANNER = "claude-code-lab deterministic mock (not Claude, not Arena)"
 
+# The disposable fixtures CC-14 reads. Used only to recognise the shape of an
+# already-issued CC-14 chain when a continuation must be correlated with the
+# actual tool calls (BUG-02), never to invent new requests.
+MULTI_READ_PATHS = ("lab-multi-read-a.txt", "lab-multi-read-b.txt")
+
 
 def _chunks(text: str, size: int = 8):
     for i in range(0, len(text), size):
@@ -38,14 +46,20 @@ def _chunks(text: str, size: int = 8):
 
 
 def _classify_tool(tool: dict) -> str:
-    """Classify a client-declared tool by name/schema, not by hard-coded names."""
+    """Classify a client-declared tool by name/schema, not by hard-coded names.
+
+    BUG-01 fix: write/create and edit are *distinct* classes. Previously both
+    mapped to "write", so a client registry that listed Edit before Write made
+    CC-05 (native Write) request an Edit operation and CC-13 depend on
+    registry ordering. Selection semantics must not depend on order.
+    """
     name = (tool.get("name") or "").lower()
     schema = tool.get("input_schema") or {}
     props = schema.get("properties") or {}
     if "read" in name and ("file" in name or "path" in props or "file_path" in props):
         return "read"
     if any(k in name for k in ("write", "create", "edit")) and ("file_path" in props or "path" in props):
-        return "write"
+        return "edit" if "edit" in name else "write"
     if name in ("read", "read_file") or ("file_path" in props and schema.get("required") == ["file_path"]):
         return "read"
     if "fixture" in name:
@@ -81,8 +95,11 @@ class LabUpstream(Upstream):
         tools = req.tools or []
         kinds = {t["name"]: _classify_tool(t) for t in tools}
         read_names = [n for n, k in kinds.items() if k == "read"]
+        # BUG-01 fix: CC-05 requests only true write/create tools and CC-13
+        # only true edit tools; a missing intended tool yields an explicit
+        # unavailability message and is never substituted by the other.
         write_names = [n for n, k in kinds.items() if k == "write"]
-        edit_names = [n for n in write_names if "edit" in n.lower()]
+        edit_names = [n for n, k in kinds.items() if k == "edit"]
         fixture_names = [n for n, k in kinds.items() if k == "fixture"]
 
         # ---- continuation: derive scenario from ACTUAL client results -------
@@ -215,44 +232,110 @@ class LabUpstream(Upstream):
         results = req.tool_results
         last = results[-1]
         payload = last.result if isinstance(last.result, dict) else {"raw": str(last.result)}
-        if len(results) > 1 and _pick_scenario(_last_user_text(req.messages)) == "CC-14":
-            shown = [{"call_id": r.call_id, "result": r.result, "is_error": r.is_error} for r in results]
-            yield TextDelta(f"[{BANNER}] CC-14 independent Read continuation: client returned "
-                            f"{json.dumps(shown, ensure_ascii=False)[:800]}.")
-            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
-        if len(results) > 1:
-            received = [{"tool": r.name, "result": r.result, "is_error": r.is_error} for r in results]
-            text = json.dumps(received, ensure_ascii=False)[:800]
-            yield TextDelta(f"[{BANNER}] CC-07: the client returned {text}.")
-            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
-        if last.is_error:
+
+        # BUG-02 fix: a continuation is associated with the ACTUAL tool calls
+        # the client answered. The scenario is recovered from the latest user
+        # *text* message (a tool-result-only message carries no instruction,
+        # which is what made the old text probe return "" and fall through to
+        # the wrong branch), and every aggregation below is keyed by the call
+        # ids present in the transcript chain — never by arbitrary history.
+        chain = _chain_tool_uses(req.messages)
+        chain_ids = [call_id for call_id, _, _ in chain]
+        chain_args = {call_id: args for call_id, _, args in chain}
+        origin_scenario = _origin_scenario(req.messages)
+        accepted = [r for r in req.history_tool_results if not r.is_error]
+        accepted_by_id = {r.call_id: r for r in accepted}
+        pending = [cid for cid in chain_ids if cid not in accepted_by_id]
+        chain_set = set(chain_ids)
+
+        # 1) A denied/failed/blocked result is reported explicitly against its
+        #    call id: never retried, never presented as success, even when
+        #    sibling results in the same batch were accepted.
+        errored = [r for r in results if r.is_error]
+        if errored:
+            failed = ", ".join(f"{r.call_id} ({r.name})" for r in errored)
+            siblings = ", ".join(r.call_id for r in results if not r.is_error)
+            extra = f" Sibling results accepted in the same batch: {siblings}." if siblings else ""
             yield TextDelta(f"[{BANNER}] CC-06: the client reported a failed/denied tool result for "
-                            f"{last.call_id}; the lab does not retry automatically.")
+                            f"{failed}; the lab does not retry automatically and does not treat the "
+                            f"operation as completed.{extra}")
             yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
 
-        # A sequential Read chain is complete only when results for both tool
-        # calls from the current CC-08 user turn have been accepted. The prior
-        # implementation echoed only `last`, which made a successful two-Read
-        # lifecycle look incomplete even though both client results were in
-        # the transcript.
-        chain_results = _completed_read_chain(req.messages, req.history_tool_results)
-        if len(chain_results) >= 2:
-            shown = [{"call_id": r.call_id, "result": r.result} for r in chain_results]
-            yield TextDelta(f"[{BANNER}] CC-08 sequential continuation: client returned "
-                            f"{json.dumps(shown, ensure_ascii=False)[:800]}.")
+        # 2) Fully answered chain: aggregate per call id.
+        if chain_ids and not pending:
+            chain_kinds = [_kind_of_name(name, kinds) for _, name, _ in chain]
+            paths = {str(chain_args[cid].get("file_path") or chain_args[cid].get("path") or "")
+                     for cid, _, _ in chain}
+            multi_read = (len(chain) >= 2 and all(k == "read" for k in chain_kinds)
+                          and set(MULTI_READ_PATHS) <= paths)
+            if origin_scenario == "CC-14" or multi_read:
+                shown = [{"call_id": cid, "tool": name,
+                          "result": accepted_by_id[cid].result} for cid, name, _ in chain]
+                yield TextDelta(f"[{BANNER}] CC-14 independent Read continuation: every issued Read "
+                                f"was answered by the client; accepted values by call id: "
+                                f"{json.dumps(shown, ensure_ascii=False)[:900]}.")
+                yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+            if origin_scenario == "CC-08":
+                chain_results = _completed_read_chain(req.messages, req.history_tool_results)
+                if len(chain_results) >= 2:
+                    shown08 = [{"call_id": r.call_id, "result": r.result} for r in chain_results]
+                    yield TextDelta(f"[{BANNER}] CC-08 sequential continuation: client returned "
+                                    f"{json.dumps(shown08, ensure_ascii=False)[:800]}.")
+                    yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+            if len(chain) > 1:
+                shown = [{"call_id": r.call_id, "tool": r.name, "result": r.result,
+                          "is_error": r.is_error}
+                         for r in req.history_tool_results if r.call_id in chain_set]
+                blob = json.dumps(shown, ensure_ascii=False)[:900]
+                if origin_scenario == "CC-07":
+                    yield TextDelta(f"[{BANNER}] CC-07: the client returned {blob}.")
+                else:
+                    yield TextDelta(f"[{BANNER}] multi-tool continuation: the client returned {blob}.")
+                yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+
+        # 3) Partial completion is represented accurately: report what was
+        #    accepted, name what is still pending, fabricate nothing and do not
+        #    re-issue calls automatically. (CC-08's first-result hop is handled
+        #    below and is a designed chain step, not a partial state.)
+        if chain_ids and pending and origin_scenario != "CC-08" and any(r.call_id in chain_set for r in results):
+            got = ", ".join(f"{r.call_id}={json.dumps(r.result, ensure_ascii=False)[:160]}"
+                            for r in results if r.call_id in chain_set)
+            yield TextDelta(f"[{BANNER}] partial completion: accepted result(s) {got}; call id(s) "
+                            f"{', '.join(pending)} have no accepted result yet. The lab will not "
+                            f"fabricate missing values and will not re-issue calls automatically.")
             yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
 
-        last_kind = kinds.get(last.name or "", "")
+        # 4) Defensive synthetic path: several results but no transcript chain
+        #    to key on. Aggregate everything with call ids; claim no scenario
+        #    beyond what the client actually returned.
+        if len(results) > 1 and not chain_ids:
+            shown = [{"call_id": r.call_id, "tool": r.name, "result": r.result,
+                      "is_error": r.is_error} for r in results]
+            yield TextDelta(f"[{BANNER}] multi-result continuation: the client returned "
+                            f"{json.dumps(shown, ensure_ascii=False)[:900]}.")
+            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
+
+        last_kind = kinds.get(last.name or "", "") or _kind_of_name(last.name or "", {})
         if last_kind == "read" and len(results) == 1 and _beginning_of_read_chain(req.messages):
             value = payload.get("value")
             if not isinstance(value, str) or value not in ("answer", "zero"):
                 match = re.search(r"\bNEXT_FIXTURE=(answer|zero)\b", str(payload.get("content", "")))
                 value = match[1] if match else None
             if value:
+                # The second fixture is selected ONLY from the accepted first
+                # result and ONLY from the closed {answer, zero} set, so the
+                # derived path is always inside the dedicated fixture set
+                # (lab-fixture-answer.txt / lab-fixture-zero.txt). Traversal,
+                # oversized or missing selectors can never shape a path.
                 args = _build_read_args(tools, kinds, last.name, req.nonce,
                                         path=f"lab-fixture-{value}.txt")
                 yield from self._emit_tool(req, ev, last.name, args, 0)
                 yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="tool_use"); return
+            yield TextDelta(f"[{BANNER}] CC-08 chain halted: the accepted first result for "
+                            f"{last.call_id} carried no valid dependency selector (allowed: "
+                            f"answer|zero, exact match only); no second Read was issued and no "
+                            f"path outside the dedicated fixture set can be derived.")
+            yield UsageUpdate(*_usage(req)); yield ResponseCompleted(stop_reason="end_turn"); return
 
         if last_kind == "fixture":
             yield TextDelta(f"[{BANNER}] CC-10: fixture tool {last.name} completed through the ordinary "
@@ -291,6 +374,98 @@ def _last_user_text(messages: list) -> str:
         if isinstance(c, list):
             return " ".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text")
     return ""
+
+
+def _origin_user_text(messages: list) -> str:
+    """The instruction text that started the current tool chain.
+
+    BUG-02: a tool-result-only user message carries no instruction; the old
+    probe treated it as the scenario source and returned "". This scans past
+    result-only messages (and empty ones) to the latest user message that
+    actually carries text — Anthropic full-history continuations included.
+    """
+    for m in reversed(messages or []):
+        if m.get("role") != "user":
+            continue
+        c = m.get("content")
+        if isinstance(c, str):
+            if c.strip():
+                return c
+            continue
+        if isinstance(c, list):
+            if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in c):
+                continue          # part of the chain, not an instruction
+            text = " ".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text")
+            if text.strip():
+                return text
+    return ""
+
+
+def _origin_scenario(messages: list) -> str:
+    text = _origin_user_text(messages)
+    return _pick_scenario(text) if text else ""
+
+
+def _chain_tool_uses(messages: list) -> list:
+    """(call_id, name, arguments) of the assistant tool calls the client is
+    answering: the tool_use / tool_calls blocks emitted after the latest user
+    *text* message. Handles both the Anthropic block shape and the OpenAI
+    `tool_calls` shape. Correlating continuations with these actual calls is
+    the BUG-02 fix; older chains before the origin are excluded."""
+    messages = messages or []
+    start = -1
+    for i in range(len(messages) - 1, -1, -1):
+        m = messages[i]
+        if m.get("role") != "user":
+            continue
+        c = m.get("content")
+        if isinstance(c, list) and any(isinstance(b, dict) and b.get("type") == "tool_result" for b in c):
+            continue
+        text = c if isinstance(c, str) else (
+            " ".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text")
+            if isinstance(c, list) else "")
+        if text.strip():
+            start = i
+            break
+    calls = []
+    for m in messages[start + 1:]:
+        if m.get("role") != "assistant":
+            continue
+        content = m.get("content")
+        if isinstance(content, list):
+            for b in content:
+                if isinstance(b, dict) and b.get("type") == "tool_use" and isinstance(b.get("id"), str):
+                    args = b.get("input")
+                    calls.append((b["id"], str(b.get("name", "")), args if isinstance(args, dict) else {}))
+        for tc in m.get("tool_calls") or []:
+            if not isinstance(tc, dict) or not isinstance(tc.get("id"), str):
+                continue
+            fn = tc.get("function") or {}
+            try:
+                args = json.loads(fn.get("arguments") or "{}")
+            except (TypeError, ValueError):
+                args = {}
+            calls.append((tc["id"], str(fn.get("name", "")), args if isinstance(args, dict) else {}))
+    return calls
+
+
+def _kind_of_name(name: str, kinds: Dict[str, str]) -> str:
+    """Registry class for a tool name, with a name-only fallback for
+    transcripts whose registry is unavailable. Used only to describe calls the
+    client already issued; it never selects a tool to request."""
+    kind = kinds.get(name or "")
+    if kind and kind != "other":
+        return kind
+    n = (name or "").lower()
+    if "fixture" in n:
+        return "fixture"
+    if "read" in n:
+        return "read"
+    if "edit" in n:
+        return "edit"
+    if "write" in n or "create" in n:
+        return "write"
+    return kind or "other"
 
 
 def _pick_scenario(text: str) -> str:
