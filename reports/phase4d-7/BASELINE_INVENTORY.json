@@ -1,0 +1,60 @@
+{
+  "generated_utc": "2026-12-04T21:55:00Z",
+  "evidence_level": "VERIFIED_RUNTIME",
+  "repository": {
+    "owner": "mayankkashyap05",
+    "name": "api-arena.ai-agent",
+    "full_name": "mayankkashyap05/api-arena.ai-agent",
+    "visibility": "public",
+    "remote_url": "https://github.com/mayankkashyap05/api-arena.ai-agent.git",
+    "default_branch": "main",
+    "permissions": {"admin": true, "maintain": true, "push": true, "triage": true, "pull": true},
+    "remote_branches_at_baseline": ["main"],
+    "open_pull_requests_at_baseline": []
+  },
+  "local_checkout": {
+    "selected_source_branch": "main",
+    "current_working_branch": "arena/3066ceb0-api-arena-ai-agent",
+    "branch_note": "Arena Agent Mode created and tracks this working branch; the work order permits using the Arena-created branch and documenting its actual name. It was branched from main at baaa7dce.",
+    "starting_head_commit": "baaa7dce109108683351cf3046a71e3eb93ba077",
+    "latest_accessible_remote_commit": "baaa7dce109108683351cf3046a71e3eb93ba077 (origin/main)",
+    "working_tree_status_at_baseline": "clean",
+    "tracked_files": 199,
+    "existing_ci_configuration": "NONE (no .github/ directory at baseline)"
+  },
+  "environment": {
+    "evidence_level": "VERIFIED_RUNTIME",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.11.2",
+    "python_executable": ".venv/bin/python (project venv created for this session; system Python is PEP 668 externally-managed)",
+    "node": "22.22.3",
+    "npm": "10.9.8",
+    "git": "2.39.5",
+    "declared_dev_test_dependencies_installed": {
+      "anthropic": "2.17.0",
+      "openai": "3.63.0",
+      "mcp": "2.3.0"
+    },
+    "claude_code_cli": false,
+    "windows_powershell": false,
+    "network_egress_from_sandbox": "restricted to github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org (plus platform web tools)",
+    "loopback_testing": "PERMITTED (all tests bind 127.0.0.1 ephemeral ports in-process)",
+    "api_anything_node_requirement_satisfied": true
+  },
+  "repository_content_verification": {
+    "phase4c_source_changes_present": true,
+    "details": [
+      "src/gateway/upstream/lab.py contains CC-13 (native Edit) and CC-14 (two independent Reads) scenarios and the corrected CC-08 result aggregation (_completed_read_chain).",
+      "src/gateway/tracing.py implements the optional sanitized lifecycle tracer; windows/START-GATEWAY.ps1 exposes -TraceLifecycle.",
+      "tests/phase4a/native_tool_contracts.py contains the 13 focused native-tool regression tests described in the work order.",
+      "reports/phase4c/ contains the Phase 4C native execution evidence."
+    ],
+    "mismatch_note": "No mismatch: the connected GitHub checkout does contain the Phase 4C implementation described in the work order. The four review defects (BUG-01..BUG-04) were nevertheless reproduced against this exact revision (see BUG_REPRODUCTION.md)."
+  },
+  "repository_instructions": {
+    "AGENTS_md": "absent at baseline",
+    "applicable_docs": ["README.md", "docs/PROJECT_STATUS.md", "docs/COMPATIBILITY_MATRIX.md", "reports/phase4b/PROJECT_STATUS.md", "reports/phase4c/NATIVE_EXECUTION_REPORT.md"]
+  }
+}
