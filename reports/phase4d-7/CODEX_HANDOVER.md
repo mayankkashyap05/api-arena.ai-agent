@@ -73,10 +73,15 @@ py -3.11 -m venv .venv
 If any Group A test fails on Windows, treat it as a real portability regression:
 reproduce, capture the runner JSON, and fix — do not edit the expected counts.
 
-CI already covers A (ubuntu + windows), B, and C (pinned checkout built in CI):
-`.github/workflows/ci.yml`. Check the run for your push with
-`gh run list --branch arena/3066ceb0-api-arena-ai-agent` and read failures via
-`gh run view <id> --log-failed`.
+CI already covers A (ubuntu + windows), B, E and C (pinned checkout built in
+CI): `.github/workflows/ci.yml`, with `scripts/ci-verify.py` enforcing PASS +
+0 failures + 0 skips + minimum counts, so a green job can never hide a skip.
+First verified runs: `reports/phase4d-7/CI_EVIDENCE.md` (run 47436866359 at
+`e973787`: Linux A=169, **Windows A=169**, B=9, E=1, C=8, all 0 skips). Note
+the Windows result is a GitHub-hosted runner — real Windows evidence for the
+suite, but still **not** the user's machine and **not** Claude Desktop.
+Check newer runs with `gh run list --branch arena/3066ceb0-api-arena-ai-agent`
+and read failures via `gh run view <id> --log-failed`.
 
 ## 4. Phase 7 local acceptance (Windows + real client) — NOT_TESTED here
 
@@ -149,7 +154,7 @@ handling. Run Group F on the Windows machine and record the real result.
 | 5. Native MCP interop (4E) | Local PASS (stdlib + official SDK); Desktop "Blocked" root cause NOT_TESTED | `NATIVE_MCP_INTEROP.md`; §4.3 |
 | 6. API Anything integration (4F) | DONE, VERIFIED_RUNTIME (Linux), pinned upstream | `API_ANYTHING_INTEGRATION.md`; Group C 8 |
 | 7. Sanitized tracing / session hardening | DONE, default-off; Windows trace check NOT_TESTED | `docs/phase4c-sanitized-tracing.md`; §4.1 |
-| 8. CI (Linux+Windows Actions) | CONFIGURED; first run results to be read after push | `.github/workflows/ci.yml`; §3 |
+| 8. CI (Linux+Windows Actions) | DONE — first runs green with self-verifying evidence (Linux+Windows A=169, B=9, E=1, C=8, 0 skips) | `CI_EVIDENCE.md`; `.github/workflows/ci.yml` |
 | 9. Upstream transport (5/6) + Desktop acceptance (7) | GATE FAILED (blocked, by decision); acceptance NOT_TESTED | `UPSTREAM_GATE.md`; §4 |
 
 ## 6. Evidence index (all under `reports/phase4d-7/`)
