@@ -22,7 +22,7 @@ jobs:
       - name: Group A (core, no third-party packages)
         run: python scripts/run-tests.py --groups A --repeat 1 --out ci-report
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips --min-tests A=169
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
@@ -40,10 +40,12 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install -r requirements.txt
-      - name: Group B (SDK conformance)
-        run: python scripts/run-tests.py --groups B --repeat 1 --out ci-report
+      - name: Install test-only MCP SDK (Group E dependency; not a runtime dep)
+        run: python -m pip install "mcp>=1,<3"
+      - name: Groups B+E (SDK conformance, native MCP lifecycle)
+        run: python scripts/run-tests.py --groups BE --repeat 1 --out ci-report
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups B --no-skips
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups BE --no-skips --min-tests B=9,E=1
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
@@ -64,7 +66,7 @@ jobs:
         run: python scripts/run-tests.py --groups A --repeat 1 --out ci-report
         shell: bash
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips --min-tests A=169
         shell: bash
       - name: Upload test report
         if: always()
@@ -98,7 +100,7 @@ jobs:
         run: python scripts/run-tests.py --groups C --repeat 1 --out ci-report
         shell: bash
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups C --no-skips
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups C --no-skips --min-tests C=8
         shell: bash
       - name: Upload integration evidence
         if: always()

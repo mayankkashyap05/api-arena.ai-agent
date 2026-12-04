@@ -21,7 +21,15 @@ def main() -> int:
     ap.add_argument("--groups", required=True, help="contiguous group letters that must be PASS")
     ap.add_argument("--no-skips", action="store_true",
                     help="fail when any test in the expected groups was skipped")
+    ap.add_argument("--min-tests", default="",
+                    help="per-group minimum, e.g. 'A=169,B=9'; guards against a "
+                         "platform silently collecting fewer tests than expected")
     args = ap.parse_args()
+
+    minimums = {}
+    for item in filter(None, args.min_tests.split(",")):
+        letter, _, count = item.partition("=")
+        minimums[letter.strip()] = int(count)
 
     with open(args.report, encoding="utf-8") as f:
         report = json.load(f)
@@ -45,6 +53,10 @@ def main() -> int:
             problems.append(f"group {g}: {skips} skipped tests (not allowed with --no-skips)")
         if tests == 0:
             problems.append(f"group {g}: collected 0 tests")
+        minimum = minimums.get(g)
+        if minimum is not None and tests < minimum:
+            problems.append(f"group {g}: collected {tests} tests, minimum {minimum} "
+                            "(collection regression?)")
     if problems:
         for p in problems:
             print(f"CI-VERIFY FAIL: {p}", file=sys.stderr)
