@@ -30,7 +30,7 @@ Worker `error` replies carry `code`; the mediator rejects the operation with an 
 
 ## Continuation and uncertainty
 
-Anthropic/Chat/Responses normalize to one content-block history; Responses function_call items are retained. Only trailing result messages belong to the current hop. Historical accepted results do not become new instructions. The same owned lab logic executes in the child, not directly in transport tests. An additional narrow `owned-api-anything-health` fixture request selects exactly the declared call_operation with the isolated local-fixture/health arguments. The worker never invokes MCP/HTTP/filesystem tools itself.
+Anthropic/Chat/Responses normalize to one content-block history; Responses function_call items are retained. Newly accepted, non-replay tool results belong to the current hop regardless of trailing placeholder messages or results split across trailing user messages. Historical accepted results do not become new instructions. The same owned lab logic executes in the child, not directly in transport tests. An additional narrow `owned-api-anything-health` fixture request selects exactly the declared call_operation with the isolated local-fixture/health arguments. The worker never invokes MCP/HTTP/filesystem tools itself.
 
 The client/test client receives the structured call, executes it outside the gateway, and returns its actual result. Call IDs and error flags must match previously issued calls. Duplicate result replay and identical initial-request replay do **not** reissue operations. Identical args in distinct explicit client sessions are independent. A new instruction after prior tool history may legitimately repeat an operation.
 

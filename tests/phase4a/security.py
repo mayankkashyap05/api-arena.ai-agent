@@ -31,13 +31,13 @@ class TokenHandling(unittest.TestCase):
             write_token_file(p, "secret-token-value")
             self.assertEqual(read_token_file(p), "secret-token-value")
             if os.name == "nt":
-                acl = subprocess.run(
-                    ["powershell.exe", "-NoProfile", "-Command",
-                     "(Get-Acl -LiteralPath $env:GATEWAY_TEST_TOKEN_PATH).AreAccessRulesProtected"],
-                    env={**os.environ, "GATEWAY_TEST_TOKEN_PATH": p},
-                    capture_output=True, text=True, check=True, timeout=10,
-                )
-                self.assertEqual(acl.stdout.strip(), "True")
+                # Verify the owner-only DACL via the gateway's own Win32 check
+                # instead of shelling to PowerShell Get-Acl: non-interactive
+                # powershell.exe cannot always load Microsoft.PowerShell.Security
+                # (Phase 11 Group A error), while the ctypes check is exact.
+                from gateway._windows_acl import is_private
+                with open(p, "rb") as f:
+                    self.assertTrue(is_private(f.fileno()))
             else:
                 self.assertEqual(stat.S_IMODE(os.stat(p).st_mode), 0o600)
 

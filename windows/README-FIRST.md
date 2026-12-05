@@ -4,7 +4,9 @@ The gateway listens on loopback and responds with the deterministic `claude-code
 
 ```powershell
 powershell.exe -NoProfile -File .\windows\START-GATEWAY.ps1
+powershell.exe -NoProfile -File .\windows\STATUS-GATEWAY.ps1
 powershell.exe -NoProfile -File .\windows\TEST-GATEWAY.ps1
+powershell.exe -NoProfile -File .\windows\RESTART-GATEWAY.ps1
 powershell.exe -NoProfile -File .\windows\STOP-GATEWAY.ps1
 ```
 

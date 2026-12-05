@@ -85,7 +85,8 @@ class WorkerUpstream(Upstream):
         env['PYTHONNOUSERSITE'] = '1'
         env['PYTHONPATH'] = str(Path(__file__).resolve().parents[2])
         self.process = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                        stderr=subprocess.DEVNULL, env=env, bufsize=0)
+                                        stderr=subprocess.DEVNULL, env=env, bufsize=0,
+                                        cwd=str(Path(__file__).resolve().parents[2]))
         self.reader = threading.Thread(target=self._read_loop, name='gateway-worker-reader', daemon=True)
         self.reader.start()
         hello = self._rpc('hello', {'version': VERSION})
@@ -167,18 +168,12 @@ class WorkerUpstream(Upstream):
             else:
                 normalized.append(message)
         payload['messages'] = normalized
-        # Only trailing tool-result messages belong to the current hop. Older
-        # results remain history, not fresh continuation triggers.
-        current_ids = set()
-        for message in reversed(normalized):
-            blocks = message.get('content')
-            if message.get('role') != 'user' or not isinstance(blocks, list):
-                break
-            results = [b for b in blocks if isinstance(b, dict) and b.get('type') == 'tool_result']
-            if not results:
-                break
-            current_ids.update(b.get('tool_use_id') for b in results)
-        payload['tool_results'] = [r for r in payload['tool_results'] if r['call_id'] in current_ids]
+        # `tool_results` already holds only newly-accepted results for this
+        # hop (server._intake_results, replayed==False), for every protocol.
+        # Re-filtering by trailing message position here would drop valid
+        # results whenever a client appends a placeholder/instruction message
+        # after them or splits them across messages (Phase 11 Desktop failure).
+        # Trust the server's current-hop determination; history stays separate.
         rid = self._send('turn', payload)
         tracing = self.tracer is not None and self.tracer.enabled
         if tracing:
