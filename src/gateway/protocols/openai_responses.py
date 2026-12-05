@@ -62,9 +62,21 @@ def parse(body: dict) -> ParsedRequest:
         for item in inp:
             if not isinstance(item, dict):
                 raise GatewayError("invalid_request", "input items must be objects", 400)
-            if item.get("type") == "function_call_output":
+            if item.get("type") == "function_call":
+                try:
+                    arguments = json.loads(item.get("arguments", "{}"))
+                except (ValueError, TypeError):
+                    raise GatewayError("invalid_request", "function_call arguments must be JSON", 400)
+                if not isinstance(arguments, dict) or not isinstance(item.get("call_id"), str):
+                    raise GatewayError("invalid_request", "invalid function_call history", 400)
+                msgs.append({"role": "assistant", "content": [{"type": "tool_use",
+                             "id": item["call_id"], "name": item.get("name", ""), "input": arguments}]})
+            elif item.get("type") == "function_call_output":
                 results.append({"tool_use_id": item.get("call_id"), "content": item.get("output", ""),
                                 "is_error": bool(item.get("is_error", False))})
+                msgs.append({"role": "user", "content": [{"type": "tool_result",
+                             "tool_use_id": item.get("call_id"), "content": item.get("output", ""),
+                             "is_error": bool(item.get("is_error", False))}]})
             elif item.get("type") == "message" or "role" in item:
                 c = item.get("content")
                 if isinstance(c, list):

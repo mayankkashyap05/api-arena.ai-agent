@@ -107,6 +107,16 @@ class LabUpstream(Upstream):
             yield from self._continue(req, ev, tools, kinds)
             return
 
+        # An existing chain without a current result is not a new instruction.
+        # Delivery may have been lost, or the client may be replaying history.
+        # New call IDs would not make repeating its side effects safe.
+        if _chain_tool_uses(req.messages):
+            yield TextDelta(f"[{BANNER}] existing tool chain without a current result; "
+                            "delivery/completion is uncertain. No operation was reissued; "
+                            "the client must resolve the pending operation or send a new instruction.")
+            yield ResponseCompleted(stop_reason="end_turn")
+            return
+
         text = _origin_user_text(req.messages)
         scenario = _pick_scenario(text)
 

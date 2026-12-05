@@ -1,0 +1,62 @@
+{
+  "generated": "2026-12-05T07:01:01Z",
+  "environment": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "system": "Linux",
+    "python": "3.11.2",
+    "node": "22.22.3",
+    "node_ok_api_anything": true,
+    "has_anthropic_sdk": true,
+    "has_openai_sdk": true,
+    "has_mcp_sdk": true,
+    "has_claude_cli": false,
+    "cwd": "/home/user/api-arena.ai-agent",
+    "python_executable": "/home/user/api-arena.ai-agent/.venv/bin/python",
+    "anthropic_version": "2.17.0",
+    "openai_version": "3.63.0",
+    "mcp_version": "2.3.0"
+  },
+  "groups": {
+    "C": {
+      "group": "C",
+      "runs": [
+        {
+          "run": 1,
+          "test_ids": [
+            "tests.phase4a.api_anything.ApiAnythingCliContracts.test_echo_posts_real_body",
+            "tests.phase4a.api_anything.ApiAnythingCliContracts.test_error_propagation_from_fixture_500",
+            "tests.phase4a.api_anything.ApiAnythingCliContracts.test_health_returns_fixture_nonce",
+            "tests.phase4a.api_anything.ApiAnythingCliContracts.test_missing_required_param_fails_cleanly",
+            "tests.phase4a.api_anything.ApiAnythingCliContracts.test_unknown_operation_fails_cleanly",
+            "tests.phase4a.api_anything.ApiAnythingCliContracts.test_value_answer",
+            "tests.phase4a.api_anything.ApiAnythingMcpContracts.test_mcp_surface_lists_and_calls_owned_ops",
+            "tests.phase4a.api_anything.ApiAnythingRequestLogContracts.test_log_records_paths_and_hashed_bodies_only"
+          ],
+          "tests": 8,
+          "passed": 8,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [],
+          "duration_s": 4.414
+        }
+      ],
+      "tests": 8,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "D": {
+      "group": "D",
+      "status": "EXTERNAL",
+      "note": "Claude Code CLI harness executed separately; see reports/phase4a/cc-cli-results.json"
+    },
+    "F": {
+      "group": "F",
+      "status": "NOT_TESTED"
+    }
+  }
+}

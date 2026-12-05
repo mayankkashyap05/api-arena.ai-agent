@@ -35,7 +35,7 @@ GROUP_MODULES = {
     # BUG-04 fix: tests.phase4a.native_tool_contracts is part of the mandatory
     # core suite. It was implemented in Phase 4C but never registered here, so
     # the grouped runner silently skipped all 13 (now 26) contract regressions.
-    "A": ["tests.phase4a.base", "tests.phase4a.lab_profile", "tests.phase4a.cancellation",
+    "A": ["tests.phase4a.worker_transport", "tests.phase4a.upstream_contract", "tests.phase4a.base", "tests.phase4a.lab_profile", "tests.phase4a.cancellation",
           "tests.phase4a.http_hardening", "tests.phase4a.protocols", "tests.phase4a.sessions",
           "tests.phase4a.security", "tests.phase4a.portability", "tests.phase4a.mcp_interop.FixtureJsonRpc",
           "tests.phase4a.mcp_interop.AuditEvidence",
@@ -62,10 +62,29 @@ def run_group(group: str, modules, repeat: int) -> dict:
         suite = unittest.TestSuite()
         for m in modules:
             suite.addTests(loader.loadTestsFromName(m))
+        def test_ids(items):
+            for item in items:
+                if isinstance(item, unittest.TestSuite):
+                    yield from test_ids(item)
+                else:
+                    yield item.id()
+        collected_ids = list(test_ids(suite))
+        if len(set(collected_ids)) != len(collected_ids):
+            raise RuntimeError(f"duplicate test collection in group {group}")
         stream = io.StringIO()
         result = unittest.TextTestRunner(stream=stream, verbosity=1).run(suite)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            from gateway.auth import redact
+            for test, detail in result.failures + result.errors:
+                # Keep diagnostics available through GitHub Check annotations
+                # when artifact/log hosts cannot be reached. Test fixtures only;
+                # sanitize credential-shaped strings before publication.
+                safe = redact(detail, [])[-5000:]
+                safe = safe.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                print(f"::error title=Group {group} {test.id()}::{safe}", flush=True)
         runs.append({
             "run": i + 1,
+            "test_ids": collected_ids,
             "tests": result.testsRun,
             "passed": result.testsRun - len(result.failures) - len(result.errors) - len(result.skipped),
             "failures": [str(t) for t, _ in result.failures],

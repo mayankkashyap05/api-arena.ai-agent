@@ -15,17 +15,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
       - name: Group A (core, no third-party packages)
         run: python scripts/run-tests.py --groups A --repeat 1 --out ci-report
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips --min-tests A=169
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips --min-tests A=200
+      - name: Verify portable release integrity
+        run: |
+          python scripts/package-release.py gateway-ci.zip
+          python scripts/verify-release.py gateway-ci.zip
       - name: Upload test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: test-groups-linux
           path: ci-report/
@@ -35,8 +39,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
       - run: python -m pip install -r requirements.txt
@@ -45,10 +49,10 @@ jobs:
       - name: Groups B+E (SDK conformance, native MCP lifecycle)
         run: python scripts/run-tests.py --groups BE --repeat 1 --out ci-report
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups BE --no-skips --min-tests B=9,E=1
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups BE --no-skips --min-tests B=18,E=1
       - name: Upload test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: test-groups-sdk
           path: ci-report/
@@ -58,19 +62,19 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
       - name: Group A (core portability on Windows)
-        run: python scripts/run-tests.py --groups A --repeat 1 --out ci-report
+        run: python scripts/run-tests.py --groups AF --repeat 1 --out ci-report
         shell: bash
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips --min-tests A=169
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups AF --no-skips --min-tests A=200,F=4
         shell: bash
       - name: Upload test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: test-groups-windows
           path: ci-report/
@@ -80,20 +84,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
       - name: Clone pinned api-anything (pinned commit only)
         run: |
           git clone https://github.com/goodnight000/api-anything.git "$RUNNER_TEMP/api-anything"
           git -C "$RUNNER_TEMP/api-anything" checkout 0a2f1c362efb27bc5cc35dc770aff4bf464fbad7
-      - name: Build pinned checkout (npm ci runs prepare -> dist/)
+      - name: Build pinned checkout (reviewed TypeScript build only)
         working-directory: ${{ runner.temp }}/api-anything
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
       - name: Group C (integration against owned local fixtures)
         env:
           API_ANYTHING_DIR: ${{ runner.temp }}/api-anything
@@ -104,7 +110,7 @@ jobs:
         shell: bash
       - name: Upload integration evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: test-groups-api-anything
           path: ci-report/

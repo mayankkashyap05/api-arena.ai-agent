@@ -1,0 +1,342 @@
+{
+  "upstream": "https://github.com/parham7991/arena-account-bridge",
+  "revision": "40c189bcf3d822fc11545bc7a30e0e3387ebb706",
+  "files": [
+    {
+      "path": "arena-account-bridge/.env.example",
+      "sha256": "4223aeef997144c041f888130dc2186e5f7a7220ca74802d80d2110688b43d28",
+      "lines": 34,
+      "classification": "E",
+      "reason": "No runtime semantics; retained third-party metadata only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/.gitignore",
+      "sha256": "69a57b6e634c55cbfd111587979e68153138b1c3438f9e96f64414639fd60641",
+      "lines": 7,
+      "classification": "E",
+      "reason": "No runtime semantics; retained third-party metadata only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/LICENSE",
+      "sha256": "467508591b03d91b7e86f2b2e9ebd483ff1fa99efa15e8b752dfebf65c252138",
+      "lines": 21,
+      "classification": "E",
+      "reason": "No runtime semantics; retained third-party metadata only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/README.md",
+      "sha256": "d27e14ab2172fc5bf06e087e9ccc430d78759a7013f3588c2e9d82277138b3ad",
+      "lines": 197,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/SKILL.md",
+      "sha256": "fea83b0c5d5f355a30e0fe2a883686ceb25d12e2550edef4f088dca8fff87511",
+      "lines": 255,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/assets/banner.svg",
+      "sha256": "18ec42c966d4d6093a79cfa8784a2e9d6fd969e8ba2ee815d3635e26b813a563",
+      "lines": 105,
+      "classification": "E",
+      "reason": "No runtime semantics; retained third-party metadata only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/assets/hero.png",
+      "sha256": "cf6330963076e87684f6f8d5ca1d4b9ac71b6800f6ae72c583f1a417295d1c4f",
+      "lines": 20263,
+      "classification": "E",
+      "reason": "No runtime semantics; retained third-party metadata only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/attach-session.mjs",
+      "sha256": "615ed4d681e75966ab91fed2cbe4105613c8d0e5cf88fd2dbd7f8274e07ec50f",
+      "lines": 81,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/debug-session.mjs",
+      "sha256": "ffd4a0dd9933ab94babbf5c8d99bec7c4dbea81698082c01071443c082510712",
+      "lines": 45,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/inspect-composer.mjs",
+      "sha256": "595a5e67ac7bac3cb799231a38ba4e4312bca45fe3a3957dc23f0b25c1e84853",
+      "lines": 47,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/login.mjs",
+      "sha256": "9288950884572e050ed7c4e65c13b8c32165eb9b71fe6f709ec46108206f12f5",
+      "lines": 87,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/new-agent.mjs",
+      "sha256": "358f4d40e0890ff332b67a699c27e33ebf2b22b22a0fdf41e7337cec7a29fc4c",
+      "lines": 72,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/read-session.mjs",
+      "sha256": "7cd892789eb12086901880cd7473656ad31bbd4817d77babd3290c77a3839b1f",
+      "lines": 62,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/selftest.mjs",
+      "sha256": "883c9f6865089a436b5bddad15fc87aa68f5668328d550ed9dfd8d5d4b59d8b5",
+      "lines": 58,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/verify-session.mjs",
+      "sha256": "5344312563ce06bd89b1c7ac01e59c9c24cc75fb665bb445cded2e6fd6ddbc30",
+      "lines": 83,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bin/warp-setup.mjs",
+      "sha256": "53e98def759c6407f63b026c2f8fd22b5c06e4a4d1cdec858d06cf0e366dd25d",
+      "lines": 117,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/bootstrap.sh",
+      "sha256": "294b1994d88ccbe80428da8be24c7e3fd1756aa4660963f958b9e17a1d444068",
+      "lines": 27,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/install.sh",
+      "sha256": "2d9ceccd22e27f22443c8e08e2c5283798b5b05cb6cef77c302e83d8f1b25594",
+      "lines": 168,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/package-lock.json",
+      "sha256": "ce118bc09944cb7b3e811c9860e07e6c8cc6491bcb00bda29f40d4221ddfb7a1",
+      "lines": 62,
+      "classification": "E",
+      "reason": "No runtime semantics; retained third-party metadata only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/package.json",
+      "sha256": "44e78d7d49461dcfcd88003d82e4be1a2fb59647e341167f0a8a4e9c25d0c73a",
+      "lines": 17,
+      "classification": "E",
+      "reason": "No runtime semantics; retained third-party metadata only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/prompts/README.md",
+      "sha256": "9008c2f092b2eb9badef0ee6a4c93b0adaf6a860b3842c03fb1d1b0563ec387d",
+      "lines": 51,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/prompts/arena-install-prompt.md",
+      "sha256": "b22551858edff299b46650db1e6b1b524f3e131dfd5d667b99657e213b772e26",
+      "lines": 81,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/run.sh",
+      "sha256": "34ed2302aa28bc37b15efec7ba9cc0f1bfa37c5625b2138a9a616b22bb525243",
+      "lines": 8,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/arena-login.mjs",
+      "sha256": "f15fc230348cedebb6a8fe06b99062272a137766d4a03d8f4d94f86aecd326bf",
+      "lines": 181,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/bridge.mjs",
+      "sha256": "be9564a4b00a0cc7de750bf3558a3eaf8fc4b6b09bd336099772dc82ed339f08",
+      "lines": 499,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/config.mjs",
+      "sha256": "35389eee2233c99d9ee68e5bc9b74f324c6d67de985b74479652480dbda152a5",
+      "lines": 86,
+      "classification": "B",
+      "reason": "Generic logic requires isolation from credential/platform configuration; no runtime reuse justified.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/cookie.mjs",
+      "sha256": "1ab1de5aac7cc27d32c207c86eab4e22fa18b41270fd70e92a6508f791f1dc9d",
+      "lines": 76,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/credentials.mjs",
+      "sha256": "cd34dd82eb9f336ee05601315712d643330e6b4106140006be49253d624a9d22",
+      "lines": 173,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/crypto.mjs",
+      "sha256": "fb395255cabdf600e12cfa07543a4d3679c438538d1177aad8fce7bf48d5e3c1",
+      "lines": 32,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/format.mjs",
+      "sha256": "70b3ee81d60206cd572808892b0ee414a13e4df86ac38cd3ef52d55a768bfd9a",
+      "lines": 212,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/index.mjs",
+      "sha256": "c6d0337abdce9bf965bed2887a9d88fb734d235f88dd11e0d224c0802edd4bf1",
+      "lines": 146,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/parser.mjs",
+      "sha256": "b31b1f9df9aed769326aac77b9f32a2b09b8eb4b1827f01dde111803dc6e9050",
+      "lines": 353,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/recaptcha.mjs",
+      "sha256": "856e039690a9f6e229a46c999064ebaff72ce82aa0295521356c8210fb92d625",
+      "lines": 48,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/server.mjs",
+      "sha256": "0799e1d76e6f9452be71685f26958e35e6d88871d517c53a39221fb0313aa91e",
+      "lines": 192,
+      "classification": "B",
+      "reason": "Generic logic requires isolation from credential/platform configuration; no runtime reuse justified.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/sessions.mjs",
+      "sha256": "dceb184e53f03023e567bde36c154b609c12b64b7758c41dd24c057d72975fe5",
+      "lines": 55,
+      "classification": "B",
+      "reason": "Generic logic requires isolation from credential/platform configuration; no runtime reuse justified.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/src/util.mjs",
+      "sha256": "79fa747ab4592519390dca8820d4ba1e252334873238e6db9a127c7fa19023e4",
+      "lines": 116,
+      "classification": "A",
+      "reason": "Pure helper functions; not needed by stdlib gateway. util.log does write stderr when called; no import-time network.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/test/cookie.test.mjs",
+      "sha256": "aae6f0c4f994379e2782d317c78504c5dba754e23370e2b29657bc1938d885d1",
+      "lines": 50,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/test/crypto.test.mjs",
+      "sha256": "5ecc8d5fc1c0a676baf39597610000a075819d751bc077773af21aac762c29ff",
+      "lines": 37,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/test/format.test.mjs",
+      "sha256": "b52e8035588a39969f8fdfe9e17e7a384a93b59a9b748ee337153038d7f2d9ab",
+      "lines": 74,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/test/parser.test.mjs",
+      "sha256": "9b73b110d3a2556bd57cf7f1f0db27f004e97c228f1e3b5f350b63d2c7402b4b",
+      "lines": 110,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/test/server.test.mjs",
+      "sha256": "765593b84b940e7732cc892765f929483106aa04573c52631b8d823c501914ca",
+      "lines": 33,
+      "classification": "C",
+      "reason": "Platform-oriented formatting/crypto compatibility or documentation; reference only.",
+      "runtime_reused": false
+    },
+    {
+      "path": "arena-account-bridge/warp.sh",
+      "sha256": "005d3674d62772e32959d7692bb515991b0ac1a0adc95ee84cbe1124723b7022",
+      "lines": 58,
+      "classification": "D",
+      "reason": "Account access, private transport, browser/CAPTCHA/WARP or entry point invoking it. Never activated.",
+      "runtime_reused": false
+    }
+  ]
+}

@@ -112,5 +112,21 @@ class OpenAISDK(unittest.TestCase):
         self.assertIn("response.completed", events)
 
 
+class WorkerAnthropicSDK(AnthropicSDK):
+    @classmethod
+    def setUpClass(cls):
+        cls.gw, cls.base = run_gateway("worker")
+        import anthropic
+        cls.client = anthropic.Anthropic(api_key=TOKEN, base_url=cls.base)
+
+
+class WorkerOpenAISDK(OpenAISDK):
+    @classmethod
+    def setUpClass(cls):
+        cls.gw, cls.base = run_gateway("worker")
+        import openai
+        cls.client = openai.OpenAI(api_key=TOKEN, base_url=cls.base + "/v1")
+
+
 if __name__ == "__main__":
     unittest.main()

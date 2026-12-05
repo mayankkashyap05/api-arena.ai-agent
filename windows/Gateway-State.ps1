@@ -3,8 +3,13 @@ param([string]$StateDirectory)
 $root = Split-Path $PSScriptRoot -Parent
 $stateDir = if ($StateDirectory) {
   $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($StateDirectory)
-} else {
+} elseif (Test-Path -LiteralPath (Join-Path $root 'state')) {
+  # Preserve legacy state/credentials; migration must be explicit, never rotate
+  # credentials or strand a running process merely because software updated.
   Join-Path $root 'state'
+} else {
+  if (!$env:LOCALAPPDATA) { throw 'LOCALAPPDATA unavailable; pass an explicit protected -StateDirectory.' }
+  Join-Path $env:LOCALAPPDATA 'ArenaGateway'
 }
 $pidFile = Join-Path $stateDir 'gateway.pid'
 $portFile = Join-Path $stateDir 'gateway.port'

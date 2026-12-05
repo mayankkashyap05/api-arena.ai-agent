@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
   [ValidateRange(1,65535)][int]$Port = 8787,
-  [ValidateSet('lab','mock','none')][string]$Upstream = 'lab',
+  [ValidateSet('lab','mock','worker','none')][string]$Upstream = 'lab',
   [switch]$NewToken,
   [switch]$TraceLifecycle,
   [string]$StateDirectory
@@ -93,6 +93,8 @@ try {
     }
 
     Set-Content -LiteralPath $portFile -Value $chosen -Encoding Ascii
+    Write-Host "Upstream $Upstream (no actual Arena reasoning; ARENA_UPSTREAM_BLOCKED)"
+    if ($Upstream -eq 'worker') { Write-Host 'Owned contract worker starts lazily on first inference. Verify worker_pid via authenticated /health.' }
     Write-Host "Gateway ready. Base URL http://127.0.0.1:$chosen"
     Write-Host "Client token file $tokenFile"
     Write-Host "Administrative token file $adminFile"

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import List
 
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
-VALID_UPSTREAMS = {"mock", "lab", "none"}
+VALID_UPSTREAMS = {"mock", "lab", "worker", "none"}
 
 
 @dataclass
