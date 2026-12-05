@@ -17,8 +17,9 @@ import unittest
 from tests.groups import has_module
 
 HAVE_MCP_SDK = has_module("mcp")
-SERVER = os.path.join("src", "gateway", "mcp", "server.py")
-ENV = {**os.environ, "PYTHONPATH": os.path.abspath("src")}
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SERVER = os.path.join(_ROOT, "src", "gateway", "mcp", "server.py")
+ENV = {**os.environ, "PYTHONPATH": os.path.join(_ROOT, "src")}
 
 
 class FixtureJsonRpc(unittest.TestCase):
@@ -53,7 +54,9 @@ class FixtureJsonRpc(unittest.TestCase):
     def test_lifecycle(self):
         init = self.init()
         self.assertIn(init["protocolVersion"], {"2024-11-05", "2025-03-26", "2025-06-18"})
-        self.assertEqual(init["serverInfo"]["name"], "phase3-fixture-mcp")
+        # Phase 4D: serverInfo renamed from the historical "phase3-fixture-mcp"
+        # to match the phase4c fixture workspace registration.
+        self.assertEqual(init["serverInfo"]["name"], "phase4c-fixture-mcp")
         self.proc.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
         self.proc.stdin.flush()
         tools = self.rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]
@@ -102,17 +105,121 @@ class FixtureJsonRpc(unittest.TestCase):
             self.assertFalse(any(banned in n for n in names), f"tool {banned!r} must not exist")
 
 
+class AuditEvidence(unittest.TestCase):
+    """Phase 4D: sanitized fixture execution evidence.
+
+    ARENA_FIXTURE_AUDIT_FILE records one JSONL line per invocation with
+    timestamp, pid, server id, tool, enum-constrained key, invocation id,
+    outcome and a result digest — never raw arguments or result content.
+    An unwritable audit file must never break the MCP protocol.
+    """
+
+    def setUp(self):
+        import tempfile
+        self._dir = tempfile.TemporaryDirectory()
+        self.audit = os.path.join(self._dir.name, "fixture-audit.jsonl")
+
+    def tearDown(self):
+        self._dir.cleanup()
+
+    def _spawn(self, audit_path):
+        env = {**os.environ, "PYTHONPATH": os.path.join(_ROOT, "src"),
+               "ARENA_FIXTURE_AUDIT_FILE": audit_path}
+        return subprocess.Popen([sys.executable, SERVER], stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True, env=env, cwd=_ROOT)
+
+    def _session(self, proc, call_params):
+        def rpc(obj):
+            proc.stdin.write(json.dumps(obj) + "\n")
+            proc.stdin.flush()
+            line = proc.stdout.readline()
+            self.assertTrue(line, "server closed the stream unexpectedly")
+            return json.loads(line)
+        rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+             "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                        "clientInfo": {"name": "audit-test", "version": "0"}}})
+        proc.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
+        proc.stdin.flush()
+        return rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": call_params})
+
+    def test_successful_invocation_records_sanitized_evidence(self):
+        import hashlib
+        proc = self._spawn(self.audit)
+        try:
+            result = self._session(proc, {"name": "fixture_value", "arguments": {"key": "answer"},
+                                          "_meta": {"progressToken": "inv-0001"}})
+            self.assertFalse(result["result"]["isError"])
+        finally:
+            proc.kill()
+            proc.communicate(timeout=5)
+        with open(self.audit, encoding="utf-8") as stream:
+            raw = stream.read()
+        lines = [json.loads(line) for line in raw.splitlines() if line.strip()]
+        self.assertEqual(len(lines), 1)
+        event = lines[0]
+        self.assertEqual(event["server"], "phase4c-fixture-mcp")
+        self.assertEqual(event["tool"], "fixture_value")
+        self.assertEqual(event["key"], "answer")
+        self.assertEqual(event["outcome"], "ok")
+        self.assertEqual(event["invocation_id"], "inv-0001")
+        self.assertIn("timestamp", event)
+        self.assertIsInstance(event["pid"], int)
+        canonical = json.dumps({"key": "answer", "value": 42}, sort_keys=True, separators=(",", ":"))
+        self.assertEqual(event["result_digest"], hashlib.sha256(canonical.encode()).hexdigest())
+        # result CONTENT is not retained; only its digest
+        self.assertNotIn('"value"', raw)
+
+    def test_invalid_key_is_audited_without_retaining_the_raw_argument(self):
+        proc = self._spawn(self.audit)
+        try:
+            result = self._session(proc, {"name": "fixture_value",
+                                          "arguments": {"key": "private-raw-argument"}})
+            self.assertTrue(result["result"]["isError"])
+        finally:
+            proc.kill()
+            proc.communicate(timeout=5)
+        with open(self.audit, encoding="utf-8") as stream:
+            raw = stream.read()
+        self.assertNotIn("private-raw-argument", raw, "raw arguments must never be logged")
+        event = json.loads(raw.splitlines()[0])
+        self.assertIsNone(event["key"])
+        self.assertEqual(event["outcome"], "error")
+
+    def test_unwritable_audit_file_does_not_break_the_protocol(self):
+        bad_path = os.path.join(self._dir.name, "missing-dir", "audit.jsonl")
+        proc = self._spawn(bad_path)
+        try:
+            result = self._session(proc, {"name": "fixture_value", "arguments": {"key": "zero"}})
+            self.assertFalse(result["result"]["isError"])
+            payload = json.loads(result["result"]["content"][0]["text"])
+            self.assertEqual(payload, {"key": "zero", "value": 0})
+            self.assertIsNone(proc.poll(),
+                              "the server must stay alive when the audit file cannot be written")
+            # a second call still works
+            result2 = self._session(proc, {"name": "fixture_value", "arguments": {"key": "answer"}})
+            self.assertFalse(result2["result"]["isError"])
+        finally:
+            proc.kill()
+            proc.communicate(timeout=5)
+
+
 @unittest.skipUnless(HAVE_MCP_SDK, "SKIP: official `mcp` python SDK not installed (pip install mcp)")
 class OfficialMcpSdk(unittest.TestCase):
     """Real SDK client — separate evidence level from the stdlib fixture client."""
 
     def test_sdk_lifecycle(self):
         # Bound event-loop initialization as well as the protocol exchange.
+        # The child needs the repo root (tests package) and src (gateway package)
+        # regardless of how the parent was launched, so set PYTHONPATH explicitly.
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+        env = {**os.environ,
+               "PYTHONPATH": os.pathsep.join([os.path.join(root, "src"), root])}
         result = subprocess.run(
             [sys.executable, "-c",
              "from tests.phase4a.mcp_interop import OfficialMcpSdk; "
              "OfficialMcpSdk().exercise_sdk_lifecycle()"],
-            capture_output=True, text=True, timeout=15,
+            capture_output=True, text=True, timeout=15, env=env, cwd=root,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 

@@ -9,3 +9,5 @@ CODE.md
 codebase.py
 codebase.yaml
 
+.venv/
+.pytest_cache/

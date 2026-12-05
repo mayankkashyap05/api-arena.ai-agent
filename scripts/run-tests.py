@@ -27,13 +27,22 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+# the gateway package lives under src/; make the runner self-sufficient so CI and
+# ad-hoc invocations do not depend on an external PYTHONPATH (was: PYTHONPATH=src:.)
+sys.path.insert(0, os.path.join(ROOT, "src"))
 
 GROUP_MODULES = {
+    # BUG-04 fix: tests.phase4a.native_tool_contracts is part of the mandatory
+    # core suite. It was implemented in Phase 4C but never registered here, so
+    # the grouped runner silently skipped all 13 (now 26) contract regressions.
     "A": ["tests.phase4a.base", "tests.phase4a.lab_profile", "tests.phase4a.cancellation",
           "tests.phase4a.http_hardening", "tests.phase4a.protocols", "tests.phase4a.sessions",
           "tests.phase4a.security", "tests.phase4a.portability", "tests.phase4a.mcp_interop.FixtureJsonRpc",
-          "tests.phase4a.mcp_interop.McpSeparation"],
+          "tests.phase4a.mcp_interop.AuditEvidence",
+          "tests.phase4a.mcp_interop.McpSeparation", "tests.phase4a.native_tool_contracts"],
     "B": ["tests.phase4a.sdk_conformance"],
+    # Phase 4F: real api-anything (pinned commit) against project-owned fixtures;
+    # skips with a reason when the checkout/build/Node are unavailable.
     "C": ["tests.phase4a.api_anything"],
     # E runs only the real-SDK half; the stdlib JSON-RPC half already ran in A
     "E": ["tests.phase4a.mcp_interop.OfficialMcpSdk"],

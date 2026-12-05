@@ -1,0 +1,140 @@
+{
+  "generated_utc": "2026-12-04T21:49:33Z",
+  "evidence_level": "VERIFIED_RUNTIME",
+  "commit_under_test": "baaa7dce109108683351cf3046a71e3eb93ba077 (unmodified working tree except .venv/ and .gitignore additions)",
+  "command": "PYTHONPATH=src:. .venv/bin/python scripts/run-tests.py --groups ABCEF --repeat 1 --out reports/tmp/baseline-full",
+  "environment": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "system": "Linux",
+    "python": "3.11.2",
+    "node": "22.22.3",
+    "node_ok_api_anything": true,
+    "has_anthropic_sdk": true,
+    "has_openai_sdk": true,
+    "has_mcp_sdk": true,
+    "has_claude_cli": false,
+    "cwd": "/home/user/api-arena.ai-agent",
+    "python_executable": "/home/user/api-arena.ai-agent/.venv/bin/python",
+    "anthropic_version": "2.17.0",
+    "openai_version": "3.63.0",
+    "mcp_version": "2.3.0"
+  },
+  "groups": {
+    "A": {
+      "description_note": "A",
+      "status": "PASS",
+      "tests": 119,
+      "passed": 119,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "duration_s": 37.897
+    },
+    "B": {
+      "description_note": "B",
+      "status": "PASS",
+      "tests": 9,
+      "passed": 9,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "duration_s": 1.591
+    },
+    "C": {
+      "description_note": "C",
+      "status": "NOT_TESTED",
+      "tests": 5,
+      "passed": 0,
+      "failures": [],
+      "errors": [],
+      "skips": [
+        {
+          "test": "test_node_satisfies_engines (tests.phase4a.api_anything.ApiAnythingExecution.test_node_satisfies_engines)",
+          "reason": "SKIP: api-anything checkout not found"
+        },
+        {
+          "test": "test_startup_against_mock_gateway (tests.phase4a.api_anything.ApiAnythingExecution.test_startup_against_mock_gateway)",
+          "reason": "SKIP: api-anything checkout not found"
+        },
+        {
+          "test": "test_no_gateway_core_dependency_on_repo (tests.phase4a.api_anything.ApiAnythingPinned.test_no_gateway_core_dependency_on_repo)",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        },
+        {
+          "test": "test_package_metadata_engines_requirement (tests.phase4a.api_anything.ApiAnythingPinned.test_package_metadata_engines_requirement)",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        },
+        {
+          "test": "test_repo_head_is_pinned_commit_or_descendant (tests.phase4a.api_anything.ApiAnythingPinned.test_repo_head_is_pinned_commit_or_descendant)",
+          "reason": "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)"
+        }
+      ],
+      "flaky": [],
+      "duration_s": 0.002
+    },
+    "E": {
+      "description_note": "E",
+      "status": "PASS",
+      "tests": 1,
+      "passed": 1,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "duration_s": 0.748
+    },
+    "F": {
+      "description_note": "F",
+      "status": "NOT_TESTED",
+      "tests": 3,
+      "passed": 0,
+      "failures": [],
+      "errors": [],
+      "skips": [
+        {
+          "test": "test_dead_pid_is_removed (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_dead_pid_is_removed)",
+          "reason": "requires Windows PowerShell"
+        },
+        {
+          "test": "test_foreign_process_is_left_running (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_foreign_process_is_left_running)",
+          "reason": "requires Windows PowerShell"
+        },
+        {
+          "test": "test_instance_marker_requests_graceful_shutdown (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_instance_marker_requests_graceful_shutdown)",
+          "reason": "requires Windows PowerShell"
+        }
+      ],
+      "flaky": [],
+      "duration_s": 0.002
+    },
+    "D": {
+      "status": "NOT_TESTED",
+      "note": "Claude Code CLI is not installed in this sandbox (has_claude_cli=false); external harness only."
+    }
+  },
+  "unregistered_native_tool_contracts": {
+    "module": "tests.phase4a.native_tool_contracts",
+    "registered_in_any_runner_group": false,
+    "bug": "BUG-04",
+    "command": "PYTHONPATH=src:. .venv/bin/python -m unittest tests.phase4a.native_tool_contracts -v",
+    "collected": 13,
+    "passed": 13,
+    "failed": 0,
+    "duration_s": 0.154,
+    "exit_code": 0,
+    "note": "13 tests pass standalone but are NOT collected by scripts/run-tests.py in any group, so the mandatory core suite never executes them."
+  },
+  "totals_executable": {
+    "passed": 129,
+    "skipped": 8,
+    "failed": 0
+  },
+  "pre_sdk_group_A_run": {
+    "command": "PYTHONPATH=src:. python3 scripts/run-tests.py --groups A --repeat 1 (system python, no SDKs)",
+    "status": "PASS",
+    "tests": 119,
+    "note": "Group A is stdlib-only and passed identically before SDK installation."
+  }
+}

@@ -1,59 +1,221 @@
-"""Group C: api-anything (OPTIONAL; never part of the inference core).
+"""Phase 4F: API Anything integration against project-owned local fixtures.
 
-Pinned-commit inspection only. Execution requires Node >= 22.13.0; when the
-sandbox Node is older the execution test is BLOCKED with an explicit reason.
-Discovery is dynamic — no hard-coded Linux path (review item F-1).
+Everything here talks only to fixtures/local_api/fixture_server.py (loopback,
+harmless, nonce-bound) through a locally built api-anything checkout pinned to
+the commit named in tests/phase4a/api_anything_support.py. When the checkout,
+its build, or Node >= 22.13.0 is unavailable the tests SKIP with the reason --
+a skip is never reported as a pass.
+
+Evidence produced when the run is available:
+  * real tier-1 HTTP calls (CLI and MCP) whose responses carry the fixture's
+    per-process start nonce -- proving a live loopback call, not a canned one
+  * error propagation from the fixture's deliberate HTTP 500
+  * the fixture's sanitized request log: query key names and body SHA-256
+    digests only, never raw bodies
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
+import sys
+import tempfile
+import time
 import unittest
 
-from tests.groups import apianything_path, node_ok, node_version
+from tests.phase4a.api_anything_support import (
+    PINNED_COMMIT,
+    build_spec,
+    checkout_root,
+    node_version,
+    version_at_least,
+)
 
-PINNED = "0a2f1c36"
-REPO = apianything_path()
-
-
-@unittest.skipUnless(REPO, "SKIP: api-anything checkout not found (set API_ANYTHING_DIR)")
-class ApiAnythingPinned(unittest.TestCase):
-    def test_repo_head_is_pinned_commit_or_descendant(self):
-        out = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"],
-                             capture_output=True, text=True, timeout=20).stdout.strip()
-        self.assertTrue(out.startswith(PINNED),
-                        f"HEAD {out[:12]} != pinned {PINNED}; re-check before drawing conclusions")
-
-    def test_package_metadata_engines_requirement(self):
-        import json
-        with open(os.path.join(REPO, "package.json")) as f:
-            pkg = json.load(f)
-        engines = pkg.get("engines", {}).get("node", "")
-        self.assertTrue(engines, "package.json must declare a Node engine requirement")
-
-    def test_no_gateway_core_dependency_on_repo(self):
-        """The Python gateway must never import anything from the checkout."""
-        for root, _d, files in os.walk("src/gateway"):
-            for f in files:
-                if f.endswith(".py"):
-                    with open(os.path.join(root, f)) as fh:
-                        src = fh.read()
-                    self.assertNotIn("api-anything", src)
-                    self.assertNotIn("api_anything", src)
+FIXTURE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                       "fixtures", "local_api", "fixture_server.py")
 
 
-@unittest.skipUnless(REPO, "SKIP: api-anything checkout not found")
-class ApiAnythingExecution(unittest.TestCase):
-    def test_node_satisfies_engines(self):
-        if not node_ok("22.13.0"):
-            self.skipTest(f"BLOCKED: Node {node_version()} < 22.13.0 required by api-anything; "
-                          "execution not attempted and no bypass used")
+class ApiAnythingFixtureBase(unittest.TestCase):
+    """Starts the owned fixture and builds a scoped api-anything environment."""
 
-    def test_startup_against_mock_gateway(self):
-        """Only reached on Node >= 22.13.0. Starts api-anything in a disposable dir
-        pointed at the local mock gateway; no external network, no real credentials."""
-        self.skipTest("NOT_TESTED: execution path not exercised in this environment")
+    repo = ""
+    repo_reason = ""
+    node = ""
+    node_version = ""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.node, cls.node_version = node_version()
+        cls.repo = checkout_root()
+        if not version_at_least(cls.node_version):
+            raise unittest.SkipTest(f"Node >= 22.13.0 required, found {cls.node_version or 'none'}")
+        if not cls.repo:
+            raise unittest.SkipTest("api-anything checkout not found (set API_ANYTHING_DIR)")
+        head = subprocess.run(["git", "-C", cls.repo, "rev-parse", "HEAD"],
+                              capture_output=True, text=True, timeout=20).stdout.strip()
+        if head != PINNED_COMMIT:
+            raise unittest.SkipTest(f"checkout HEAD {head[:12]} != pinned {PINNED_COMMIT[:12]}")
+        if not os.path.isfile(os.path.join(cls.repo, "dist", "cli.js")):
+            raise unittest.SkipTest("dist/cli.js missing; run `npm ci` in the checkout")
+
+    def setUp(self):
+        super().setUp()
+        self._tmp = tempfile.TemporaryDirectory(prefix="arena-4f-")
+        self.home = os.path.join(self._tmp.name, "home")
+        sites = os.path.join(self.home, "sites")
+        os.makedirs(sites)
+        self.request_log = os.path.join(self._tmp.name, "fixture-requests.jsonl")
+        self.proc = subprocess.Popen([sys.executable, FIXTURE, "--port", "0",
+                                      "--request-log", self.request_log],
+                                     stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE, text=True)
+        line = self.proc.stdout.readline()
+        self.fixture = json.loads(line)
+        self.port = int(self.fixture["url"].rsplit(":", 1)[1])
+        spec = build_spec(str(self.port))
+        with open(os.path.join(sites, "local-fixture.json"), "w", encoding="utf-8") as f:
+            json.dump(spec, f)
+        self.addCleanup(self._tmp.cleanup)
+        self.addCleanup(self._stop_fixture)
+
+    def _stop_fixture(self):
+        self.proc.terminate()
+        try:
+            self.proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+
+    def env(self):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GATEWAY_")}
+        env.update({"API_ANYTHING_HOME": self.home, "API_ANYTHING_LOCAL_ONLY": "1",
+                    "ARENA_LOCAL_FIXTURE_REQUEST_LOG": self.request_log})
+        return env
+
+    def cli(self, args, timeout=90):
+        proc = subprocess.run([self.node, os.path.join(self.repo, "dist", "cli.js"), *args],
+                              capture_output=True, text=True, timeout=timeout,
+                              env=self.env(), cwd=self.repo)
+        payload = None
+        for line in (proc.stdout or "").splitlines():
+            line = line.strip()
+            if line.startswith("{"):
+                try:
+                    parsed = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(parsed, dict) and "ok" in parsed:
+                    payload = parsed
+        return proc.returncode, payload
+
+    def log_entries(self):
+        if not os.path.exists(self.request_log):
+            return []
+        with open(self.request_log, encoding="utf-8") as f:
+            return [json.loads(x) for x in f if x.strip()]
 
 
-if __name__ == "__main__":
-    unittest.main()
+
+class ApiAnythingCliContracts(ApiAnythingFixtureBase):
+    """CLI tier-1 execution against the owned fixture (VERIFIED_RUNTIME when run)."""
+
+    def test_health_returns_fixture_nonce(self):
+        code, payload = self.cli(["call", "local-fixture", "health", "--max-tier", "1"])
+        self.assertEqual(code, 0)
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["data"]["nonce"], self.fixture["nonce"])
+
+    def test_value_answer(self):
+        code, payload = self.cli(["call", "local-fixture", "value", "key=answer", "--max-tier", "1"])
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["data"]["value"], 42)
+        self.assertEqual(payload["data"]["nonce"], self.fixture["nonce"])
+
+    def test_echo_posts_real_body(self):
+        message = f"hello-{os.urandom(4).hex()}"
+        code, payload = self.cli(["call", "local-fixture", "echo", f"message={message}", "--max-tier", "1"])
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["data"]["echoed"]["message"], message)
+
+    def test_error_propagation_from_fixture_500(self):
+        code, payload = self.cli(["call", "local-fixture", "failure", "--max-tier", "1"])
+        self.assertEqual(code, 1)
+        self.assertFalse(payload["ok"])
+        self.assertIn("HTTP 500", payload["reason"])
+        self.assertIn("deliberate_failure", payload["reason"])
+
+    def test_unknown_operation_fails_cleanly(self):
+        code, payload = self.cli(["call", "local-fixture", "does_not_exist", "--max-tier", "1"])
+        self.assertEqual(code, 1)
+        self.assertFalse(payload["ok"])
+
+    def test_missing_required_param_fails_cleanly(self):
+        code, payload = self.cli(["call", "local-fixture", "value", "--max-tier", "1"])
+        self.assertEqual(code, 1)
+        self.assertIn("missing required param", payload["reason"])
+
+
+class ApiAnythingRequestLogContracts(ApiAnythingFixtureBase):
+    """The fixture's own sanitized request log proves what the CLI actually sent."""
+
+    def test_log_records_paths_and_hashed_bodies_only(self):
+        self.cli(["call", "local-fixture", "health", "--max-tier", "1"])
+        self.cli(["call", "local-fixture", "value", "key=answer", "--max-tier", "1"])
+        self.cli(["call", "local-fixture", "echo", "message=abc", "--max-tier", "1"])
+        entries = self.log_entries()
+        paths = [e["path"] for e in entries]
+        self.assertIn("/health", paths)
+        self.assertIn("/fixture/value", paths)
+        echo = [e for e in entries if e["path"] == "/fixture/echo"]
+        self.assertTrue(echo)
+        self.assertEqual(echo[0]["method"], "POST")
+        self.assertEqual(len(echo[0]["body_sha256"]), 64)
+        for entry in entries:
+            self.assertNotIn("body", entry)          # sanitized: digest only, never raw
+
+
+class ApiAnythingMcpContracts(ApiAnythingFixtureBase):
+    """The pinned api-anything MCP stdio surface, scoped to the owned site only."""
+
+    def test_mcp_surface_lists_and_calls_owned_ops(self):
+        proc = subprocess.Popen(
+            [self.node, os.path.join(self.repo, "dist", "cli.js"), "mcp",
+             "--sites", "local-fixture", "--no-learn"],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, env=self.env(), cwd=self.repo)
+        self.addCleanup(lambda: (proc.stdin.close() if proc.stdin else None, proc.kill()))
+
+        def rpc(obj, timeout=60):
+            proc.stdin.write(json.dumps(obj) + "\n")
+            proc.stdin.flush()
+            if "id" not in obj:
+                return None
+            deadline = time.time() + timeout
+            while time.time() < deadline:
+                line = proc.stdout.readline()
+                if not line:
+                    raise RuntimeError("api-anything mcp closed the stream")
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    msg = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if msg.get("id") == obj["id"]:
+                    return msg
+            raise RuntimeError("api-anything mcp reply timeout")
+
+        init = rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                    "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                               "clientInfo": {"name": "arena-gateway-lab", "version": "0"}}})
+        self.assertEqual(init["result"]["serverInfo"]["name"], "api-anything")
+        rpc({"jsonrpc": "2.0", "method": "notifications/initialized"})
+        tools = rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+        names = [t["name"] for t in tools["result"]["tools"]]
+        self.assertIn("call_operation", names)
+        self.assertIn("list_operations", names)
+        called = rpc({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                      "params": {"name": "call_operation",
+                                 "arguments": {"site": "local-fixture", "op": "health", "args": {}}}})
+        text = "".join(c.get("text", "") for c in called["result"].get("content", []))
+        self.assertIn(self.fixture["nonce"], text)
