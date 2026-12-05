@@ -1,0 +1,49 @@
+{
+  "generated": "2026-12-05T06:54:15Z",
+  "environment": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "system": "Linux",
+    "python": "3.11.2",
+    "node": "22.22.3",
+    "node_ok_api_anything": true,
+    "has_anthropic_sdk": false,
+    "has_openai_sdk": false,
+    "has_mcp_sdk": false,
+    "has_claude_cli": false,
+    "cwd": "/home/user/api-arena.ai-agent",
+    "python_executable": "/usr/bin/python3"
+  },
+  "groups": {
+    "A": {
+      "group": "A",
+      "runs": [
+        {
+          "run": 1,
+          "tests": 169,
+          "passed": 169,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [],
+          "duration_s": 39.426
+        }
+      ],
+      "tests": 169,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "D": {
+      "group": "D",
+      "status": "EXTERNAL",
+      "note": "Claude Code CLI harness executed separately; see reports/phase4a/cc-cli-results.json"
+    },
+    "F": {
+      "group": "F",
+      "status": "NOT_TESTED"
+    }
+  }
+}

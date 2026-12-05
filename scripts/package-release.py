@@ -2,6 +2,8 @@
 
 import argparse
 import hashlib
+import json
+import subprocess
 from pathlib import Path
 import zipfile
 
@@ -10,6 +12,7 @@ ROOT_FILES = (".gitignore", "LICENSE", "Makefile", "README.md", "requirements.tx
               "config/example-config.env")
 SOURCE_DIRS = ("docs", "fixtures", "handover", "scripts", "src", "tests", "windows")
 SOURCE_SUFFIXES = {".md", ".ps1", ".py", ".sh"}
+APPROVED_DATA = {"fixtures/local_api/local-fixture.spec.template.json"}
 
 
 def package_files():
@@ -18,7 +21,7 @@ def package_files():
         files.extend(
             path for path in (ROOT / name).rglob("*")
             if path.is_file() and not path.is_symlink()
-            and path.suffix in SOURCE_SUFFIXES
+            and (path.suffix in SOURCE_SUFFIXES or path.relative_to(ROOT).as_posix() in APPROVED_DATA)
             and not any(part.startswith(".") for part in path.relative_to(ROOT).parts)
         )
     return sorted(files)
@@ -41,6 +44,13 @@ def main():
             content = path.read_bytes()
             checksums.append(f"{hashlib.sha256(content).hexdigest()}  {name}\n")
             archive.writestr(name, content)
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
+        metadata = json.dumps({"source_revision": revision, "working_tree_modified": dirty,
+                               "arena_upstream": "ARENA_UPSTREAM_BLOCKED",
+                               "runtime_dependencies": [], "bridge_included": False}, indent=2).encode()
+        archive.writestr("RELEASE_METADATA.json", metadata)
+        checksums.append(f"{hashlib.sha256(metadata).hexdigest()}  RELEASE_METADATA.json\n")
         archive.writestr("SHA256SUMS", "".join(checksums))
     with output.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()

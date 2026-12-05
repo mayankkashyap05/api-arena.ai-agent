@@ -1,0 +1,18 @@
+{
+  "repository": "mayankkashyap05/api-arena.ai-agent",
+  "visibility": "public (pre-existing)",
+  "default_branch": "main",
+  "branch": "arena/44fad694-api-arena-ai-agent",
+  "starting_sha": "d7f33db68e81ceeb5d69308ae1254b128a3e3819",
+  "baseline_clean": true,
+  "tracked_files": 282,
+  "instructions": "No AGENTS.md found",
+  "workflows": [
+    ".github/workflows/ci.yml"
+  ],
+  "open_prs_at_baseline": [],
+  "bridge_kind": "vendored snapshot; no nested Git metadata",
+  "bridge_upstream_revision": "40c189bcf3d822fc11545bc7a30e0e3387ebb706",
+  "provenance_method": "All 42 local Git blob hashes match GitHub recursive tree at revision",
+  "access": "gh authenticated as repository owner; read/write verified by delivery, exact OAuth scopes not independently enumerated"
+}

@@ -702,3 +702,38 @@ class McpSelectionContracts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReplayDispatchSafety(unittest.TestCase):
+    def chain(self, *, answered=False):
+        messages = [{"role": "user", "content": "CC-09 fixture_value"},
+                    {"role": "assistant", "content": [
+                        {"type": "tool_use", "id": "already-issued", "name": FIXTURE_TOOL["name"],
+                         "input": {"key": "answer"}}]}]
+        if answered:
+            messages.append({"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": "already-issued", "content": "42"}]})
+        return messages
+
+    def test_pending_chain_is_not_reissued_with_a_new_call_id(self):
+        events = list(LabUpstream().produce(request("unused", [FIXTURE_TOOL], messages=self.chain())))
+        self.assertEqual(calls(events), [])
+        self.assertIn("uncertain", texts(events))
+
+    def test_historical_completed_chain_is_not_reissued(self):
+        events = list(LabUpstream().produce(request("unused", [FIXTURE_TOOL],
+                                                 messages=self.chain(answered=True))))
+        self.assertEqual(calls(events), [])
+
+    def test_new_explicit_instruction_can_repeat_identical_arguments(self):
+        messages = self.chain(answered=True) + [{"role": "user", "content": "CC-09 fixture_value again"}]
+        events = list(LabUpstream().produce(request("unused", [FIXTURE_TOOL], messages=messages)))
+        self.assertEqual(len(calls(events)), 1)
+
+    def test_chat_pending_chain_is_not_reissued(self):
+        messages = [{"role": "user", "content": "CC-09 fixture_value"},
+                    {"role": "assistant", "content": None, "tool_calls": [
+                        {"id": "already-issued", "type": "function", "function": {
+                            "name": FIXTURE_TOOL["name"], "arguments": '{"key":"answer"}'}}]}]
+        events = list(LabUpstream().produce(request("unused", [FIXTURE_TOOL], messages=messages)))
+        self.assertEqual(calls(events), [])

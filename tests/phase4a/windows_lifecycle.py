@@ -13,7 +13,7 @@ import uuid
 
 
 ROOT = Path(__file__).resolve().parents[2]
-POWERSHELL = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass"]
+POWERSHELL = ["powershell.exe", "-NoProfile"]
 
 
 @unittest.skipUnless(os.name == "nt", "requires Windows PowerShell")
