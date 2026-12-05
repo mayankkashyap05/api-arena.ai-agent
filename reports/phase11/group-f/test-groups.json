@@ -1,0 +1,75 @@
+{
+  "generated": "2026-12-05T08:14:17Z",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.13.3",
+    "node": "26.13.1",
+    "node_ok_api_anything": true,
+    "has_anthropic_sdk": true,
+    "has_openai_sdk": true,
+    "has_mcp_sdk": true,
+    "has_claude_cli": true,
+    "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+    "python_executable": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\.venv\\Scripts\\python.exe",
+    "anthropic_version": "2.17.0",
+    "openai_version": "3.63.0",
+    "mcp_version": "2.3.0"
+  },
+  "groups": {
+    "F": {
+      "group": "F",
+      "runs": [
+        {
+          "run": 1,
+          "test_ids": [
+            "tests.phase4a.windows_lifecycle.WindowsLifecycle.test_dead_pid_is_removed",
+            "tests.phase4a.windows_lifecycle.WindowsLifecycle.test_foreign_process_is_left_running",
+            "tests.phase4a.windows_lifecycle.WindowsLifecycle.test_instance_marker_requests_graceful_shutdown",
+            "tests.phase4a.windows_lifecycle.WindowsLifecycle.test_worker_instance_shutdown_reaps_child"
+          ],
+          "tests": 4,
+          "passed": -1,
+          "failures": [
+            "test_dead_pid_is_removed (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_dead_pid_is_removed)",
+            "test_foreign_process_is_left_running (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_foreign_process_is_left_running)",
+            "test_instance_marker_requests_graceful_shutdown (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_instance_marker_requests_graceful_shutdown)",
+            "test_worker_instance_shutdown_reaps_child (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_worker_instance_shutdown_reaps_child)"
+          ],
+          "errors": [
+            "test_worker_instance_shutdown_reaps_child (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_worker_instance_shutdown_reaps_child)"
+          ],
+          "failure_details": {
+            "test_dead_pid_is_removed (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_dead_pid_is_removed)": "Traceback (most recent call last):\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\tests\\phase4a\\windows_lifecycle.py\", line 51, in test_dead_pid_is_removed\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0 : File C:\\Users\\kashy\\AppData\\Local\\Temp\\gateway lifecycle m0woe534\\windows\\STOP-GATEWAY.ps1 cannot be loaded. The file \nC:\\Users\\kashy\\AppData\\Local\\Temp\\gateway lifecycle m0woe534\\windows\\STOP-GATEWAY.ps1 is not digitally signed. You cannot run this script \non the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at \nhttps:/go.microsoft.com/fwlink/?LinkID=135170.\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : UnauthorizedAccess\n\n",
+            "test_foreign_process_is_left_running (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_foreign_process_is_left_running)": "Traceback (most recent call last):\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\tests\\phase4a\\windows_lifecycle.py\", line 40, in test_foreign_process_is_left_running\n    self.assertIn(\"Refusing to stop\", result.stderr)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Refusing to stop' not found in 'File C:\\\\Users\\\\kashy\\\\AppData\\\\Local\\\\Temp\\\\gateway lifecycle lmtx3kn9\\\\windows\\\\STOP-GATEWAY.ps1 cannot be loaded. The file \\nC:\\\\Users\\\\kashy\\\\AppData\\\\Local\\\\Temp\\\\gateway lifecycle lmtx3kn9\\\\windows\\\\STOP-GATEWAY.ps1 is not digitally signed. You cannot run this script \\non the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at \\nhttps:/go.microsoft.com/fwlink/?LinkID=135170.\\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\\n    + FullyQualifiedErrorId : UnauthorizedAccess\\n'\n",
+            "test_instance_marker_requests_graceful_shutdown (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_instance_marker_requests_graceful_shutdown)": "Traceback (most recent call last):\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\tests\\phase4a\\windows_lifecycle.py\", line 55, in test_instance_marker_requests_graceful_shutdown\n    self.check_instance_shutdown('lab')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\tests\\phase4a\\windows_lifecycle.py\", line 112, in check_instance_shutdown\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0 : File C:\\Users\\kashy\\AppData\\Local\\Temp\\gateway lifecycle yoz_yebc\\windows\\STOP-GATEWAY.ps1 cannot be loaded. The file \nC:\\Users\\kashy\\AppData\\Local\\Temp\\gateway lifecycle yoz_yebc\\windows\\STOP-GATEWAY.ps1 is not digitally signed. You cannot run this script \non the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at \nhttps:/go.microsoft.com/fwlink/?LinkID=135170.\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : UnauthorizedAccess\n\n",
+            "test_worker_instance_shutdown_reaps_child (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_worker_instance_shutdown_reaps_child)": "Traceback (most recent call last):\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\tests\\phase4a\\windows_lifecycle.py\", line 58, in test_worker_instance_shutdown_reaps_child\n    self.check_instance_shutdown('worker')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\tests\\phase4a\\windows_lifecycle.py\", line 112, in check_instance_shutdown\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0 : File C:\\Users\\kashy\\AppData\\Local\\Temp\\gateway lifecycle p63zvzoa\\windows\\STOP-GATEWAY.ps1 cannot be loaded. The file \nC:\\Users\\kashy\\AppData\\Local\\Temp\\gateway lifecycle p63zvzoa\\windows\\STOP-GATEWAY.ps1 is not digitally signed. You cannot run this script \non the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at \nhttps:/go.microsoft.com/fwlink/?LinkID=135170.\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : UnauthorizedAccess\n\n"
+          },
+          "error_details": {
+            "test_worker_instance_shutdown_reaps_child (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_worker_instance_shutdown_reaps_child)": "Traceback (most recent call last):\n  File \"C:\\Python313\\Lib\\shutil.py\", line 631, in _rmtree_unsafe\n    os.rmdir(path)\n    ~~~~~~~~^^^^^^\nPermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\kashy\\\\AppData\\\\Local\\\\Temp\\\\gateway lifecycle p63zvzoa'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Python313\\Lib\\tempfile.py\", line 909, in onexc\n    _os.unlink(path)\n    ~~~~~~~~~~^^^^^^\nPermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\kashy\\\\AppData\\\\Local\\\\Temp\\\\gateway lifecycle p63zvzoa'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Python313\\Lib\\tempfile.py\", line 950, in __exit__\n    self.cleanup()\n    ~~~~~~~~~~~~^^\n  File \"C:\\Python313\\Lib\\tempfile.py\", line 954, in cleanup\n    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python313\\Lib\\tempfile.py\", line 934, in _rmtree\n    _shutil.rmtree(name, onexc=onexc)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python313\\Lib\\shutil.py\", line 790, in rmtree\n    return _rmtree_unsafe(path, onexc)\n  File \"C:\\Python313\\Lib\\shutil.py\", line 635, in _rmtree_unsafe\n    onexc(os.rmdir, path, err)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python313\\Lib\\tempfile.py\", line 924, in onexc\n    cls._rmtree(path, ignore_errors=ignore_errors,\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                repeated=(path == name))\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python313\\Lib\\tempfile.py\", line 934, in _rmtree\n    _shutil.rmtree(name, onexc=onexc)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python313\\Lib\\shutil.py\", line 790, in rmtree\n    return _rmtree_unsafe(path, onexc)\n  File \"C:\\Python313\\Lib\\shutil.py\", line 635, in _rmtree_unsafe\n    onexc(os.rmdir, path, err)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python313\\Lib\\shutil.py\", line 631, in _rmtree_unsafe\n    os.rmdir(path)\n    ~~~~~~~~^^^^^^\nPermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\kashy\\\\AppData\\\\Local\\\\Temp\\\\gateway lifecycle p63zvzoa'\n"
+          },
+          "skipped": [],
+          "duration_s": 4.382
+        }
+      ],
+      "tests": 4,
+      "failures": [
+        "test_dead_pid_is_removed (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_dead_pid_is_removed)",
+        "test_foreign_process_is_left_running (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_foreign_process_is_left_running)",
+        "test_instance_marker_requests_graceful_shutdown (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_instance_marker_requests_graceful_shutdown)",
+        "test_worker_instance_shutdown_reaps_child (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_worker_instance_shutdown_reaps_child)"
+      ],
+      "errors": [
+        "test_worker_instance_shutdown_reaps_child (tests.phase4a.windows_lifecycle.WindowsLifecycle.test_worker_instance_shutdown_reaps_child)"
+      ],
+      "skips": [],
+      "flaky": [],
+      "status": "FAIL"
+    },
+    "D": {
+      "group": "D",
+      "status": "EXTERNAL",
+      "note": "Claude Code CLI harness executed separately; see reports/phase4a/cc-cli-results.json"
+    }
+  }
+}

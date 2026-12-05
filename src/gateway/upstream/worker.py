@@ -30,11 +30,12 @@ class WorkerUnavailable(GatewayError):
 class WorkerUpstream(Upstream):
     name = 'owned-contract-worker'
 
-    def __init__(self, *, command=None, timeout=10.0, session_ttl=3600, max_sessions=512):
+    def __init__(self, *, command=None, timeout=10.0, session_ttl=3600, max_sessions=512, tracer=None):
         self.command = command or [sys.executable, '-P', '-u', '-m', 'gateway.upstream.owned_worker']
         self.timeout = timeout
         self.session_ttl = session_ttl
         self.max_sessions = max_sessions
+        self.tracer = tracer
         self.process = None
         self.reader = None
         self.writer = None
@@ -179,11 +180,21 @@ class WorkerUpstream(Upstream):
             current_ids.update(b.get('tool_use_id') for b in results)
         payload['tool_results'] = [r for r in payload['tool_results'] if r['call_id'] in current_ids]
         rid = self._send('turn', payload)
+        tracing = self.tracer is not None and self.tracer.enabled
+        if tracing:
+            self.tracer.record('worker_turn_sent', turn_id=request.turn_id,
+                               current_result_count=len(payload['tool_results']),
+                               history_result_count=len(payload['history_tool_results']))
+            for result in payload['tool_results']:
+                self.tracer.record('worker_current_result_sent', turn_id=request.turn_id,
+                                   tool_call_id=result['call_id'])
         deadline = time.monotonic() + self.timeout
         count = size = 0
         while True:
             value = self._receive(rid, deadline, request.cancel_event)
             if value['kind'] == 'end' and set(value) == {'id', 'seq', 'kind'}:
+                if tracing:
+                    self.tracer.record('worker_turn_finished', turn_id=request.turn_id)
                 return
             if value['kind'] != 'event' or set(value) != {'id', 'seq', 'kind', 'event'}:
                 raise WorkerUnavailable('worker rejected turn or emitted malformed event')

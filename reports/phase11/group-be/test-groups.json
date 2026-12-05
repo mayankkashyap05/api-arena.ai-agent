@@ -1,0 +1,97 @@
+{
+  "generated": "2026-12-05T08:11:45Z",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.13.3",
+    "node": "26.13.1",
+    "node_ok_api_anything": true,
+    "has_anthropic_sdk": true,
+    "has_openai_sdk": true,
+    "has_mcp_sdk": true,
+    "has_claude_cli": true,
+    "cwd": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+    "python_executable": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\.venv\\Scripts\\python.exe",
+    "anthropic_version": "2.17.0",
+    "openai_version": "3.63.0",
+    "mcp_version": "2.3.0"
+  },
+  "groups": {
+    "B": {
+      "group": "B",
+      "runs": [
+        {
+          "run": 1,
+          "test_ids": [
+            "tests.phase4a.sdk_conformance.AnthropicSDK.test_count_tokens",
+            "tests.phase4a.sdk_conformance.AnthropicSDK.test_error_raised_for_bad_request",
+            "tests.phase4a.sdk_conformance.AnthropicSDK.test_plain_message",
+            "tests.phase4a.sdk_conformance.AnthropicSDK.test_streaming_messages",
+            "tests.phase4a.sdk_conformance.AnthropicSDK.test_tool_use_roundtrip",
+            "tests.phase4a.sdk_conformance.OpenAISDK.test_chat_completion",
+            "tests.phase4a.sdk_conformance.OpenAISDK.test_chat_stream",
+            "tests.phase4a.sdk_conformance.OpenAISDK.test_responses_api",
+            "tests.phase4a.sdk_conformance.OpenAISDK.test_responses_stream",
+            "tests.phase4a.sdk_conformance.WorkerAnthropicSDK.test_count_tokens",
+            "tests.phase4a.sdk_conformance.WorkerAnthropicSDK.test_error_raised_for_bad_request",
+            "tests.phase4a.sdk_conformance.WorkerAnthropicSDK.test_plain_message",
+            "tests.phase4a.sdk_conformance.WorkerAnthropicSDK.test_streaming_messages",
+            "tests.phase4a.sdk_conformance.WorkerAnthropicSDK.test_tool_use_roundtrip",
+            "tests.phase4a.sdk_conformance.WorkerOpenAISDK.test_chat_completion",
+            "tests.phase4a.sdk_conformance.WorkerOpenAISDK.test_chat_stream",
+            "tests.phase4a.sdk_conformance.WorkerOpenAISDK.test_responses_api",
+            "tests.phase4a.sdk_conformance.WorkerOpenAISDK.test_responses_stream"
+          ],
+          "tests": 18,
+          "passed": 18,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [],
+          "duration_s": 5.345
+        }
+      ],
+      "tests": 18,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "E": {
+      "group": "E",
+      "runs": [
+        {
+          "run": 1,
+          "test_ids": [
+            "tests.phase4a.mcp_interop.OfficialMcpSdk.test_sdk_lifecycle"
+          ],
+          "tests": 1,
+          "passed": 1,
+          "failures": [],
+          "errors": [],
+          "failure_details": {},
+          "error_details": {},
+          "skipped": [],
+          "duration_s": 2.066
+        }
+      ],
+      "tests": 1,
+      "failures": [],
+      "errors": [],
+      "skips": [],
+      "flaky": [],
+      "status": "PASS"
+    },
+    "D": {
+      "group": "D",
+      "status": "EXTERNAL",
+      "note": "Claude Code CLI harness executed separately; see reports/phase4a/cc-cli-results.json"
+    },
+    "F": {
+      "group": "F",
+      "status": "NOT_TESTED"
+    }
+  }
+}

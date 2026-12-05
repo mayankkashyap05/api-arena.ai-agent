@@ -94,7 +94,8 @@ class Gateway:
             self.impl = LabUpstream()
         elif name == "worker":
             from .upstream.worker import WorkerUpstream
-            self.impl = WorkerUpstream(session_ttl=cfg.session_ttl_seconds, max_sessions=cfg.max_sessions)
+            self.impl = WorkerUpstream(session_ttl=cfg.session_ttl_seconds, max_sessions=cfg.max_sessions,
+                                       tracer=self.tracer)
         else:
             self.impl = None
         self.server: Optional[ThreadingHTTPServer] = None
@@ -525,6 +526,8 @@ def make_handler(gw: Gateway):
             if not sid and tools_loader == "anthropic":
                 transcript, evidence = p_anthropic.transcript_context(pr.messages)
             client_scope = (self.credential_scope, tools_loader, pr.model)
+            if tools_loader == "anthropic" and gw.tracer.enabled:
+                self._trace_message_shape(pr.messages, session.session_id)
             history = self._intake_results(session, pr.tool_results, client_scope, evidence)
             current = history
             if tools_loader == "anthropic":
@@ -555,8 +558,34 @@ def make_handler(gw: Gateway):
                 scenario = _pick_scenario(latest_prompt) if latest_prompt else None
             gw.trace("request_started", request_id=self._trace_request_id,
                      session_id=session.session_id, model=pr.model, streaming=pr.stream,
-                     scenario=scenario, tool_count=len(pr.tools))
+                     scenario=scenario, tool_count=len(pr.tools), turn_id=turn.turn_id,
+                     current_result_count=len(current), history_result_count=len(history))
             return reg, session, turn, req
+
+        def _trace_message_shape(self, messages, session_id):
+            fields = {"request_id": self._trace_request_id, "session_id": session_id,
+                      "message_count": len(messages)}
+            for index in sorted(set(range(min(len(messages), 8))) |
+                                set(range(max(0, len(messages) - 24), len(messages)))):
+                message = messages[index]
+                blocks = message.get("content")
+                types = ([block.get("type") if isinstance(block, dict) else "other"
+                          for block in blocks[:64]] if isinstance(blocks, list)
+                         else ["string" if isinstance(blocks, str) else "empty"])
+                gw.trace("message_shape", **fields, message_index=index, role=message.get("role"),
+                         block_count=len(blocks) if isinstance(blocks, list) else 0,
+                         block_types=types)
+                if not isinstance(blocks, list):
+                    continue
+                for position, block in enumerate(blocks[:64]):
+                    if not isinstance(block, dict) or block.get("type") not in ("tool_use", "tool_result"):
+                        continue
+                    is_result = block["type"] == "tool_result"
+                    identifier = block.get("tool_use_id" if is_result else "id")
+                    gw.trace("message_tool_result" if is_result else "message_tool_use", **fields,
+                             message_index=index, block_index=position,
+                             tool_call_id=identifier if isinstance(identifier, str) else None,
+                             result_is_error=bool(block.get("is_error")) if is_result else None)
 
         def _validate_for(self, reg, req, session):
             def validate_for_trace(name, args):

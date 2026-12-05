@@ -26,6 +26,10 @@ _FIELDS = {
     "result_is_error", "result_hash", "replayed", "cancelled", "terminal_outcome",
     "error_code",
 }
+_COUNTS = {"tool_count", "message_index", "message_count", "block_count",
+           "block_index", "current_result_count", "history_result_count"}
+_SHAPE_TYPES = {"text", "tool_use", "tool_result", "thinking", "redacted_thinking",
+                "image", "document", "server_tool_use", "other", "string", "empty"}
 
 
 _LOCKS = weakref.WeakValueDictionary()
@@ -75,20 +79,25 @@ class SanitizedTracer:
             "event": _safe_label(event),
         }
         for key, value in fields.items():
-            if key not in _FIELDS or value is None:
+            if key not in _FIELDS | _COUNTS | {"role", "block_types", "turn_id"} or value is None:
                 continue
             if key in {"request_id", "session_hash", "model", "scenario", "tool_name",
-                       "tool_call_id", "schema_validation", "terminal_outcome", "error_code"}:
+                       "tool_call_id", "schema_validation", "terminal_outcome", "error_code", "turn_id"}:
                 record[key] = _safe_label(value)
             elif key in {"streaming", "result_accepted", "result_is_error", "replayed", "cancelled"}:
                 record[key] = bool(value)
-            elif key == "tool_count":
+            elif key in _COUNTS:
                 try:
                     record[key] = max(0, min(int(value), 10000))
                 except (ValueError, TypeError, OverflowError):
                     continue
             elif key == "result_hash":
                 record[key] = str(value) if re.fullmatch(r"[0-9a-f]{64}", str(value)) else _safe_label(value)
+            elif key == "role":
+                record[key] = value if value in ("user", "assistant") else "other"
+            elif key == "block_types":
+                record[key] = [item if isinstance(item, str) and item in _SHAPE_TYPES
+                               else "other" for item in value[:64]]
         try:
             line = json.dumps(record, ensure_ascii=True, separators=(",", ":")) + "\n"
             encoded = line.encode("utf-8")
