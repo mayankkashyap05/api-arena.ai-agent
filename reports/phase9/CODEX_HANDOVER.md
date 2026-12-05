@@ -1,6 +1,6 @@
 # Standalone Windows/Codex acceptance handover
 
-Branch: `arena/44fad694-api-arena-ai-agent`; baseline `d7f33db68e81ceeb5d69308ae1254b128a3e3819`. Final implementation commit: see CI_EVIDENCE.md and `git rev-parse HEAD` after fetching this branch. Verify remote/local SHAs before work; preserve uncommitted local changes and private state. No bridge installation/login/proxy scripts may run. No real inference upstream exists.
+Branch: `arena/44fad694-api-arena-ai-agent`; baseline `d7f33db68e81ceeb5d69308ae1254b128a3e3819`. Final implementation commit: `9e13cb85d57ec3dbe5b8da90dbd38beac92ae1c5` (automated checks passed); see CI_EVIDENCE.md and `git rev-parse HEAD` after fetching this branch. Verify remote/local SHAs before work; preserve uncommitted local changes and private state. No bridge installation/login/proxy scripts may run. No real inference upstream exists.
 
 1. Verify installed Python 3.11+ and PowerShell version; Node is optional for API Anything (>=22.13.0), not gateway runtime. Do not install browser dependencies.
 2. Use commands in docs/CURRENT_STATUS.md from a reviewed local checkout. Use a fresh `%LOCALAPPDATA%\ArenaGateway-Phase9` for isolated acceptance or preserve existing state deliberately; never delete Phase4G evidence or rotate its tokens accidentally.
