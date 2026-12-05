@@ -79,8 +79,8 @@ class WorkerUpstream(Upstream):
             return
         # Do not hand gateway credentials, proxy/account environment, or user
         # Python startup hooks to the owned subprocess.
-        env = {k: v for k, v in os.environ.items() if k in {
-            'PATH', 'SystemRoot', 'WINDIR', 'TEMP', 'TMP', 'LANG'}}
+        env = {k: v for k, v in os.environ.items() if k.upper() in {
+            'PATH', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'LANG'}}
         env['PYTHONNOUSERSITE'] = '1'
         env['PYTHONPATH'] = str(Path(__file__).resolve().parents[2])
         self.process = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -212,7 +212,7 @@ class WorkerUpstream(Upstream):
             self._start()
             now = time.monotonic()
             for sid, touched in list(self.sessions.items()):
-                if now - touched > self.session_ttl:
+                if now - touched >= self.session_ttl:
                     self._rpc('close', {'session_id': sid})
                     del self.sessions[sid]
                     # Do not restore expired identities or uncertain operations.
