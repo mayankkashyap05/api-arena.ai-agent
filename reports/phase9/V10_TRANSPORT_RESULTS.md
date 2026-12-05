@@ -33,11 +33,11 @@ Known call/result replay, pending transcript replay, lost initial HTTP response,
 | G Duplicate-operation safety | PASS for tested in-generation replay/uncertainty contract; no exactly-once/restart guarantee |
 | H Bounded tracing | PASS — concurrent rotation/privacy/protection tests |
 | I Practical supply-chain review | PASS for available checks; known optional vulnerabilities remain documented |
-| J Windows CI and release | Pending completed remote CI; update CI_EVIDENCE.md |
+| J Windows CI and release | PASS — completed run 47495250021 at 5c4da8f; hosted Windows, not installed Desktop |
 | K Actual Windows/Desktop | NOT_TESTED — user/Codex responsibility |
 | L Authorized Arena contract | BLOCKED — not established |
 | M Actual Arena-powered Desktop | BLOCKED — not implemented or tested |
 
 ## Hosted Windows correction
 
-Initial V10 Windows CI failed only the zero-TTL expiration regression: consecutive monotonic timestamps can be equal at Windows timer resolution. The mediator used `elapsed > TTL`, leaving an equal-deadline session live. Corrected to `elapsed >= TTL`; no sleep, skip or reduced expectation was added. Redacted Check annotations made the exact assertion accessible despite blocked artifact hosts. Also normalized the child environment allowlist to uppercase for Windows environment-key casing without expanding which variables are allowed. Subsequent completed CI outcomes are recorded in CI_EVIDENCE.md.
+Instrumented Windows CI identified a zero-TTL expiration regression: consecutive monotonic timestamps can be equal at Windows timer resolution. The mediator used `elapsed > TTL`, leaving an equal-deadline session live. Corrected to `elapsed >= TTL`; no sleep, skip or reduced expectation was added. Redacted Check annotations made the exact assertion accessible despite blocked artifact hosts. Also normalized the child environment allowlist to uppercase for Windows environment-key casing without expanding which variables are allowed. Subsequent completed CI outcomes are recorded in CI_EVIDENCE.md.

@@ -47,3 +47,5 @@ Normal gateway shutdown sends shutdown and waits, then performs bounded cleanup.
 ## Evidence
 
 `tests/phase4a/worker_transport.py` uses actual processes/private pipes and actual loopback HTTP, not direct fixture substitution. It covers lifecycle faults, bounded queue overload, cancellation, real MCP audit, replay and all three protocols' streaming/nonstreaming tool continuations. Official SDK worker subclasses run in Group B; actual API Anything MCP mediation runs in Group C. See Phase 9 V10 reports. Installed Windows Desktop remains external acceptance.
+
+Protocol-subset note: Chat/Responses `is_error` on returned tool items is an existing local extension used by controlled denial/error tests, not a claim of standard OpenAI error-field parity. Native application-specific permission/cancellation/error representations must still be verified on the actual client.
