@@ -73,6 +73,15 @@ def run_group(group: str, modules, repeat: int) -> dict:
             raise RuntimeError(f"duplicate test collection in group {group}")
         stream = io.StringIO()
         result = unittest.TextTestRunner(stream=stream, verbosity=1).run(suite)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            from gateway.auth import redact
+            for test, detail in result.failures + result.errors:
+                # Keep diagnostics available through GitHub Check annotations
+                # when artifact/log hosts cannot be reached. Test fixtures only;
+                # sanitize credential-shaped strings before publication.
+                safe = redact(detail, [])[-5000:]
+                safe = safe.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                print(f"::error title=Group {group} {test.id()}::{safe}", flush=True)
         runs.append({
             "run": i + 1,
             "test_ids": collected_ids,
