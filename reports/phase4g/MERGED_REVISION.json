@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-05T05:42:09.0876355Z",
+  "evidence_level": "VERIFIED_SOURCE_AND_LOCAL_GIT",
+  "repository_root": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent",
+  "branch": "main",
+  "head": "08368e42c57d8da6df85cbfc79fac15a0702e75d",
+  "head_subject": "Merge pull request #1 from mayankkashyap05/arena/3066ceb0-api-arena-ai-agent",
+  "head_parents": [
+    "baaa7dce109108683351cf3046a71e3eb93ba077",
+    "89f848cba2c1f6f7d6f49112f885cde26dee0339"
+  ],
+  "remote": "origin https://github.com/mayankkashyap05/api-arena.ai-agent.git",
+  "local_tracking": "main tracks origin/main at same SHA; origin/HEAD -> origin/main",
+  "arena_branch_commit": "89f848cba2c1f6f7d6f49112f885cde26dee0339",
+  "arena_fixes_ancestor": "e973787 is ancestor of HEAD",
+  "historical_baseline": "baaa7dc",
+  "working_tree_before_phase4g_artifacts": "clean",
+  "untracked_files_before_phase4g_artifacts": [],
+  "live_remote_verification": "BLOCKED: git remote show origin failed because GitHub DNS/network was unavailable in this shell",
+  "recoverable_baseline": "Clean merge commit 08368e42 is retained by local main; no reset, clean, checkout, or source changes performed.",
+  "source_audit": {
+    "native_write_edit": "VERIFIED_SOURCE: _classify_tool returns distinct write/edit classes; CC-05 and CC-13 select only matching class",
+    "cc14": "VERIFIED_SOURCE: CC-14 emits two Read requests; continuation correlates results to transcript call IDs and reports both",
+    "cc08": "VERIFIED_SOURCE: first Read selector is restricted to answer|zero; second filename is derived from accepted result; _completed_read_chain aggregates latest user turn",
+    "mcp": "VERIFIED_SOURCE: exact tool selection; stable fixture server id phase4c-fixture-mcp; sanitized optional audit includes outcome/result digest, not arguments",
+    "native_contract_registration": "VERIFIED_SOURCE: tests.phase4a.native_tool_contracts is in Group A",
+    "api_anything": "VERIFIED_SOURCE: Group C pins commit 0a2f1c362efb27bc5cc35dc770aff4bf464fbad7, requires Node >=22.13, dist/cli.js, and contains 8 tests for local fixtures; npm ci build step is present in CI",
+    "ci": "VERIFIED_SOURCE: CI enforces A=169 on Linux and Windows, B=9 and E=1 on Linux, C=8 on Linux, with zero skips",
+    "group_d": "NOT_IMPLEMENTED_IN_RUNNER: D is marked EXTERNAL and runner only references reports/phase4a/cc-cli-results.json",
+    "group_f": "VERIFIED_SOURCE: F has 3 lifecycle tests; test module hardcodes powershell.exe -ExecutionPolicy Bypass, so requested user-run batch overrides only that argv to powershell.exe -NoProfile and preserves the test logic",
+    "api_anything_desktop": "VERIFIED_SOURCE: existing CC-10 can select a client-declared scoped per-operation tool whose name contains local-fixture and build its key argument from the declared schema; actual tool identity/schema must be read from Desktop before the prompt. Integration remains NOT_TESTED."
+  },
+  "report_mismatches": [
+    "CODEX_HANDOVER historical branch heading says arena branch; actual checkout is merged main at 08368e42, whose second parent is 89f848c and which contains e973787.",
+    "Handover and CI evidence are historical Linux/GitHub-hosted results; no claim about this user machine or Desktop.",
+    "Historical Phase 4C state directory is absent and no gateway listener is running now. Current START launcher defaults to repo-root/state unless -StateDirectory is supplied; it supports -TraceLifecycle."
+  ]
+}

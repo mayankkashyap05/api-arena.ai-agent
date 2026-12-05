@@ -1,0 +1,74 @@
+{
+  "generated_utc": "2026-12-05T05:45:23.6075539Z",
+  "evidence_level": "VERIFIED_LOCAL_FIXTURES",
+  "root": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces",
+  "workspaces": [
+    "cc01-read",
+    "cc02-write",
+    "cc03-edit",
+    "cc04-denial",
+    "cc05-independent-reads",
+    "cc06-sequential",
+    "mcp-fixture",
+    "api-anything",
+    "cancel",
+    "replay",
+    "isolation-a",
+    "isolation-b"
+  ],
+  "fixtures": {
+    "cc01_read": {
+      "sha256": "817c19f89e81e6cb76df7c05814082b4f3951a26e1824975b44a16f442e5fc82",
+      "bytes": 33,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\cc01-read\\lab-fixture.txt"
+    },
+    "cc03_edit": {
+      "sha256": "e40aa4eace19537796736c234bcb952ef581c1fd6d9ac1852f75af5c2bdcb6c2",
+      "bytes": 12,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\cc03-edit\\lab-edit-fixture.txt"
+    },
+    "cc05_read_a": {
+      "sha256": "462f6942dcdf684a62da69c960fc617ef66daae9d2c85bc260a5f8a257ae5095",
+      "bytes": 41,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\cc05-independent-reads\\lab-multi-read-a.txt"
+    },
+    "cc05_read_b": {
+      "sha256": "c05f03a58be426423016116a5f9277be9829a32f611c0b751c6296a95f1e872f",
+      "bytes": 41,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\cc05-independent-reads\\lab-multi-read-b.txt"
+    },
+    "cc06_selector": {
+      "sha256": "2e29b761ebe2a9eae3446a5717825676639ae7f2bfed2d1a7434b59f28a16127",
+      "bytes": 20,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\cc06-sequential\\lab-fixture.txt"
+    },
+    "cc06_second": {
+      "sha256": "34b27a659a2b89f005311b4c2b0c9791f4df26c32ade698ba3e5d076f5a752f4",
+      "bytes": 51,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\cc06-sequential\\lab-fixture-answer.txt"
+    },
+    "replay": {
+      "sha256": "f36f546de5bed95acb2ef01774c266dfc033415714087a274bd76c1903709980",
+      "bytes": 40,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\replay\\lab-fixture.txt"
+    },
+    "isolation_a": {
+      "sha256": "a1314720192aa675bff39cb33962a1924257e6f2321099b8c2d5a96eb6f14be1",
+      "bytes": 43,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\isolation-a\\lab-fixture.txt"
+    },
+    "isolation_b": {
+      "sha256": "08da1518aa0411c1c00f191a58f25549fe5cb4c583622d5ce6d0af1faab9247b",
+      "bytes": 43,
+      "path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\isolation-b\\lab-fixture.txt"
+    }
+  },
+  "mcp_config": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\mcp-fixture\\.mcp.json",
+  "mcp_server": "src/gateway/mcp/server.py",
+  "mcp_audit_path": "C:\\Users\\kashy\\OneDrive\\Documents\\api-arena.ai-agent\\reports\\phase4g\\workspaces\\mcp-fixture\\fixture-audit.jsonl",
+  "permission_targets": {
+    "edit": "lab-edit-fixture.txt",
+    "write": "lab-disposable-write.txt"
+  },
+  "cc06_dependency_value": "answer (permitted selector; second path is lab-fixture-answer.txt)"
+}

@@ -1,0 +1,2 @@
+{"invocation_id": "2", "key": "answer", "outcome": "ok", "pid": 6488, "result_digest": "e2bc302ca59cc0e0fec23e1dd66d4ad8cd88ebdeab5899fe29fe0f2889b3ab50", "server": "phase4c-fixture-mcp", "timestamp": "2026-12-05T06:21:55.600+00:00", "tool": "fixture_value"}
+{"invocation_id": "3", "key": "answer", "outcome": "ok", "pid": 6488, "result_digest": "e2bc302ca59cc0e0fec23e1dd66d4ad8cd88ebdeab5899fe29fe0f2889b3ab50", "server": "phase4c-fixture-mcp", "timestamp": "2026-12-05T06:21:55.729+00:00", "tool": "fixture_value"}

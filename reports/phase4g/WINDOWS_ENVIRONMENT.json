@@ -1,0 +1,48 @@
+{
+  "generated_utc": "2026-12-05T05:42:09.0876355Z",
+  "evidence_level": "VERIFIED_RUNTIME",
+  "os": "Windows 10.0.26300.9974",
+  "powershell": "7.6.9",
+  "python": {
+    "project_venv": "absent",
+    "available": "3.13.3",
+    "sdk_imports": {
+      "mcp": true,
+      "anthropic": false,
+      "openai": true
+    },
+    "executable": "C:\\Python313\\python.exe",
+    "project_requirement": "3.11+"
+  },
+  "node": "v26.13.1",
+  "npm": "11.17.0",
+  "git": "2.49.0.windows.1",
+  "claude_code_cli": "2.1.335",
+  "claude_desktop": {
+    "window": "minimized at inspection",
+    "version": "18.35363.2.0",
+    "running": true,
+    "version_source": "Claude app resource URI observed by accessibility tree: Claude_18.35363.2.0_x64",
+    "current_ui_context": "Claude Code session in desktop app; old CC-09 conversation showed Blocked"
+  },
+  "api_anything": {
+    "pinned_commit": "0a2f1c362efb27bc5cc35dc770aff4bf464fbad7",
+    "node_requirement": ">=22.13.0",
+    "checkout": "NOT_FOUND at the harness discovery paths"
+  },
+  "gateway": {
+    "start_default_state": "repo-root/state",
+    "trace_lifecycle_parameter": true,
+    "historical_state_directory_exists": false,
+    "port_8787_listener": false,
+    "historical_state_directory": "C:\\Users\\kashy\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{fee66e74-bde3-4360-918a-fb1176b64843}\\ArenaGateway-Phase4C",
+    "start_state_directory_parameter": true
+  },
+  "preflight": {
+    "ordinary_powershell_required": true,
+    "protected_disposable_acl": "NOT_VERIFIED: disposable ACL probe did not produce a protected current-user-only ACL",
+    "loopback_bind_connect": "BLOCKED: socket connect returned WinError 10013 in the Codex shell",
+    "owned_subprocess": "PASS: Python child exited 0"
+  },
+  "network": "Live GitHub remote inspection unavailable from this shell (DNS/thread startup error)."
+}
