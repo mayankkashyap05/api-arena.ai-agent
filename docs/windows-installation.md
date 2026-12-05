@@ -5,9 +5,11 @@ Use Windows PowerShell 5.1 or PowerShell 7 and Python 3.11 or newer. The gateway
 From the project root, run the supported scripts in the order shown.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows\START-GATEWAY.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows\TEST-GATEWAY.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows\STOP-GATEWAY.ps1
+powershell.exe -NoProfile -File .\windows\START-GATEWAY.ps1
+powershell.exe -NoProfile -File .\windows\STATUS-GATEWAY.ps1
+powershell.exe -NoProfile -File .\windows\TEST-GATEWAY.ps1
+powershell.exe -NoProfile -File .\windows\RESTART-GATEWAY.ps1
+powershell.exe -NoProfile -File .\windows\STOP-GATEWAY.ps1
 ```
 
 The launcher probes loopback ports from the requested port through the next 30. Use its printed base URL and the persisted port in `state/gateway.port`. Its readiness marker means the process bound a socket. Run the smoke test to verify that clients can actually connect.

@@ -482,8 +482,18 @@ def make_handler(gw: Gateway):
 
         # ------------------------------------------------ shared turn plumbing
         def _intake_results(self, session, results, client_scope, evidence):
-            """Validate and label results using the registered calls."""
+            """Validate and label results using the registered calls.
+
+            Returns (history, current): `history` holds every submitted result
+            in transcript order; `current` holds only results newly accepted by
+            this request (replayed==False). Position in the message list must
+            not decide continuation: native clients may append placeholder or
+            instruction messages after tool results, and may split results
+            across several trailing user messages. Newly-accepted is the only
+            position-independent definition of "the current hop".
+            """
             history = []
+            current = []
             for r, context in zip(results, evidence, strict=True):
                 call_id = r.get("tool_use_id")
                 if not isinstance(call_id, str) or not call_id:
@@ -507,8 +517,11 @@ def make_handler(gw: Gateway):
                          session_id=session.session_id, tool_call_id=call_id,
                          tool_name=call.name, result_accepted=True, result_is_error=is_error,
                          result_hash=result_digest(payload, is_error), replayed=replayed)
-                history.append(ToolResultEnvelope(call_id, call.name, payload, is_error))
-            return history
+                envelope = ToolResultEnvelope(call_id, call.name, payload, is_error)
+                history.append(envelope)
+                if not replayed:
+                    current.append(envelope)
+            return history, current
 
         def _begin(self, pr, tools_loader):
             reg = Registry()
@@ -528,15 +541,7 @@ def make_handler(gw: Gateway):
             client_scope = (self.credential_scope, tools_loader, pr.model)
             if tools_loader == "anthropic" and gw.tracer.enabled:
                 self._trace_message_shape(pr.messages, session.session_id)
-            history = self._intake_results(session, pr.tool_results, client_scope, evidence)
-            current = history
-            if tools_loader == "anthropic":
-                latest = pr.messages[-1]
-                content = latest.get("content")
-                count = 0
-                if latest.get("role") == "user" and isinstance(content, list):
-                    count = sum(isinstance(b, dict) and b.get("type") == "tool_result" for b in content)
-                current = history[-count:] if count else []
+            history, current = self._intake_results(session, pr.tool_results, client_scope, evidence)
             turn = gw.store.start_turn(session, pr.model, client_scope=client_scope, transcript=transcript)
             req = gw.make_request(pr, turn, session, history, current)
             turn.trace_request_id = self._trace_request_id

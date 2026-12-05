@@ -22,7 +22,7 @@ jobs:
       - name: Group A (core, no third-party packages)
         run: python scripts/run-tests.py --groups A --repeat 1 --out ci-report
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips --min-tests A=200
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups A --no-skips --min-tests A=204
       - name: Verify portable release integrity
         run: |
           python scripts/package-release.py gateway-ci.zip
@@ -70,7 +70,7 @@ jobs:
         run: python scripts/run-tests.py --groups AF --repeat 1 --out ci-report
         shell: bash
       - name: Verify evidence (PASS, 0 failures, 0 skips)
-        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups AF --no-skips --min-tests A=200,F=4
+        run: python scripts/ci-verify.py --report ci-report/test-groups.json --groups AF --no-skips --min-tests A=204,F=4
         shell: bash
       - name: Upload test report
         if: always()

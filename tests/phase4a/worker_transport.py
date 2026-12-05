@@ -440,3 +440,28 @@ class WorkerHTTP(unittest.TestCase):
                 self.assertIsNotNone(gw.impl.process.poll())
             finally:
                 stop_gateway(gw)
+
+    def test_desktop_trailing_placeholder_continues_over_worker(self):
+        """Phase 11 regression over the real worker pipe: trailing placeholder
+        messages must not drop the current tool result."""
+        for suffix in ([{'role': 'user', 'content': ''}], [{'role': 'user', 'content': []}]):
+            # Fresh gateway per suffix: the first suffix accepts the result,
+            # so reuse would be a replay, not a new continuation.
+            gw, base = run_gateway('worker')
+            try:
+                path, body = self.body('anthropic', 'CC-03 read file')
+                status, reply = http('POST', base+path, body)
+                self.assertEqual(status, 200, reply)
+                call = tool_uses(reply)[0]
+                fresh = secrets.token_hex(10)
+                history = [{'role': 'user', 'content': 'CC-03 read file'},
+                           {'role': 'assistant', 'content': reply['content']},
+                           {'role': 'user', 'content': [{'type': 'tool_result', 'tool_use_id': call['id'],
+                                                        'content': json.dumps({'value': fresh})}]}] + suffix
+                _, follow = self.body('anthropic', '', history)
+                status, accepted = http('POST', base+path, follow)
+                self.assertEqual(status, 200, accepted)
+                self.assertIn(fresh, json.dumps(accepted))
+                self.assertNotIn('existing tool chain', json.dumps(accepted))
+            finally:
+                stop_gateway(gw)

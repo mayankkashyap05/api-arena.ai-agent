@@ -538,15 +538,11 @@ def _pick_scenario(text: str) -> str:
 
 
 def _beginning_of_read_chain(messages: list) -> bool:
-    calls = 0
-    for message in reversed(messages):
-        content = message.get("content")
-        blocks = [block for block in content if isinstance(block, dict)] if isinstance(content, list) else []
-        if message.get("role") == "assistant":
-            calls += sum(block.get("type") == "tool_use" for block in blocks)
-        elif message.get("role") == "user" and not any(block.get("type") == "tool_result" for block in blocks):
-            return calls == 1 and _pick_scenario(_last_user_text([message])) == "CC-08"
-    return False
+    """True when exactly one tool call follows the latest user instruction
+    and that instruction is CC-08. Reuses _chain_tool_uses/_origin_scenario so
+    placeholder/empty messages after tool results cannot break sequential
+    continuation (Phase 11 Desktop failure)."""
+    return len(_chain_tool_uses(messages)) == 1 and _origin_scenario(messages) == "CC-08"
 
 
 def _completed_read_chain(messages: list, history_results: list) -> list:

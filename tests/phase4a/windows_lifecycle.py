@@ -13,7 +13,9 @@ import uuid
 
 
 ROOT = Path(__file__).resolve().parents[2]
-POWERSHELL = ["powershell.exe", "-NoProfile"]
+# Process-scoped Bypass only: lets unsigned local test scripts run regardless
+# of the machine default (Phase 11 Group F). Never changes machine policy.
+POWERSHELL = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass"]
 
 
 @unittest.skipUnless(os.name == "nt", "requires Windows PowerShell")
@@ -42,6 +44,11 @@ class WindowsLifecycle(unittest.TestCase):
                 self.assertTrue(self.pid_file.is_file())
             finally:
                 proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
 
     def test_dead_pid_is_removed(self):
         with subprocess.Popen([sys.executable, "-c", "pass"]) as child:
@@ -67,6 +74,7 @@ class WindowsLifecycle(unittest.TestCase):
                "GATEWAY_PORT": "0", "GATEWAY_HOST": "127.0.0.1", "GATEWAY_UPSTREAM": upstream}
         env.pop("GATEWAY_ADMIN_TOKEN", None)
         with subprocess.Popen([sys.executable, "-m", "gateway"], env=env, cwd=self.project) as proc:
+            worker_pid = None
             try:
                 deadline = time.monotonic() + 6
                 while not (control / "ready").exists() and proc.poll() is None and time.monotonic() < deadline:
@@ -79,7 +87,6 @@ class WindowsLifecycle(unittest.TestCase):
                      "|ConvertTo-Json -Compress"],
                     capture_output=True, text=True, check=True, timeout=8,
                 )
-                worker_pid = None
                 if upstream == 'worker':
                     import urllib.request
                     # Read the effective ephemeral URL from the gateway's own
@@ -121,3 +128,11 @@ class WindowsLifecycle(unittest.TestCase):
             finally:
                 if proc.poll() is None:
                     proc.terminate()
+                    try:
+                        proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.wait(timeout=5)
+                if worker_pid:
+                    subprocess.run(["taskkill", "/PID", str(worker_pid), "/T", "/F"],
+                                   capture_output=True, timeout=5)

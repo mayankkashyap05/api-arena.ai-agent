@@ -337,8 +337,8 @@ class SequentialChainHttp(unittest.TestCase):
     """HTTP-level evidence for the CC-08/CC-14 lifecycles over a real loopback
     Messages exchange with full transcript resubmission. This is deliberately
     separate from the unit-level contracts: it proves the wire path (intake,
-    replay-aware correlation, `current`-turn slicing) as well as the lab logic.
-    It is still mock inference — not CLI or Desktop execution."""
+    replay-aware correlation, newly-accepted `current` slicing) as well as the
+    lab logic. It is still mock inference — not CLI or Desktop execution."""
 
     @classmethod
     def setUpClass(cls):
@@ -404,6 +404,60 @@ class SequentialChainHttp(unittest.TestCase):
         self.assertIn(issued[1]["id"], text)
         self.assertIn("VALUE_A=alpha-7f3", text)
         self.assertIn("VALUE_B=beta-9c1", text)
+
+    def test_desktop_trailing_placeholder_does_not_break_continuation(self):
+        """Phase 11 regression: a placeholder message after tool results must
+        not turn a valid continuation into 'existing tool chain'."""
+        prompt = "CC-03 read file"
+        for suffix in ([{"role": "user", "content": ""}],
+                       [{"role": "user", "content": []}],
+                       [{"role": "assistant", "content": []}]):
+            # Fresh initial per suffix: reusing one call would make later
+            # suffixes replays (correctly excluded from `current`).
+            m1 = self._post([{"role": "user", "content": prompt}])
+            first = [b for b in m1["content"] if b["type"] == "tool_use"][0]
+            nonce = first["input"]["nonce"]
+            history = [{"role": "user", "content": prompt},
+                       {"role": "assistant", "content": [first]}]
+            m2 = self._post(history + [{"role": "user", "content": [
+                tool_result_block(first, {"nonce": nonce, "value": "fresh-1"})]}] + suffix)
+            text = json.dumps(m2["content"])
+            self.assertIn("CC-04", text, f"suffix {suffix} must still continue")
+            self.assertIn(nonce, text)
+            self.assertNotIn("existing tool chain", text)
+
+    def test_desktop_split_results_across_messages_correlate(self):
+        """Phase 11 regression: results split across trailing user messages
+        must all correlate as the current hop."""
+        prompt = "CC-14: perform two independent native Reads and report both values."
+        m1 = self._post([{"role": "user", "content": prompt}])
+        issued = [b for b in m1["content"] if b["type"] == "tool_use"]
+        self.assertEqual(len(issued), 2)
+        m2 = self._post([{"role": "user", "content": prompt},
+                         {"role": "assistant", "content": issued},
+                         {"role": "user", "content": [
+                             tool_result_block(issued[0], {"content": "VALUE_A=alpha-7f3"})]},
+                         {"role": "user", "content": [
+                             tool_result_block(issued[1], {"content": "VALUE_B=beta-9c1"})]}])
+        text = json.dumps(m2["content"])
+        self.assertIn("CC-14", text)
+        self.assertIn("VALUE_A=alpha-7f3", text)
+        self.assertIn("VALUE_B=beta-9c1", text)
+
+    def test_desktop_sequential_trailing_placeholder_still_chains(self):
+        """Phase 11 regression: sequential CC-08 must issue the dependent
+        second Read even with a trailing placeholder message."""
+        prompt = "CC-08 sequential chain: read lab-fixture.txt, then read the selected fixture."
+        m1 = self._post([{"role": "user", "content": prompt}])
+        first = [b for b in m1["content"] if b["type"] == "tool_use"][0]
+        m2 = self._post([{"role": "user", "content": prompt},
+                         {"role": "assistant", "content": [first]},
+                         {"role": "user", "content": [
+                             tool_result_block(first, {"content": "NEXT_FIXTURE=answer"})]},
+                         {"role": "user", "content": ""}])
+        second = [b for b in m2["content"] if b["type"] == "tool_use"]
+        self.assertEqual(len(second), 1, json.dumps(m2["content"]))
+        self.assertEqual(second[0]["input"]["file_path"], "lab-fixture-answer.txt")
 
 
 if __name__ == "__main__":
