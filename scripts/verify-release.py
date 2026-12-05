@@ -24,6 +24,8 @@ def verify(path):
             assert hashlib.sha256(archive.read(name)).hexdigest() == digest, name
         assert listed == set(names) - {"SHA256SUMS"}, "unmanifested files"
         assert "fixtures/local_api/local-fixture.spec.template.json" in listed
+        assert "src/gateway/upstream/owned_worker.py" in listed
+        assert "reports/phase9/CODEX_HANDOVER.md" in listed
         metadata = json.loads(archive.read("RELEASE_METADATA.json"))
         assert metadata["arena_upstream"] == "ARENA_UPSTREAM_BLOCKED"
         assert metadata["bridge_included"] is False

@@ -52,13 +52,19 @@ class WindowsLifecycle(unittest.TestCase):
         self.assertFalse(self.pid_file.exists())
 
     def test_instance_marker_requests_graceful_shutdown(self):
+        self.check_instance_shutdown('lab')
+
+    def test_worker_instance_shutdown_reaps_child(self):
+        self.check_instance_shutdown('worker')
+
+    def check_instance_shutdown(self, upstream):
         instance = uuid.uuid4().hex
         control = self.state / instance
         control.mkdir()
         log = self.state / "gateway.log"
         env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "GATEWAY_INSTANCE_DIR": str(control),
                "GATEWAY_LOG_FILE": str(log), "GATEWAY_TOKEN": "non-persistent-test-credential",
-               "GATEWAY_PORT": "0", "GATEWAY_HOST": "127.0.0.1", "GATEWAY_UPSTREAM": "lab"}
+               "GATEWAY_PORT": "0", "GATEWAY_HOST": "127.0.0.1", "GATEWAY_UPSTREAM": upstream}
         env.pop("GATEWAY_ADMIN_TOKEN", None)
         with subprocess.Popen([sys.executable, "-m", "gateway"], env=env, cwd=self.project) as proc:
             try:
@@ -73,6 +79,32 @@ class WindowsLifecycle(unittest.TestCase):
                      "|ConvertTo-Json -Compress"],
                     capture_output=True, text=True, check=True, timeout=8,
                 )
+                worker_pid = None
+                if upstream == 'worker':
+                    import urllib.request
+                    # Read the effective ephemeral URL from the gateway's own
+                    # operational log; do not assume a fixed port.
+                    deadline = time.monotonic() + 5
+                    import re
+                    match = None
+                    while time.monotonic() < deadline:
+                        match = re.search(r'listening on (http://127.0.0.1:[0-9]+)', log.read_text())
+                        if match:
+                            break
+                        time.sleep(0.05)
+                    self.assertIsNotNone(match)
+                    base = match.group(1)
+                    def request(path, body=None):
+                        data = json.dumps(body).encode() if body else None
+                        req = urllib.request.Request(base + path, data=data, headers={
+                            'Authorization': 'Bearer non-persistent-test-credential',
+                            'Content-Type': 'application/json'})
+                        with urllib.request.urlopen(req, timeout=5) as response:
+                            return json.load(response)
+                    request('/v1/messages', {'model': 'mock-claude-model', 'max_tokens': 64,
+                            'messages': [{'role': 'user', 'content': 'hello'}]})
+                    worker_pid = request('/health')['upstream']['worker_pid']
+                    self.assertIsInstance(worker_pid, int)
                 record = json.loads(identity.stdout)
                 record.update(pid=proc.pid, instance=instance, port=0)
                 self.pid_file.write_text(json.dumps(record), encoding="ascii")
@@ -81,6 +113,11 @@ class WindowsLifecycle(unittest.TestCase):
                 self.assertEqual(proc.wait(timeout=4), 0)
                 self.assertIn("gateway stopped", log.read_text(encoding="utf-8"))
                 self.assertFalse(self.pid_file.exists())
+                if worker_pid:
+                    check = subprocess.run([*POWERSHELL, '-Command',
+                        f'if (Get-Process -Id {worker_pid} -ErrorAction SilentlyContinue) {{ exit 1 }}'],
+                        capture_output=True, timeout=8)
+                    self.assertEqual(check.returncode, 0, 'owned worker must exit with gateway')
             finally:
                 if proc.poll() is None:
                     proc.terminate()

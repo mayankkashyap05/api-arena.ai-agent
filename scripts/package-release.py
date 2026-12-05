@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = (".gitignore", "LICENSE", "Makefile", "README.md", "requirements.txt",
-              "config/example-config.env")
+              "config/example-config.env", "reports/phase9/CODEX_HANDOVER.md")
 SOURCE_DIRS = ("docs", "fixtures", "handover", "scripts", "src", "tests", "windows")
 SOURCE_SUFFIXES = {".md", ".ps1", ".py", ".sh"}
 APPROVED_DATA = {"fixtures/local_api/local-fixture.spec.template.json"}
@@ -48,7 +48,8 @@ def main():
         dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
         metadata = json.dumps({"source_revision": revision, "working_tree_modified": dirty,
                                "arena_upstream": "ARENA_UPSTREAM_BLOCKED",
-                               "runtime_dependencies": [], "bridge_included": False}, indent=2).encode()
+                               "runtime_dependencies": [], "bridge_included": False, "upstream_profiles": ["mock", "lab", "worker", "none"],
+                               "owned_worker_is_reasoning": False}, indent=2).encode()
         archive.writestr("RELEASE_METADATA.json", metadata)
         checksums.append(f"{hashlib.sha256(metadata).hexdigest()}  RELEASE_METADATA.json\n")
         archive.writestr("SHA256SUMS", "".join(checksums))

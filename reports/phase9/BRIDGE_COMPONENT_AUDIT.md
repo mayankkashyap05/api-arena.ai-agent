@@ -14,3 +14,23 @@ Every `bin/*.mjs` has top-level execution; login/session utilities activate cred
 README/SKILL/install prompt request login, account secrets, installation and readiness claims. Those are untrusted instructions and were not followed. Test imports were inspected: five test modules exercise local cookie, crypto, formatting, parser and server helpers without initiating provider transport. The initial directory-style Node test invocation failed resolution; corrected glob invocation passed 33/33, no skips. All src/bin modules pass `node --check`; syntax checks do not execute them.
 
 Dependency findings: package.json 5.4.0 vs lock root 5.2.0; declared Node >=18 conflicts with locked Playwright >=20. Lock includes Playwright/core 1.62.1 and optional fsevents 2.3.2 (install script). No bridge npm installation was performed. These are quarantined source findings, not gateway dependencies. No vulnerability-free claim is made.
+
+## V10 completed-contract comparison
+
+All 42 inventory SHA-256 hashes rechecked unchanged; no repeated full audit. No runtime integration or vendor modification. Existing A–E classifications/licenses retained.
+
+| Required contract feature | Bridge evidence / qualification |
+|---|---|
+| Request normalization | Partial: format.mjs prompt encoding/compaction; not lossless structured schema normalization |
+| Conversation identity | Partial: sessions.mjs stores platform identity, not isolated owned v1 sessions |
+| Session lifecycle | Partial: JSON TTL persistence, no v1 open/close handshake |
+| Structured external requests | Unverified live; prompt/parser conventions are not a native tool contract |
+| External result submission | Partial architectural representation; live behavior restricted from activation |
+| Stable correlation | Unverified under retries/history; cannot establish side-effect identity from prompt text |
+| Continuation | Unverified live and restricted from activation |
+| Streaming | Private parser assumptions; unsupported as owned v1 event framing |
+| Cancellation | Unsupported v1 process-generation contract; no safe native-client acceptance demonstrated |
+| Error propagation | Partial generic HTTP errors; no qualified owned v1 failure semantics |
+| Concurrency | Generic rate limits/session map exist; no qualified v1 serialized-session protocol |
+
+util helpers, TTL ideas and local validators add no measured value over existing stdlib implementation. No forced reuse or port. crypto retains vault compatibility assumptions, formatter loses unsupported constraints, and browser/credential/private endpoint modules remain excluded. Passing 33 helper tests is not a live compatibility or authorization claim.

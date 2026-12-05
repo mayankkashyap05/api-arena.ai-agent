@@ -84,6 +84,7 @@ class ApiAnythingFixtureBase(unittest.TestCase):
             self.proc.wait(timeout=10)
         except subprocess.TimeoutExpired:
             self.proc.kill()
+        self.proc.communicate(timeout=5)
 
     def env(self):
         env = {k: v for k, v in os.environ.items() if not k.startswith("GATEWAY_")}
@@ -182,7 +183,11 @@ class ApiAnythingMcpContracts(ApiAnythingFixtureBase):
              "--sites", "local-fixture", "--no-learn"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             text=True, env=self.env(), cwd=self.repo)
-        self.addCleanup(lambda: (proc.stdin.close() if proc.stdin else None, proc.kill()))
+        def cleanup_mcp():
+            if proc.poll() is None:
+                proc.terminate()
+            proc.communicate(timeout=5)
+        self.addCleanup(cleanup_mcp)
 
         def rpc(obj, timeout=60):
             proc.stdin.write(json.dumps(obj) + "\n")
@@ -219,3 +224,29 @@ class ApiAnythingMcpContracts(ApiAnythingFixtureBase):
                                  "arguments": {"site": "local-fixture", "op": "health", "args": {}}}})
         text = "".join(c.get("text", "") for c in called["result"].get("content", []))
         self.assertIn(self.fixture["nonce"], text)
+
+        # V10: same real MCP process, through HTTP -> private-pipe worker ->
+        # structured call -> controlled client -> MCP -> owned HTTP fixture.
+        from tests.phase4a.base import run_gateway, stop_gateway
+        from tests.harness import http
+        descriptor = next(t for t in tools["result"]["tools"] if t["name"] == "call_operation")
+        gw, base = run_gateway("worker")
+        self.addCleanup(stop_gateway, gw)
+        body = {"model": "mock-claude-model", "max_tokens": 1024,
+                "messages": [{"role": "user", "content": "owned-api-anything-health"}],
+                "tools": [{"name": descriptor["name"], "input_schema": descriptor["inputSchema"]}]}
+        status, reply = http("POST", base + "/v1/messages", body)
+        self.assertEqual(status, 200, reply)
+        calls = [b for b in reply["content"] if b["type"] == "tool_use"]
+        self.assertEqual(len(calls), 1)
+        call = calls[0]
+        self.assertEqual(call["name"], "call_operation")
+        executed = rpc({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+                        "params": {"name": call["name"], "arguments": call["input"]}})["result"]
+        body["messages"] += [{"role": "assistant", "content": reply["content"]},
+            {"role": "user", "content": [{"type": "tool_result", "tool_use_id": call["id"],
+                "content": executed["content"], "is_error": executed.get("isError", False)}]}]
+        status, follow = http("POST", base + "/v1/messages", body)
+        self.assertEqual(status, 200, follow)
+        self.assertIn(self.fixture["nonce"], json.dumps(follow))
+        self.assertFalse(any(b["type"] == "tool_use" for b in follow["content"]))

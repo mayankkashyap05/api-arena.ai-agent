@@ -1,4 +1,4 @@
-"""CLI: python -m gateway [--host] [--port] [--upstream mock|lab|none] [--token|--token-file]"""
+"""CLI: python -m gateway [--host] [--port] [--upstream mock|lab|worker|none] [--token|--token-file]"""
 from __future__ import annotations
 
 import argparse
@@ -34,7 +34,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="gateway")
     ap.add_argument("--host", default=None)
     ap.add_argument("--port", type=int, default=None)
-    ap.add_argument("--upstream", choices=["mock", "lab", "none"], default=None)
+    ap.add_argument("--upstream", choices=["mock", "lab", "worker", "none"], default=None)
     ap.add_argument("--token", default=None, help="test use only; prefer GATEWAY_TOKEN or --token-file")
     ap.add_argument("--token-file", default=None, help="private file containing the client token")
     ap.add_argument("--admin-token", default=None, help="enables /v1/gateway/* admin routes")

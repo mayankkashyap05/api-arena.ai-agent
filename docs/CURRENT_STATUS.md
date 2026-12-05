@@ -22,3 +22,11 @@ Startup chooses an available loopback port and prints the effective URL and toke
 Desktop: use Gateway / Static API key / Bearer, printed effective base URL and private **client** token (never admin token). Discover the offered fixture model rather than guessing a real model identity. See [Desktop guide](../windows/guides/claude-desktop.md) and [CLI guide](../windows/guides/claude-code-cli.md). Preserve existing configuration for rollback. No normal permission prompts may be bypassed.
 
 Configuration source of truth remains [example env](../config/example-config.env), `src/gateway/config.py` and existing launcher parameters; no parallel Node configuration was introduced. Protocol and security limitations remain in [supported features](supported-features.md), [security assessment](../reports/phase9/SECURITY_ASSESSMENT.md) and [upstream contract results](../reports/phase9/UPSTREAM_CONTRACT_RESULTS.md).
+
+## V10 transport increment
+
+`worker` is now a selectable **owned contract subprocess**, not an Arena model. See [implemented transport and limits](WORKER_TRANSPORT.md). All three HTTP surfaces mediate real pipe traffic, structured calls and correlated fresh client results. Runtime dependencies remain stdlib-only.
+
+For routine updates reuse your existing protected StateDirectory; stop first and preserve its credentials. To test the worker, change only `-Upstream lab` to `-Upstream worker` in the commands above. The child starts on the first inference; `/health` reports its PID/state. Cancellation is process-scoped and requires deliberate stop/start before further worker use. Do not retry uncertain operations on restart.
+
+Tracing now rotates at 1 MiB with two backups by default. Optional `GATEWAY_TRACE_MAX_BYTES` (512–67108864) and `GATEWAY_TRACE_BACKUPS` (0–8) set bounds. Trace failure disables tracing without breaking inference. Unix trace directories must be private; Windows trace files receive/verify owner-only DACLs. No raw runtime trace is committed.

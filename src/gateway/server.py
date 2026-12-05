@@ -16,6 +16,7 @@ Correction map (see docs/phase4a-changes.md):
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import secrets
 import select
@@ -91,6 +92,9 @@ class Gateway:
             self.impl = MockUpstream()
         elif name == "lab":
             self.impl = LabUpstream()
+        elif name == "worker":
+            from .upstream.worker import WorkerUpstream
+            self.impl = WorkerUpstream(session_ttl=cfg.session_ttl_seconds, max_sessions=cfg.max_sessions)
         else:
             self.impl = None
         self.server: Optional[ThreadingHTTPServer] = None
@@ -148,7 +152,9 @@ class Gateway:
                                # `_scenario` is a TEST-ONLY selector honored solely by the
                                # `mock` fixture adapter; the lab profile never reads it (4A-A).
                                history_tool_results=history, scenario=pr.scenario,
-                               session_id=session.session_id, turn_id=turn.turn_id,
+                               session_id=(hashlib.sha256(
+                                   repr((session.session_id, turn.client_scope)).encode()).hexdigest()
+                                   if self.upstream_name == 'worker' else session.session_id), turn_id=turn.turn_id,
                                nonce=_s.token_hex(8))
 
     # -------------------------------------------------- unified cancellation
@@ -391,8 +397,10 @@ def make_handler(gw: Gateway):
         def do_GET(self):
             path = urlparse(self.path).path
             if path == "/health":
-                return self._json({"ok": True, "gateway": __version__, "is_mock": True,
-                                   "upstream": gw.impl.describe() if gw.impl else {"adapter": "none"},
+                return self._json({"ok": True, "gateway": __version__, "is_mock": gw.impl is not None,
+                                   "arena_upstream_status": "ARENA_UPSTREAM_BLOCKED",
+                                   "upstream": gw.impl.describe() if gw.impl else {
+                                       "adapter": "none", "available": False, "is_real_model": False},
                                    **gw.stats(),
                                    "limits": {"max_body_bytes": gw.cfg.max_body_bytes,
                                               "max_tool_arg_bytes": gw.cfg.max_tool_arg_bytes,
@@ -776,6 +784,14 @@ def serve(cfg: Config, quiet: bool = True) -> Gateway:
                           max_concurrent=cfg.max_concurrent,
                           per_connection_timeout=cfg.read_timeout_seconds)
     httpd.daemon_threads = True
+    original_close = httpd.server_close
+    def close_with_upstream():
+        gw._stop.set()
+        close = getattr(gw.impl, 'close', None)
+        if close:
+            close()
+        original_close()
+    httpd.server_close = close_with_upstream
     gw.server = httpd
     return gw
 

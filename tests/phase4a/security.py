@@ -138,6 +138,14 @@ class NoExecutionSurface(unittest.TestCase):
                     with open(p) as fh:
                         src = fh.read()
                     for m in bad.finditer(src):
+                        # V10: the sole permitted subprocess launch is the
+                        # fixed owned stdio worker, never a client tool executor.
+                        if (p.replace(os.sep, "/") == "src/gateway/upstream/worker.py"
+                                and m.group(0) == "subprocess.Popen"):
+                            self.assertEqual(src.count("subprocess.Popen("), 1)
+                            self.assertNotIn("shell=True", src)
+                            self.assertIn("'gateway.upstream.owned_worker'", src)
+                            continue
                         offenders.append(f"{p}: {m.group(0)}")
         self.assertEqual(offenders, [], f"unexpected execution surface: {offenders}")
 
